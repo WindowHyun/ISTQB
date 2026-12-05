@@ -6,7 +6,13 @@ const figureImg = "#questionFigure img, #questionStem img";
 async function expectFigureLoaded(page: import("@playwright/test").Page) {
   const img = page.locator(figureImg).first();
   await expect(img).toBeVisible({ timeout: 10_000 });
-  expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  // 보인다(레이아웃 상자가 있다)와 디코딩이 끝났다는 다른 시점이다 — 한 번만 읽으면 CPU가 바쁠 때(워커가 많을 때)
+  // 그 사이에 걸려 간헐 실패한다(react 전체 실행 3회 중 1회, 단독 반복에서는 재현되지 않았다).
+  // 깨진 그림은 끝까지 false이므로 시간 안에 못 올라오면 그대로 실패한다.
+  await expect.poll(
+    () => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0),
+    { message: "그림이 로드되지 않았다(complete·naturalWidth)", timeout: 10_000 },
+  ).toBe(true);
 }
 
 // 엣지: 특정 표/그림 문항 렌더링.

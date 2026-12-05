@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "fs";
 import { expect, Page, test } from "./fixtures";
 import { answerCurrent, enterQuick, openProduct, quickNext, quickStat, waitForList } from "./helpers";
 
@@ -80,22 +81,32 @@ test.describe("퀵 랜덤", () => {
 
   // 사양 변경(B5): 서답형도 퀵에 나온다. 다만 한 회차를 점령하면 '퀵'이 아니므로 30% 상한을 둔다.
   // 상한은 총량이 아니라 접두 성질이다(drawQuick 주석) — 끝이 정해지지 않은 모드에서
-  // '총량 30%'는 아무것도 막지 못하기 때문이다. 그래서 앞 20문항을 실제로 밟아 확인한다.
-  test("서답형이 섞이되 앞 20문항에서 30%를 넘지 않는다", async ({ page }) => {
-    await enterQuick(page, "CSTS");
-    let shortAnswers = 0;
-    let visited = 0;
-    // 퀵에는 앞으로 가는 화살표가 없다 — 채점해야 '다음 문제'가 열린다. 유형 비율을 재려면
-    // 훑는 문항을 실제로 풀며 지나가야 한다(answerCurrent가 답하고 채점까지 한다).
-    for (let i = 0; i < 20; i += 1) {
-      visited += 1;
-      if (await page.locator(".short-answer-input").count()) shortAnswers += 1;
-      await answerCurrent(page);
-      if (!(await quickNext(page))) break;
+  // '총량 30%'는 아무것도 막지 못하기 때문이다.
+  // 성질 자체는 유닛(useQuestions.quick.test)이 정본이다. 여기서는 앱이 그 추첨을 실제로
+  // 쓰는지만 본다 — 저장된 추첨(quickDraw)의 모든 접두를 실제 데이터의 문항 유형으로 확인한다.
+  // 종전에는 앞 20문항을 일일이 풀며 서답형 수를 셌다(16초). 서답형이 14%뿐인 데이터에서
+  // 순수 셔플도 20문항 중 6개를 넘기는 일이 드물어, 그 방식은 배선이 끊겨도 거의 통과했다.
+  test("추첨 순서의 어느 접두도 서답형이 30%를 넘지 않는다", async ({ page }) => {
+    const typeOf = new Map<string, string>();
+    for (const file of readdirSync("www/data/csts").filter((f) => f.endsWith(".json"))) {
+      const set = JSON.parse(readFileSync(`www/data/csts/${file}`, "utf8"));
+      for (const q of set.questions as { id: string; type: string }[]) typeOf.set(q.id, q.type);
     }
-    // 셀렉터가 어긋나 조기 이탈하면 검사가 무력해진다 — 실제로 20문항을 밟았는지 먼저 본다.
-    expect(visited, "20문항을 다 훑지 못했다 — 검사가 무력하다").toBe(20);
-    expect(shortAnswers, `20문항 중 서답형 ${shortAnswers}개`).toBeLessThanOrEqual(6);
+    await enterQuick(page, "CSTS");
+    const ids = await readQuickDrawIds(page, "csts");
+    expect(ids.every((id) => typeOf.has(id)), "추첨에 데이터에 없는 문항 id가 있다").toBe(true);
+
+    const isShort = (i: number) => typeOf.get(ids[i]) === "short_answer";
+    expect(ids.some((_, i) => isShort(i)), "서답형이 한 문항도 안 나온다 — 유형이 통째로 빠졌다").toBe(true);
+    expect(isShort(0), "첫 문항이 서답형이다").toBe(false);
+    let shorts = 0;
+    for (let i = 0; i < ids.length; i += 1) {
+      if (isShort(i)) shorts += 1;
+      // 선택형이 떨어진 뒤의 꼬리는 넘길 수밖에 없다 — 그 전까지를 본다(유닛과 같은 규칙).
+      if (!ids.slice(i + 1).some((_, k) => !isShort(i + 1 + k))) break;
+      expect(shorts, `앞 ${i + 1}문항 중 서답형 ${shorts}개 — 접두 상한을 넘었다`)
+        .toBeLessThanOrEqual(Math.floor((i + 1) * 0.3));
+    }
   });
 
   /**

@@ -4,11 +4,21 @@ import { defineConfig, devices } from "@playwright/test";
 // 레거시 바닐라 앱·legacy 프로젝트는 제거됨(React 단일 런타임, C8).
 const REACT_URL = "http://localhost:4173";
 
+// 워커 수 — 기능 E2E(react)만 코어를 전부 쓴다. Playwright 기본값은 코어의 절반이라 스위트가 코어 절반을 놀린다.
+// react가 아닌 프로젝트(성능 예산을 재는 nonfunctional·apk-nf, 시간 제한이 있는 explore)는 코어를 더 쓰면
+// 측정이 흔들리므로 기본값을 유지한다. `--project=react`만 지정한 호출에서만 올라간다.
+// 실측과 경위: docs/decisions/e2e-test-budget.md
+const requestedProjects = process.argv.flatMap((arg, i) =>
+  arg.startsWith("--project=") ? [arg.slice("--project=".length)] : arg === "--project" ? [process.argv[i + 1]] : [],
+);
+const reactOnly = requestedProjects.length > 0 && requestedProjects.every((p) => p === "react");
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
+  workers: reactOnly ? "100%" : undefined,
   reporter: process.env.CI ? [["html", { open: "never" }]] : "list",
   use: {
     trace: "on-first-retry",

@@ -13,7 +13,9 @@
 | 비기능 | `npm run test:nf` | 성능·오프라인·타이머·저장 내구성 |
 | APK/WebView | `npm run test:apk` | 안전영역·터치 타깃·재시작 복원 |
 
-같은 계약은 **가장 낮은 계층 한 곳**에서 검사한다. E2E는 그 계약이 화면에 배선됐는지만 본다(예: 백업 정제 규칙은 `storage.import`·`storage.sanitize` 유닛, E2E는 가져오기 한 번).
+같은 계약은 **가장 낮은 계층 한 곳**에서 검사한다. E2E는 그 계약이 화면에 배선됐는지만 본다(예: 백업 정제 규칙은 `storage.import`·`storage.sanitize` 유닛, E2E는 가져오기 한 번. 퀵의 서답형 30% 접두 상한은 `useQuestions.quick` 유닛이 정본이고, E2E는 저장된 추첨(`quickDraw`)을 읽어 앱이 그 추첨을 쓰는지만 본다 — 문항을 일일이 풀며 세지 않는다).
+
+**비용은 E2E 한 건의 길이가 아니라 건수 × 진입 비용이다.** 한 건이 문항을 수십 번 풀어야 하면 그 검사가 유닛이나 저장소 읽기로 내려갈 수 있는지 먼저 본다. 내릴 때는 결함을 일부러 넣어 새 검사가 실패하는지 확인한다 — 느린 검사가 더 강하다는 보장은 없다(위 퀵 사례는 순수 셔플로 되돌려도 종전 검사가 통과했다).
 
 ## E2E 작성 규칙
 
@@ -28,6 +30,7 @@
   - "시간이 지나도 아무 일이 없다"는 부정 단언·시간 측정처럼 대기 자체가 검사일 때만 `// eslint-disable-next-line no-restricted-syntax -- <이유>`
 - **새로고침 전에는 기다리지 않는다.** 앱은 페이지를 내리는 순간 저장을 flush한다. 새로고침 전 고정 대기는 디바운스 저장이 먼저 끝나게 해 그 경로를 가린다 — 실제로 `flushPersist`를 빼도 NF11("즉시 reload에도 답안 보존")이 800ms 대기 덕분에 통과하고 있었다. 반대로 "상태 변경이 디바운스 저장을 스스로 촉발하는가"를 보는 검사는 새로고침 **전에** 저장소를 `expect.poll`로 확인한다(새로고침 순간의 flush는 상태 전체를 저장해 구독 누락을 가린다).
 - 페이지 오류 0건은 `e2e/fixtures.ts`의 `test`가 모든 테스트에 자동으로 검사한다. 스펙은 `@playwright/test` 대신 `./fixtures`에서 `test`·`expect`를 가져온다. 스펙에서 `pageerror`를 따로 모아 0건을 다시 단언하지 않는다. 앱과 무관한 알려진 잡음은 `test.use({ ignorePageErrors: [/…/] })`로 좁게 빼고, 예외를 일부러 일으키는 테스트만 `allowPageErrors: true`를 쓴다.
+- 워커 수: `--project=react`만 지정한 실행은 코어를 전부 쓴다(`playwright.config.ts`). 성능 예산을 재는 `nonfunctional`·`apk-nf`와 시간 제한이 있는 `explore`는 기본값을 유지한다 — 프로젝트를 섞어 지정하면 기본값으로 돌아간다. 근거: [`../decisions/e2e-test-budget.md`](../decisions/e2e-test-budget.md).
 - 긴 루프를 도는 스펙은 첫머리에 `page.setDefaultTimeout(...)`을 둔다(Playwright의 `actionTimeout` 기본값은 무제한). 진단 흔적은 루프 첫머리에서 주기적으로 출력한다.
 
 ## 예산 부등식
@@ -52,7 +55,7 @@
 - 저장 계층 검사를 보강하면 break도 올린다. 올릴 폭은 실측이 아니라 **관측된 드리프트 폭**을 여유로 남긴다(새 기능이 검사 없는 코드를 들여오면 점수가 저절로 1~2%p 내려간다).
 - 수정 전 점수를 직접 한 번 재고 그것과 비교한다. 문서의 옛 값과 비교하지 않는다.
 - timeout은 '검출'로 집계되므로 느린 머신일수록 점수가 높게 나온다. 로컬 통과는 CI 통과를 보증하지 않는다 — break는 낮게 나온 쪽을 기준으로 정한다.
-- 저장 계층 뮤테이션은 PR에서 경로 필터(`scripts/changed-areas.js`)로 돌고, main에서는 매일 돈다. 필터 범위는 `mutate` 대상의 import 그래프로 계산하므로, 테스트가 대상을 `import type`으로만 쓰면 그 테스트 변경은 뮤테이션을 켜지 않는다.
+- 두 뮤테이션 모두 PR에서는 경로 필터(`scripts/changed-areas.js`의 `mutationCore`·`mutationStorage`)로 돌고, main에서는 매일 돈다. 필터 범위는 `mutate` 대상의 import 그래프로 계산하므로(fs로 읽는 픽스처처럼 그래프가 못 보는 드리프트는 매일 실행이 잡는다), 테스트가 대상을 `import type`으로만 쓰면 그 테스트 변경은 뮤테이션을 켜지 않는다.
 
 경위와 라운드별 실측: [`../decisions/mutation-gates.md`](../decisions/mutation-gates.md).
 

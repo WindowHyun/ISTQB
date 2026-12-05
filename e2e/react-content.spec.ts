@@ -10,7 +10,11 @@ test.describe("엣지-콘텐츠", () => {
     await gotoQuestion(page, 23);
     const img = page.locator(figureImg).first();
     await expect(img).toBeVisible();
-    expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    // 보임과 디코딩 완료는 다른 시점이다 — 한 번만 읽으면 CPU가 바쁠 때 간헐 실패한다(react-figures 참고).
+    await expect.poll(
+      () => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0),
+      { message: "그림이 로드되지 않았다(complete·naturalWidth)", timeout: 10_000 },
+    ).toBe(true);
   });
 
   test("그림 클릭 시 앱 내 라이트박스가 열린다(새 탭 아님)", async ({ page }) => {

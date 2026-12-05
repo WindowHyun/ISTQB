@@ -1,6 +1,6 @@
 name: Daily E2E
 
-# 매일 예약 시각에 기능 E2E·탐색 E2E(PR 게이트 밖)·비기능·저장 계층 뮤테이션을 main 기준으로 돌린다.
+# 매일 예약 시각에 기능 E2E·탐색 E2E(PR 게이트 밖)·비기능·뮤테이션(코어·저장 계층)을 main 기준으로 돌린다.
 # - schedule: cron 은 UTC 기준. 17 0 * * * = 00:17 UTC = KST 09:17.
 #   (정시 :00 은 러너 혼잡으로 지연이 크므로 분을 비워둠)
 # - workflow_dispatch: 필요 시 수동 실행.
@@ -130,6 +130,33 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+  # 코어 뮤테이션 — PR CI에서는 경로 필터로 코어에 닿는 변경만 돌린다(ci.yml mutation 주석 참고).
+  # import 그래프가 못 보는 드리프트를 여기서 매일 main 기준으로 잰다.
+  mutation-core:
+    name: Daily Mutation — 채점·통계 코어
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run mutation tests (scoring · stats core)
+        run: npm run test:mutation
+      - name: Upload mutation report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutation-report-daily
+          path: reports/mutation/
+          retention-days: 14
+          if-no-files-found: ignore
+
   # 저장 계층 뮤테이션 — PR CI에서는 경로 필터로 저장 계층을 건드린 변경만 돌린다
   # (ci.yml mutation-storage 주석 참고). 다른 테스트가 바뀌어도 이 점수가 조금씩 움직이므로,
   # 그 드리프트를 여기서 매일 main 기준으로 잰다.
@@ -163,7 +190,7 @@ jobs:
   notify:
     name: Notify on failure
     runs-on: ubuntu-latest
-    needs: [e2e, explore, nonfunctional, mutation-storage]
+    needs: [e2e, explore, nonfunctional, mutation-core, mutation-storage]
     if: ${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
     permissions:
       issues: write
@@ -178,6 +205,7 @@ jobs:
               ['기능 E2E', '${{ needs.e2e.result }}'],
               ['탐색 E2E', '${{ needs.explore.result }}'],
               ['비기능', '${{ needs.nonfunctional.result }}'],
+              ['코어 뮤테이션', '${{ needs.mutation-core.result }}'],
               ['저장 계층 뮤테이션', '${{ needs.mutation-storage.result }}'],
             ].filter(([, result]) => result === 'failure').map(([name]) => name).join(', ');
             const body = [

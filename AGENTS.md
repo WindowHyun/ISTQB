@@ -37,6 +37,8 @@ JS 브리지는 `android.md`의 계약 표가 정본이다. 웹과 네이티브�
 
 - `typecheck:test`는 테스트·e2e·`middleware.ts`·`scripts/**/*.test.ts`를 검사하는 유일한 명령이다. 앱 `tsconfig`는 이 파일들을 제외한다.
 - Playwright 스위트는 한 번에 하나만 실행한다. 모든 프로젝트가 포트 4173과 `dist/`를 공유해서, 동시에 띄우면 서로의 빌드를 덮어쓰고 플래키처럼 보이는 실패가 난다. 여러 스위트는 `npm run test:e2e:all`로 한 번에 돌린다.
+- 비용 순서: 반복 중에는 정적 검사·유닛과 바꾼 스펙 하나(`npx playwright test --project=react e2e/<스펙>`)로 좁혀 확인하고, 위 표의 전체 명령은 마무리에 한 번 돌린다. 같은 무거운 스위트(전체 E2E·뮤테이션)를 변경마다 되풀이하지 않는다. `check:changed --dry-run`으로 무엇이 돌지 먼저 본다.
+- 새 E2E를 쓰기 전에 그 계약이 유닛에서 이미 검사되는지 본다(`docs/harness/testing.md`의 계층 규칙). 느린 E2E는 건수와 진입 비용이 곱해져 스위트 전체를 키운다.
 - 엔진 계층(IndexedDB·Blob·서비스워커·Date 파싱)이나 렌더링을 크게 바꿨으면 배포 전에 실기기 Safari로 확인한다(`release-playbook.md` §7).
 
 ## 완료 기준
