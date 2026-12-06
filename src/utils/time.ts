@@ -16,6 +16,22 @@ export function formatClock(totalSeconds: number): string {
 const ROUND_DATE_FMT = new Intl.DateTimeFormat('ko-KR', { month: 'short', day: 'numeric' });
 const ROUND_TIME_FMT = new Intl.DateTimeFormat('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
 
+const SHORT_DATE_FMT = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric' });
+const SHORT_DATE_YEAR_FMT = new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
+
+/**
+ * 날짜만 찍는 짧은 표기(`12월 6일`, 다른 해면 `2025년 12월 6일`) — 오답 노트의 '최근 응시'처럼 시각이 필요 없는 자리.
+ * `formatRoundDate`와 같은 이유로 읽을 수 없는 값(없음·0·±8.64e15ms 밖의 가져온 값)은 던지거나 'Invalid Date'를
+ * 찍지 않고 빈 문자열을 돌려주며, 호출부는 그 칸을 그리지 않는다. 인자 없는 `toLocaleDateString()`은 로케일을 따라가
+ * 'Invalid Date'가 화면에 그대로 나갔다.
+ */
+export function formatShortDate(ms: number | undefined, now: Date = new Date()): string {
+  if (typeof ms !== 'number' || !(ms > 0)) return '';
+  const d = new Date(ms);
+  if (Number.isNaN(d.getTime())) return '';
+  return (d.getFullYear() === now.getFullYear() ? SHORT_DATE_FMT : SHORT_DATE_YEAR_FMT).format(d);
+}
+
 /**
  * 회차 응시 시각 표기. 날짜만 찍으면 하루에 여러 번 응시했을 때 세 줄이 모두 같은 값이라 방금 친 회차를
  * 가려낼 수 없다 — 오늘 회차는 시각만(`오늘 14:05`), 이전 회차는 날짜+시각(`10월 28일 14:05`)으로 보여준다.

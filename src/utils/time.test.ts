@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatClock, formatRoundDate } from './time';
+import { formatClock, formatRoundDate, formatShortDate } from './time';
 
 // 타이머 표시(1시간 미만 mm:ss / 이상 h:mm:ss) — 사이드바·모바일 상단바·결과 요약이 공유.
 describe('formatClock', () => {
@@ -59,5 +59,28 @@ describe('formatRoundDate', () => {
       expect(() => formatRoundDate(ms, now), String(ms)).not.toThrow();
       expect(formatRoundDate(ms, now), String(ms)).toBe('');
     }
+  });
+});
+
+// 날짜만 찍는 표기 — 오답 노트의 '최근 응시'. 가져온 백업의 읽을 수 없는 값은 'Invalid Date' 대신 빈 문자열이다.
+describe('formatShortDate', () => {
+  const now = new Date(2025, 9, 28, 18, 0);
+
+  it('올해는 월·일만, 다른 해는 연도를 붙인다', () => {
+    expect(formatShortDate(new Date(2025, 11, 6, 9, 5).getTime(), now)).toBe('12월 6일');
+    expect(formatShortDate(new Date(2024, 11, 6, 9, 5).getTime(), now)).toBe('2024년 12월 6일');
+  });
+
+  it('없거나 0·음수면 빈 문자열이다', () => {
+    expect(formatShortDate(undefined, now)).toBe('');
+    expect(formatShortDate(0, now)).toBe('');
+    expect(formatShortDate(-5, now)).toBe('');
+  });
+
+  // sanitizeHistory는 createdAt이 유한한 수인지만 본다 — 1e20은 그대로 들어와 Invalid Date가 된다.
+  it('Date가 읽지 못하는 값(1e20)은 던지지 않고 빈 문자열이다', () => {
+    expect(() => formatShortDate(1e20, now)).not.toThrow();
+    expect(formatShortDate(1e20, now)).toBe('');
+    expect(formatShortDate(Number.NaN, now)).toBe('');
   });
 });

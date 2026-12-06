@@ -642,6 +642,12 @@ body[data-qfont="large"] .option { font-size: 17.5px; }
   flex-direction: column;
   gap: 18px;
 }
+/* 본문 한글은 어절 단위로 줄바꿈한다 — 기본값이면 320~390px 폭에서 "요|구사항은"·"점|수대로"처럼 낱말이 중간에서
+   꺾여 읽기 어렵다(표 셀 .data-table은 이미 keep-all이다). 긴 영문·URL·식별자가 칸을 넘지 않게 break-word를 안전망으로 둔다.
+   anywhere가 아니라 break-word인 이유: anywhere는 최소 폭 계산까지 줄여, 지문 안의 표(.data-table)가 좁은 화면에서 스크롤 없이
+   글자 단위로 구겨진다 — 의도된 가로 스크롤(결정표)이 사라지고 읽을 수 없는 표가 된다(react-figures가 잡는다).
+   코드 블록(.code-block)은 white-space로 줄을 지키므로 영향이 없다. */
+.question-stem, .option-text, .feedback-body { word-break: keep-all; overflow-wrap: break-word; }
 .question-stem { font-size: 17px; line-height: 1.75; color: var(--text); }
 .question-figure { display: flex; justify-content: center; }
 .question-figure img { max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius); }
@@ -1547,6 +1553,9 @@ body[data-theme="dark"] .reference-image-frame {
 .code-block {
   display: block;
   white-space: pre;
+  /* 본문의 keep-all·anywhere를 물려받지 않는다 — 코드는 줄을 그대로 지키고 가로로 스크롤한다. */
+  word-break: normal;
+  overflow-wrap: normal;
   overflow-x: auto;
   /* 키보드로 스크롤하려면 포커스를 받아야 한다(parser.tsx renderCodeBlock).
      포커스가 어디 있는지 보이지 않으면 열어 준 의미가 없으므로 표시를 함께 둔다. */
@@ -1724,6 +1733,8 @@ body[data-theme="dark"] .reference-image-frame {
   .segmented button { min-height: 44px; }
   .actions > button { min-height: 44px; }
   .settings-open-btn { min-height: 44px; }
+  /* 세트 선택 select — 드로어의 유일한 40px 요소였다(패딩 11+11에 글자 줄 높이 약 18). */
+  .panel select { min-height: 44px; }
   /* 드로어 안 명시적 닫기 ✕ — Esc/백드롭을 모르는 사용자를 위한 가시적 탈출구. */
   .drawer-close {
     display: inline-flex;

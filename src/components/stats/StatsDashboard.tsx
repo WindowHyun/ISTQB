@@ -168,7 +168,7 @@ export const StatsDashboard = ({ histories, quickRounds = [], sets, duplicateGro
     <Modal title="학습 통계" onClose={onClose} headerExtra={headerExtra}>
       <div className="modal-body" data-testid="stats-dashboard">
         {roundCount === 0 ? (
-          <p>아직 채점한 기록이 없습니다. 시험·랜덤 모드에서 채점하면 여기에 누적됩니다.</p>
+          <p>아직 채점한 기록이 없습니다. 시험·챕터 미니 시험에서 채점하면 여기에 누적됩니다.</p>
         ) : (
           <>
             <div className="stats-pass-banner" data-testid="stats-pass-banner">

@@ -20,6 +20,7 @@ import { QuestionListHost } from '../quiz/QuestionListSheet';
 import { SetSheet } from './SetSheet';
 import { loadSetQuestions, peekSetQuestions } from '../../utils/questionLoader';
 import { MODE_LABEL } from '../../utils/modeLabel';
+import { formatShortDate } from '../../utils/time';
 import { formatAnswerList } from '../../utils/answerDisplay';
 import { useBackDismiss } from '../../hooks/useBackDismiss';
 import { useWrongNote } from '../../hooks/useWrongNote';
@@ -343,9 +344,9 @@ export const AppModals = () => {
         <Modal title="세트 변경" onClose={() => setPendingSetChange(null)}>
           <div className="modal-body confirm-body" data-testid="pending-set-change-modal">
             <p>
-              랜덤 모드로 <strong>{answered}문항</strong>을 푸는 중입니다.
+              챕터 미니 시험으로 <strong>{answered}문항</strong>을 푸는 중입니다.
               세트를 바꾸면 <strong>지금 뽑힌 문항과 답안이 사라집니다</strong>
-              (랜덤은 세트별로 보관하지 않습니다).
+              (미니 시험은 세트별로 보관하지 않습니다).
             </p>
             <div className="confirm-actions">
               <button type="button" data-testid="pending-set-change-cancel" onClick={() => setPendingSetChange(null)}>
@@ -516,16 +517,20 @@ export const AppModals = () => {
           title="오답 노트"
           icon="📒"
           // 열자마자 규모를 알려 준다 — 종전에는 스크롤해 봐야 몇 개인지 알 수 있었다.
-          subtitle={`퀵 ${quickWrongs.length}문항 · 세트 ${wrongNoteBySet.length}개`}
+          subtitle={[
+            // 퀵 오답은 24시간 임시 목록이라 대개 비어 있다 — "퀵 0문항"은 소음이라 있을 때만 적는다.
+            quickWrongs.length > 0 ? `퀵 ${quickWrongs.length}문항` : null,
+            `세트 ${wrongNoteBySet.length}개`,
+          ].filter(Boolean).join(' · ')}
           // 목록 사이를 가르던 전체 안내를 바닥으로 내린다.
           footer={selectedWrong ? undefined : (
-            <>세트별 오답은 <b>전 회차 누적</b>이고, 사이드바의 <b>‘오답 다시 풀기’</b>는 최근 채점 기준으로 출제됩니다.</>
+            <>세트별 오답은 <b>전 회차 누적</b>이고, 사이드바(모바일은 ☰ 메뉴)의 <b>‘오답 다시 풀기’</b>는 최근 채점 기준으로 출제됩니다.</>
           )}
           onClose={() => { setWrongNoteOpen(false); setWrongNoteSetId(null); }}
         >
           <div className="modal-body" data-testid="wrong-note">
             {wrongNoteBySet.length === 0 && quickWrongs.length === 0 ? (
-              <p>표시할 오답이 없습니다. (시험·랜덤 모드에서 채점하면 기록됩니다)</p>
+              <p>표시할 오답이 없습니다. (시험·미니 시험에서 채점하면 기록됩니다)</p>
             ) : !selectedWrong ? (
               // 1단계: 오답이 있는 세트 선택
               <>
@@ -602,7 +607,7 @@ export const AppModals = () => {
                           단일 모드 출처처럼 오표기된다. 회차 수 + 최근 날짜로 중립 표기. */}
                       <span className="wns-meta">
                         전 회차 합산({h.attemptCount}회) · 오답 {h.wrongItems?.length ?? 0}
-                        {h.latestCreatedAt ? ` · 최근 ${new Date(h.latestCreatedAt).toLocaleDateString('ko-KR')}` : ''}
+                        {formatShortDate(h.latestCreatedAt) ? ` · 최근 ${formatShortDate(h.latestCreatedAt)}` : ''}
                       </span>
                       <span className="wns-arrow" aria-hidden="true">›</span>
                     </button>
@@ -829,7 +834,7 @@ export const AppModals = () => {
               <p data-testid="grade-zero-warning">
                 <strong>한 문항도 풀지 않았습니다.</strong> 지금 채점하면
                 {' '}<strong>0점 회차로 기록</strong>되고 전 문항이 오답 노트에 쌓입니다.
-                그만두려면 사이드바의 ‘응시 포기’를 쓰세요 — 회차가 남지 않습니다.
+                그만두려면 사이드바(모바일은 ☰ 메뉴)의 ‘응시 포기’를 쓰세요 — 회차가 남지 않습니다.
               </p>
             ) : (
               <p>
