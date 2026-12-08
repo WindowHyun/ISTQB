@@ -5,7 +5,7 @@
 | 워크플로 | 트리거 | 하는 일 |
 | --- | --- | --- |
 | `ci.yml` | main push · PR · 수동 | 머지 게이트. 잡 15개 병렬(아래) |
-| `daily-e2e.yml` | 매일 KST 09:17 · 수동 | PR 게이트에서 뺀 무거운 검사 + main 기준 드리프트 감시. 실패하면 추적 이슈 |
+| `daily-e2e.yml` | 매주 월요일 KST 09:17 · 수동 | PR 게이트에서 뺀 무거운 검사 + main 기준 드리프트 감시. 실패하면 추적 이슈 |
 | `android-firebase.yml` | 수동 · `v*` 태그 | APK 빌드 → Firebase App Distribution. 절차는 [`../firebase-app-distribution.md`](../firebase-app-distribution.md) |
 
 ## `ci.yml` 잡

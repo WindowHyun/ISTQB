@@ -44,7 +44,7 @@ ISTQB Foundation Level v4.0 및 CSTS(SW 테스트 전문가) 한국어 기출 **
 - **PDF ↔ 데이터 전수 정합성 검증(상시 CI 게이트)** — 626문항을 **원본 PDF 13종에서 독립 추출해 지문·보기·해설 텍스트·정답 626문항·밑줄 강조 146곳·줄바꿈 자리 공백을 전수 대조**하는 게이트(`scripts/verify-pdf-data.py`, CI `pdf-data` job)를 상시 운영. 배포 전 6축 검수(텍스트·정답·밑줄·강조·이미지/그래프·표)로 표 구조 손실·그림 누락·밑줄 144곳 누락을 발견·교정해 현재 불일치 0. 더해 `npm run verify`로 정답·이미지·스키마 자동 점검 + 전 문항 렌더 스윕(HTTP 404·예외·깨진 이미지 0).
 - **자격증별 컷스코어·접근성** — ISTQB 65% / CSTS **검정방법별 배점 합산 75%**(세트마다 만점이 달라 필요 점수를 세트별로 산출) 합격 판정, 색각 대비 글리프·포커스 트랩·reduced-motion 등 a11y 반영.
 - **결함 RCA & 회귀 방지** — PDF 원본 ↔ 앱 렌더를 전수 대조해 결함을 찾고, 반복 결함의 근본원인을 분석해 **클래스 단위**로 차단(케이스별 회귀 테스트 추가).
-- **CI 품질 게이트** — GitHub Actions **14-job** 통과 시에만 머지: 기능·품질 11(lint(+테스트/e2e 타입검사)·verify·**pdf-data(원본 PDF 대조)**·unit·**mutation**·**mutation-storage(영속화 계층)**·build·android-build·e2e·**nonfunctional**·**apk(WebView)**) + **보안 3(의존성 감사·시크릿 스캔·CodeQL 정적분석)**. unit은 커버리지 임계값, mutation은 뮤테이션 스코어(코어 break 85 · 영속화 계층 break 68), build는 번들 크기 예산, nonfunctional은 성능·부하·메모리·타이머·오프라인·데이터 내구성까지 게이트. 추가로 **매일 예약 E2E**(`daily-e2e.yml`, KST 09:17)가 회귀를 상시 감시하고 실패 시 이슈로 알림.
+- **CI 품질 게이트** — GitHub Actions **14-job** 통과 시에만 머지: 기능·품질 11(lint(+테스트/e2e 타입검사)·verify·**pdf-data(원본 PDF 대조)**·unit·**mutation**·**mutation-storage(영속화 계층)**·build·android-build·e2e·**nonfunctional**·**apk(WebView)**) + **보안 3(의존성 감사·시크릿 스캔·CodeQL 정적분석)**. unit은 커버리지 임계값, mutation은 뮤테이션 스코어(코어 break 85 · 영속화 계층 break 68), build는 번들 크기 예산, nonfunctional은 성능·부하·메모리·타이머·오프라인·데이터 내구성까지 게이트. 추가로 **주간 예약 E2E**(`daily-e2e.yml`, 월요일 KST 09:17)가 회귀를 상시 감시하고 실패 시 이슈로 알림.
 
 ## QA 역량 매핑
 
