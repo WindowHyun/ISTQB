@@ -77,7 +77,6 @@ test.describe("시험 제한시간", () => {
   });
 });
 
-// react-flow-ux에서 옮김 — 제한시간 기능을 한 파일에서 본다
 test.describe("시험 제한시간(자격증별)", () => {
   test("ISTQB 시험은 60분 카운트다운으로 시작하고 게이트에 제한시간을 안내한다", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");

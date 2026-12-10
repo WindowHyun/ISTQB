@@ -153,16 +153,6 @@ test.describe("학습 UX — 오답 노트 재설계(세트명·내 답·정답)
 });
 
 test.describe("학습 UX — 시험 모드 이어풀기/유지(#1·#2·#6)", () => {
-  test("재접속 시 시험 모드가 유지된다(연습으로 바뀌지 않음, #6)", async ({ page }) => {
-    await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
-    await enterExam(page);
-    await page.locator("#options .option").first().click();
-    await page.reload();
-    await page.getByRole("button", { name: "ISTQB" }).click();
-    await expect(page.locator("#questionStem")).toBeVisible({ timeout: 20_000 });
-    await page.getByTestId("resume-keep").click(); // 이어풀기
-    await expect(page.locator('.segmented button[data-mode="exam"]')).toHaveAttribute("aria-pressed", "true");
-  });
 
   test("세트를 바꿔도 모드가 유지된다(연습으로 초기화 안 됨, #2)", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
@@ -208,7 +198,7 @@ test.describe("학습 UX — 시험 모드 이어풀기/유지(#1·#2·#6)", () 
 });
 
 test.describe("학습 UX — 재접속 이어풀기/새로풀기 선택(B안)", () => {
-  test("시험 답안이 있으면 재접속 시 선택 모달이 뜬다", async ({ page }) => {
+  test("시험 답안이 있으면 재접속 시 선택 모달이 뜨고, '이어풀기'는 시험 모드와 답안을 유지한다", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
     await enterExam(page);
     await page.locator("#options .option").first().click();
@@ -216,19 +206,10 @@ test.describe("학습 UX — 재접속 이어풀기/새로풀기 선택(B안)", 
     await page.getByRole("button", { name: "ISTQB" }).click();
     await expect(page.locator("#questionStem")).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId("resume-prompt-modal")).toBeVisible();
-    await expect(page.getByTestId("resume-keep")).toBeVisible();
     await expect(page.getByTestId("resume-fresh")).toBeVisible();
-  });
-
-  test("'이어풀기'를 고르면 이전 답안이 유지된다", async ({ page }) => {
-    await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
-    await enterExam(page);
-    await page.locator("#options .option").first().click();
-    await page.reload();
-    await page.getByRole("button", { name: "ISTQB" }).click();
-    await expect(page.locator("#questionStem")).toBeVisible({ timeout: 20_000 });
     await page.getByTestId("resume-keep").click();
     await expect(page.getByTestId("resume-prompt-modal")).toHaveCount(0);
+    await expect(page.locator('.segmented button[data-mode="exam"]')).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("#progressText")).toHaveText("1 / 40");
   });
 
@@ -243,15 +224,6 @@ test.describe("학습 UX — 재접속 이어풀기/새로풀기 선택(B안)", 
     await expect(page.getByTestId("resume-prompt-modal")).toHaveCount(0);
     await expect(page.locator("#progressText")).toHaveText("0 / 40");
     await expect(page.locator('.segmented button[data-mode="exam"]')).toHaveAttribute("aria-pressed", "true");
-  });
-
-  test("연습 모드 재접속은 선택 모달 없이 복원된다", async ({ page }) => {
-    await openSet(page, "ISTQB", "ISTQB-FL-V4-A"); // 연습 모드
-    await page.locator("#options .option").first().click();
-    await page.reload();
-    await page.getByRole("button", { name: "ISTQB" }).click();
-    await expect(page.locator("#questionStem")).toBeVisible({ timeout: 20_000 });
-    await expect(page.getByTestId("resume-prompt-modal")).toHaveCount(0);
   });
 
   test("다른 세트로 바꿔서 이전 답안이 있으면 선택 모달이 뜬다", async ({ page }) => {

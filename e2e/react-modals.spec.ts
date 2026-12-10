@@ -34,16 +34,6 @@ test.describe("엣지-모달", () => {
     await expect(page.getByTestId("stats-dashboard")).toContainText("아직 채점한 기록이 없습니다");
   });
 
-  test("채점 후 학습 통계에 이력 1건이 쌓인다", async ({ page }) => {
-    await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
-    await enterExam(page);
-    await page.locator("#options .option").first().click();
-    await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
-    await page.getByTestId("stats-open").click();
-    await expect(page.getByTestId("stats-dashboard").locator(".stl-rounds li")).toHaveCount(1);
-  });
-
   test("학습 통계 모달은 Esc로 닫힌다", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
     await page.getByTestId("stats-open").click();
@@ -52,13 +42,14 @@ test.describe("엣지-모달", () => {
     await expect(page.getByTestId("stats-dashboard")).toHaveCount(0);
   });
 
-  test("학습 통계 '이력 비우기'는 2단계 확인 후 비워진다", async ({ page }) => {
+  test("채점하면 학습 통계에 이력이 쌓이고, '이력 비우기'는 2단계 확인 후 비운다", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
     await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
     await page.getByTestId("stats-open").click();
+    await expect(page.getByTestId("stats-dashboard").locator(".stl-rounds li")).toHaveCount(1);
     await page.getByRole("button", { name: "이력 비우기" }).click();
     await page.getByTestId("stats-clear-confirm").click();
     await expect(page.getByTestId("stats-dashboard")).toContainText("아직 채점한 기록이 없습니다");
@@ -131,7 +122,7 @@ test.describe("엣지-모달", () => {
     await expect(page.getByTestId("settings-debug-off")).toHaveCount(0);
   });
 
-  test("오답 노트에서 문항 클릭 → 팝업 안에서 문제·내 답·정답을 본다", async ({ page }) => {
+  test("오답 노트에서 문항 클릭 → 본문 화면에서 문제·내 답·정답을 본다", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
     await enterExam(page);
     await page.locator("#options .option").first().click();
