@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { buildQuickPool, drawQuick } from '../hooks/useQuestions';
 import { makeCanonicalIdResolver } from './chapterStats';
 import { isQuestionCorrect, shortAnswerCandidates } from './answer';
+import { dataIndex, loadSets } from '../test-utils/dataset';
 
 /**
  * 모든 세트 검증 — 12세트 626문항을 세트 단위로 훑어 데이터 계약을 못 박는다.
@@ -14,9 +15,6 @@ import { isQuestionCorrect, shortAnswerCandidates } from './answer';
  * 문항이 수정될 때 조용히 깨질 수 있는 것들이다.
  */
 
-const dataRoot = path.resolve(process.cwd(), 'www/data');
-const readJson = (rel: string) => JSON.parse(fs.readFileSync(path.join(dataRoot, rel), 'utf8'));
-const index = readJson('index.json');
 
 interface Q {
   id?: string; number: number; type?: string; chapter?: string | null;
@@ -28,10 +26,9 @@ interface StemBlock {
   type?: string; text?: string; src?: string;
   items?: unknown[]; rows?: unknown[]; lines?: unknown[];
 }
-interface SetEntry { id: string; certification: string; title: string; path: string }
 
-const sets: SetEntry[] = index.sets;
-const loaded = sets.map((s) => ({ set: s, questions: readJson(s.path.replace(/^\.\//, '')).questions as Q[] }));
+const sets = dataIndex.sets;
+const loaded = loadSets<Q>();
 
 describe('모든 세트 — 구조 계약', () => {
   it('index.json이 12세트를 싣고 있다', () => {
@@ -81,7 +78,7 @@ describe('모든 세트 — 구조 계약', () => {
 });
 
 describe('모든 세트 — 퀵 랜덤 풀 기여', () => {
-  const canonical = makeCanonicalIdResolver(index.duplicateGroups);
+  const canonical = makeCanonicalIdResolver(dataIndex.duplicateGroups);
 
   it.each([['ISTQB'], ['CSTS']])('%s — 모든 세트가 퀵 풀에 문항을 낸다', (cert) => {
     const perSet = loaded
@@ -128,7 +125,7 @@ describe('모든 세트 — 퀵 랜덤 풀 기여', () => {
 });
 
 describe('모든 세트 — 재수록 그룹표 정합', () => {
-  const groups: string[][] = index.duplicateGroups;
+  const groups: string[][] = dataIndex.duplicateGroups;
   const allIds = new Set(loaded.flatMap(({ questions }) => questions.map((q) => q.id!)));
 
   it('표의 모든 id가 실재하고 그룹마다 서로 다른 세트에서 왔다', () => {

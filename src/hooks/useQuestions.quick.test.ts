@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildQuickPool, drawQuick, type Question } from './useQuestions';
 import { makeCanonicalIdResolver } from '../utils/chapterStats';
+import { seeded } from '../test-utils/seeded';
 
 /**
  * drawQuick은 shuffleQuestions(= Math.random)를 거친다. 시드를 고정하지 않으면 아래
@@ -17,16 +18,6 @@ import { makeCanonicalIdResolver } from '../utils/chapterStats';
  * 스위트를 돌리므로 반드시 걸린다 — 실제로 Stryker 초기 실행이 이걸로 멈췄다.
  * 시드를 고정해 결정적으로 만든다(useQuestions.draw.test.ts와 같은 절차).
  */
-function seeded(seed: number) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 afterEach(() => vi.restoreAllMocks());
 
