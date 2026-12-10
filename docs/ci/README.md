@@ -18,7 +18,7 @@
 | `unit` | `npm run test:cov` | 유닛 + 커버리지 바닥(값은 `vitest.config.ts`) |
 | `mutation` | `npm run test:mutation` | 채점·통계 순수 로직(break 85) |
 | `mutation-storage` | `npm run test:mutation:storage` | 저장 계층(break 68). **경로 필터** — 아래 참고 |
-| `build` | `build` + `size` | 번들 예산(gzip JS 140KB·CSS 12KB, 서비스워커 포함) |
+| `build` | `build` + `size` | 번들 예산(gzip JS 150KB·CSS 13KB, 서비스워커 포함) |
 | `android-build` | `build` → `cap sync` → 낡은 `android/` 검사 → `assembleDebug` | 네이티브 컴파일·JS 브리지 시그니처 |
 | `e2e` | `npm run test:e2e` | 기능 E2E(`react` 프로젝트) |
 | `e2e-sweep` | `explore-fullsweep` · `explore-fullgrade`, 탐색 스펙이 바뀌면 `explore` 전체 | 626문항 전수 렌더·12세트 완주. **경로 필터** — 데이터·렌더 경로나 탐색 스펙·E2E 공용 헬퍼가 바뀐 PR만 |
