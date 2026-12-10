@@ -1,6 +1,6 @@
 import { Page, expect } from "@playwright/test";
 
-// React E2E 공용 헬퍼 (스펙 아님 — testMatch /react-*.spec.ts/ 에 안 잡힘).
+// E2E 공용 헬퍼 (스펙 아님 — 어느 프로젝트의 testMatch에도 안 잡힌다).
 
 export const modeBtn = (page: Page, label: string) =>
   page.locator(".segmented button", { hasText: new RegExp(`^${label}$`) }).first();
@@ -227,7 +227,7 @@ export function quickStat(page: Page, cell: "solved" | "correct" | "wrong" | "st
  * **잠김을 종료 신호로 삼아** 하나씩 늘려 가며 누른다.
  *
  * ── 이 헬퍼를 복사하지 말 것 ──────────────────────────────────────────────
- * 종전에는 같은 이름의 사본이 `react-quick`(구 quick-resilience)·`explore-consistency`에 하나씩 더
+ * 종전에는 같은 이름의 사본이 다른 스펙 두 곳에 더
  * 있었고, 셋이 서로 다른 교훈만 배운 채 갈라졌다. 사본 하나는 '유형이 뜰 때까지 기다린다'를,
  * 원본은 '서답형은 확인 버튼을 눌러야 확정된다'를 배웠지만 **복수정답은 아무도 몰랐다.**
  * 그래서 원본을 고쳐도 사본을 쓰는 스펙은 그대로 깨졌다(퀵 첫 문항이 복수정답으로 뽑히는
@@ -511,4 +511,43 @@ export async function gotoStable(page: Page, url = "/") {
     await page.waitForTimeout(1000);
     await page.goto(url);
   }
+}
+
+/** 모드 세그먼트가 보이게 한다 — 모바일(≤880px)에서는 드로어 안에 있다. */
+export async function openBar(page: Page) {
+  if (!(await page.locator(".segmented").isVisible())) await page.getByTestId("drawer-open").click();
+}
+
+/** 현재 문항을 세트 JSON의 정답으로 맞히고 문항 번호를 돌려준다. `setPath`는 `/data/` 아래 경로. */
+export async function answerCurrentCorrectly(page: Page, setPath: string) {
+  const data = await (await page.request.get(`/data/${setPath}`)).json();
+  const title = (await page.locator("#questionTitle").textContent()) || "";
+  const num = parseInt(title.match(/문제 (\d+)/)?.[1] || "0", 10);
+  const q = data.questions.find((x: { number: number }) => x.number === num);
+  for (const key of q.answer) {
+    await page
+      .locator("#options .option")
+      .filter({ has: page.locator(".option-key", { hasText: new RegExp(`^${key.toUpperCase()}$`) }) })
+      .first()
+      .click();
+  }
+  return num;
+}
+
+export const SAFE_TOP = 28; // Pixel 계열 상태바 실측치 근사(CSS px)
+export const SAFE_BOTTOM = 24; // 제스처 내비게이션 바
+
+/** APK 안전영역 모사 — MainActivity.injectSafeAreaInsets()처럼 문서 생성 직후 변수를 주입한다. */
+export async function simulateApkInsets(page: Page) {
+  await page.addInitScript(
+    ([top, bottom]) => {
+      const apply = () => {
+        document.documentElement.style.setProperty("--safe-top", `${top}px`);
+        document.documentElement.style.setProperty("--safe-bottom", `${bottom}px`);
+      };
+      if (document.documentElement) apply();
+      document.addEventListener("DOMContentLoaded", apply);
+    },
+    [SAFE_TOP, SAFE_BOTTOM],
+  );
 }

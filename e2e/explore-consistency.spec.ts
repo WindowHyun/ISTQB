@@ -1,5 +1,5 @@
 import { test, expect, Page } from "./fixtures";
-import { answerCurrent, flushSaves, goNextQuestion, openProduct, waitForList } from "./helpers";
+import { answerCurrent, flushSaves, goNextQuestion, openProduct, waitForList, openBar } from "./helpers";
 
 /**
  * 정합성 테스트 — 같은 사실이 화면마다 같은 값으로 보이는가.
@@ -12,10 +12,6 @@ import { answerCurrent, flushSaves, goNextQuestion, openProduct, waitForList } f
 
 const problems: string[] = [];
 const bad = (s: string) => { problems.push(s); console.log("  ✗ " + s); };
-
-async function openBar(page: Page) {
-  if (!(await page.locator(".segmented").isVisible())) await page.getByTestId("drawer-open").click();
-}
 
 async function answerAll(page: Page, max: number) {
   for (let i = 0; i < max; i += 1) {

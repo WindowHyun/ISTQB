@@ -1,5 +1,5 @@
 import { test, expect, Page } from "./fixtures";
-import { answerCurrent, gotoStable, openProduct, settleMode } from "./helpers";
+import { answerCurrent, gotoStable, openProduct, settleMode, openBar } from "./helpers";
 
 /**
  * 페어와이즈(all-pairs) 조합 테스트.
@@ -107,10 +107,6 @@ function uncoveredTuples(t: number, chosen: Combo[]): number {
     for (const set of sets) need.delete(set.map((i) => `${keys[i]}=${c[keys[i]]}`).join("|"));
   }
   return need.size;
-}
-
-async function openBar(page: Page) {
-  if (!(await page.locator(".segmented").isVisible())) await page.getByTestId("drawer-open").click();
 }
 
 async function enter(page: Page, c: Combo) {

@@ -1,9 +1,8 @@
 import { expect, Page, test } from "./fixtures";
-import { enterExam, isReddish, modeBtn, openProduct, openSet, settle, submitGrade } from "./helpers";
+import { enterExam, isReddish, modeBtn, openProduct, openSet, settle, submitGrade, answerCurrentCorrectly } from "./helpers";
 
 // 학습 통계 — 요약·회차 타임라인·약점 분석·챕터 분모.
 
-// ── react-stats.spec.ts에서 합침 ────────────────────────────────────────
 interface SeedSet {
   setId: string;
   certification: "istqb" | "csts";
@@ -319,11 +318,15 @@ test.describe("학습 통계", () => {
           const time = li.querySelector(".stl-round-time")?.getBoundingClientRect();
           const date = li.querySelector(".stl-round-date")?.getBoundingClientRect();
           const del = li.querySelector(".stl-round-del")!.getBoundingClientRect();
+          const tail = li.querySelector(".stl-round-tail")?.getBoundingClientRect();
+          const mid = (r: DOMRect) => r.top + r.height / 2;
+          // 소요 시간이 놓인 줄의 오른쪽 끝 — 글꼴 폭에 따라 날짜·✕ 덩어리가 같은 줄에 들어오기도 하고 아랫줄로 접히기도 한다.
+          const timeLineRight = time && (tail && Math.abs(mid(tail) - mid(time)) <= 6 ? tail.right : time.right);
           return {
             left: box.left, right: box.right, innerRight: inner(li),
             // 칸이 없으면 null — 없는 칸의 관계를 0으로 쳐서 통과시키지 않는다.
-            timeRight: time ? time.right : null,
-            dateDelSameLine: date ? Math.abs((date.top + date.height / 2) - (del.top + del.height / 2)) : null,
+            timeLineRight: timeLineRight ?? null,
+            dateDelSameLine: date ? Math.abs(mid(date) - mid(del)) : null,
           };
         });
         return { headLeft: head.left, headRight: head.right, rows };
@@ -332,9 +335,9 @@ test.describe("학습 통계", () => {
       for (const r of timeline.rows) {
         expect(Math.abs(r.left - timeline.headLeft), `회차 행이 카드 안쪽 여백에 맞지 않는다(들여쓰기): 행 ${r.left} · 카드 ${timeline.headLeft}`).toBeLessThanOrEqual(1);
         expect(r.right, "회차 행이 카드 오른쪽을 넘었다").toBeLessThanOrEqual(timeline.headRight + 1);
-        // ② 소요 시간은 모든 회차 행에서 행의 오른쪽 끝에 붙는다 — 첫 회차(증감 없음)만 왼쪽에 붙던 결함. 줄이 접혀도 같은 쪽이다.
-        expect(r.timeRight, "소요 시간 칸이 없다 — 시드가 바뀌었다").not.toBeNull();
-        expect(Math.abs(r.timeRight! - r.innerRight), `소요 시간이 오른쪽 끝에 붙지 않았다: ${r.timeRight} · 행 안쪽 끝 ${r.innerRight}`).toBeLessThanOrEqual(1);
+        // ② 소요·날짜·✕는 모든 회차 행에서 오른쪽에 모인다 — 첫 회차(증감 없음)만 소요 시간이 왼쪽에 붙던 결함. 줄이 접혀도 같은 쪽이다.
+        expect(r.timeLineRight, "소요 시간 칸이 없다 — 시드가 바뀌었다").not.toBeNull();
+        expect(Math.abs(r.timeLineRight! - r.innerRight), `소요 시간 줄이 오른쪽 끝에 붙지 않았다: ${r.timeLineRight} · 행 안쪽 끝 ${r.innerRight}`).toBeLessThanOrEqual(1);
         // ③ 날짜와 ✕는 한 덩어리 — 줄이 접혀도 ✕만 혼자 아랫줄로 떨어지지 않는다.
         expect(r.dateDelSameLine, "날짜 칸이 없다 — 시드가 바뀌었다").not.toBeNull();
         expect(r.dateDelSameLine!, `회차 행의 ✕가 날짜와 다른 줄에 있다(${r.dateDelSameLine}px)`).toBeLessThanOrEqual(6);
@@ -614,7 +617,6 @@ test.describe("챕터 분모 — 세트 간 재수록", () => {
   });
 });
 
-// ── react-phase2.spec.ts에서 합침 ────────────────────────────────────────
 // Phase 2 — 학습 누적: 결과 모달의 "직전 회차 대비" 비교 + 학습 통계의 세트별 회차 타임라인.
 
 test.describe("학습 누적 — 회차 비교·타임라인(Phase 2)", () => {
@@ -703,24 +705,7 @@ test.describe("학습 누적 — 회차 비교·타임라인(Phase 2)", () => {
   });
 });
 
-// ── react-weakness.spec.ts에서 합침 ────────────────────────────────────────
 // Phase 3: 챕터별 약점 분석·챕터 집중 연습·오답노트 전 회차 합산.
-
-// 현재 표시 중인 문항을 데이터 정답으로 맞힌다(세트 JSON에서 정답 키를 조회).
-async function answerCurrentCorrectly(page: Page, setPath: string) {
-  const data = await (await page.request.get(`/data/${setPath}`)).json();
-  const title = (await page.locator("#questionTitle").textContent()) || "";
-  const num = parseInt(title.match(/문제 (\d+)/)?.[1] || "0", 10);
-  const q = data.questions.find((x: { number: number }) => x.number === num);
-  for (const key of q.answer) {
-    await page
-      .locator("#options .option")
-      .filter({ has: page.locator(".option-key", { hasText: new RegExp(`^${key.toUpperCase()}$`) }) })
-      .first()
-      .click();
-  }
-}
-
 test.describe("약점 분석(Phase 3)", () => {
   test("채점하면 통계에 챕터별 정답률이 뜨고, '연습'으로 챕터 집중 연습에 진입한다", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");

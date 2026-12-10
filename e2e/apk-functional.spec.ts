@@ -1,5 +1,5 @@
 import { test, expect, Page } from "./fixtures";
-import { enterExamMobile, expectSolved, openSet, submitGrade, closeResult, answerCurrent, quickNext } from "./helpers";
+import { enterExamMobile, expectSolved, openSet, submitGrade, closeResult, answerCurrent, quickNext, simulateApkInsets, SAFE_TOP, SAFE_BOTTOM } from "./helpers";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // APK(WebView) 기능 테스트 — Android 폰 에뮬레이션 + MainActivity의 안전영역
@@ -8,25 +8,6 @@ import { enterExamMobile, expectSolved, openSet, submitGrade, closeResult, answe
 // 전용 프로젝트(apk)에서 Pixel 7 디바이스 프로파일 + WebView UA로 돈다.
 // 배경: 실기기에서 상단 헤더·☰ 버튼이 가려지던 결함(2026-07 수리)의 재발 방지.
 // ─────────────────────────────────────────────────────────────────────────────
-
-const SAFE_TOP = 28; // Pixel 계열 상태바 실측치 근사(CSS px)
-const SAFE_BOTTOM = 24; // 제스처 내비게이션 바
-
-// MainActivity.injectSafeAreaInsets()와 동일한 효과 — 문서 생성 직후 주입.
-async function simulateApkInsets(page: Page) {
-  await page.addInitScript(
-    ([top, bottom]) => {
-      const apply = () => {
-        document.documentElement.style.setProperty("--safe-top", `${top}px`);
-        document.documentElement.style.setProperty("--safe-bottom", `${bottom}px`);
-      };
-      if (document.documentElement) apply();
-      document.addEventListener("DOMContentLoaded", apply);
-    },
-    [SAFE_TOP, SAFE_BOTTOM],
-  );
-}
-
 
 test.describe("APK 기능 · 상단 안전영역", () => {
   test.beforeEach(async ({ page }) => simulateApkInsets(page));

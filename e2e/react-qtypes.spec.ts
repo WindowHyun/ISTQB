@@ -110,18 +110,14 @@ test.describe("문항 유형", () => {
     await expect(page.locator("#options .option.correct")).toHaveCount(1);
   });
 
-  test("연습에서 오답을 고르면 .wrong 스타일이 적용된다", async ({ page }) => {
+  test("연습에서 오답을 고르면 고른 보기는 .wrong, 정답 보기는 .correct가 된다", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
     await modeBtn(page, "연습").click();
-    // 정답이 아닌 보기를 찾아 클릭: 첫 보기가 정답이면 두번째
     const opts = page.locator("#options .option");
-    await opts.first().click();
-    await expect(page.locator("#feedback")).toBeVisible({ timeout: 4_000 });
-    const wrong = await page.locator("#options .option.wrong").count();
-    const correct = await page.locator("#options .option.correct").count();
-    // 정답 표시(correct)는 항상 있어야 하고, 내가 고른 게 오답이면 wrong도 존재
-    expect(correct).toBeGreaterThanOrEqual(1);
-    expect(wrong).toBeGreaterThanOrEqual(0);
+    await opts.nth(0).click(); // 1번 문항의 정답은 C — A는 오답이다
+    await expect(opts.nth(0)).toHaveClass(/\bwrong\b/);
+    await expect(opts.nth(2)).toHaveClass(/\bcorrect\b/);
+    await expect(page.locator("#options .option.wrong")).toHaveCount(1);
   });
 
   test("단답형: 수치 답은 단위를 붙이든 빼든 정답이다", async ({ page }) => {

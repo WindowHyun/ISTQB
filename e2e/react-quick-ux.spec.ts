@@ -1,5 +1,5 @@
 import { expect, Page, test } from "./fixtures";
-import { answerCurrent, enterQuick, goNextQuestion, gotoStable, openProduct, pinQuickDraw, quickNext, quickStat, selectCurrent, settle } from "./helpers";
+import { answerCurrent, enterQuick, goNextQuestion, gotoStable, openProduct, pinQuickDraw, quickNext, quickStat, selectCurrent, settle, openBar } from "./helpers";
 
 /**
  * 조건이 곧 참이 되는지 — 되면 true, 제한 안에 안 되면 false. 고정 대기 대신 쓴다.
@@ -12,13 +12,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 // 퀵 조작·UI — 패널·점수판·이동 수단·axe·터치 타깃·대비.
 
-// ── react-quick-ux.spec.ts에서 합침 ────────────────────────────────────────
 /** 퀵 진입 UI 계약 — 패널 위치, 세트 컨트롤 부재, 헤더 점수판, 결과 모달의 오답노트 진입로 제거. */
-
-async function openBar(page: Page) {
-  if (!(await page.locator(".segmented").isVisible())) await page.getByTestId("drawer-open").click();
-}
-
 test("퀵 패널은 풀이 모드 아래에 있다(세트 계열 컨트롤을 가르지 않는다)", async ({ page }) => {
   await page.goto("/");
   await openProduct(page, "ISTQB");
@@ -461,7 +455,6 @@ test("퀵에는 앞으로 가는 ›가 없고, → 키도 채점 전에는 움�
   await expect(page.locator("#questionTitle")).not.toHaveText(first);
 });
 
-// ── react-uiux-quick.spec.ts에서 합침 ────────────────────────────────────────
 /**
  * 퀵 랜덤 UI/UX 검사.
  *

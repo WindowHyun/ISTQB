@@ -5,13 +5,6 @@ const figureImg = "#questionFigure img, #questionStem img";
 
 // 엣지: 콘텐츠 렌더링·라이트박스·콘솔·토스트.
 test.describe("엣지-콘텐츠", () => {
-  test("그림 문항(Q23)의 figure 이미지가 로드된다", async ({ page }) => {
-    await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
-    await gotoQuestion(page, 23);
-    const img = page.locator(figureImg).first();
-    await expect(img).toBeVisible();
-    expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
-  });
 
   test("그림 클릭 시 앱 내 라이트박스가 열린다(새 탭 아님)", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
@@ -158,7 +151,6 @@ test.describe("엣지-콘텐츠 표시 수정 회귀", () => {
     expect(await stem.locator(".indent-1").count()).toBeGreaterThanOrEqual(4); // 1.1·1.2·2.1·2.2·2.3
   });
 
-  // react-debug에서 옮김(나머지는 이 파일과 중복)
   test("'끄기'를 누르면 콘솔이 사라지고 새로고침해도 꺼져 있다", async ({ page }) => {
     await page.goto("/?debug");
     await page.getByTestId("debug-fab").click();
@@ -168,7 +160,6 @@ test.describe("엣지-콘텐츠 표시 수정 회귀", () => {
     await expect(page.getByTestId("debug-fab")).toHaveCount(0);
   });
 
-  // react-content에서 옮김(나머지는 이 파일·edge-figtable·edge-nav와 중복)
   // 진행률 막대(#progressFill)를 보는 E2E는 이것뿐이다 — 텍스트(#progressText)나 순수 계산
   // (progressPercent)만 보면 사이드바 막대와의 배선이 끊겨도 통과한다.
   test("답을 고르면 진행률 텍스트와 막대가 갱신된다", async ({ page }) => {
