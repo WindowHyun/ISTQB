@@ -3,6 +3,7 @@ package com.local.istqbfl;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -42,6 +43,18 @@ public class MainActivity extends BridgeActivity {
       webView.addJavascriptInterface(new BackupBridge(this), "AndroidBackup");
       webView.addJavascriptInterface(new ThemeBridge(), "AndroidTheme");
       injectSafeAreaInsets(webView);
+    }
+  }
+
+  /**
+   * OS 테마가 바뀌면 웹에 알린다. uiMode는 configChanges에 있어 액티비티가 다시 만들어지지 않는다.
+   */
+  @Override
+  public void onConfigurationChanged(Configuration newConfig) {
+    super.onConfigurationChanged(newConfig);
+    if (getBridge() != null && getBridge().getWebView() != null) {
+      getBridge().getWebView().evaluateJavascript(
+        "window.dispatchEvent(new Event('android-uimode-change'))", null);
     }
   }
 
@@ -96,6 +109,13 @@ public class MainActivity extends BridgeActivity {
    * 하나로 둔다. 여기서 팔레트를 복제하면 토큰이 바뀔 때 조용히 어긋난다.
    */
   public class ThemeBridge {
+    /** OS가 다크 모드인가. WebView의 prefers-color-scheme이 어긋나는 기기가 있어 직접 알려 준다. */
+    @JavascriptInterface
+    public boolean isSystemDark() {
+      int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+      return night == Configuration.UI_MODE_NIGHT_YES;
+    }
+
     @JavascriptInterface
     public void setSystemBars(String colorHex, boolean lightBar) {
       final int color;

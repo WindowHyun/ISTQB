@@ -19,6 +19,8 @@ interface AndroidBackupBridge {
 interface AndroidThemeBridge {
   /** @param colorHex 바 배경색(#rrggbb) @param lightBar 배경이 밝은가(아이콘을 어둡게) */
   setSystemBars(colorHex: string, lightBar: boolean): void;
+  /** OS가 다크 모드인가. WebView의 prefers-color-scheme은 믿을 수 없다 — utils/systemTheme.ts */
+  isSystemDark?(): boolean;
 }
 interface Window {
   AndroidBackup?: AndroidBackupBridge;

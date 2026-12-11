@@ -14,6 +14,7 @@ import { useBackDismiss } from '../hooks/useBackDismiss';
 import { BACK_PRIORITY, initHardwareBackButton } from '../utils/backGuard';
 import { watchSystemBarColors } from '../utils/nativeSystemBars';
 import { isAtProductGate } from '../utils/sessionDerive';
+import { Icon } from '../components/common/Icon';
 
 const Sidebar = React.lazy(() => import('../components/layout/Sidebar').then(module => ({ default: module.Sidebar })));
 const QuestionWorkspace = React.lazy(() => import('../components/quiz/QuestionWorkspace').then(module => ({ default: module.QuestionWorkspace })));
@@ -126,7 +127,7 @@ export const App = () => {
       // 게이트도 경계 안에 둔다 — 종전에는 워크스페이스만 감싸서, 제품 선택 화면에서
       // 렌더 예외가 나면 폴백 없이 백지가 됐다(재시도 버튼조차 없다).
       <ErrorBoundary>
-      <section className="product-gate" aria-labelledby="productGateTitle">
+      <main className="product-gate" aria-labelledby="productGateTitle">
         <div className="product-gate-stack">
         <div className="product-gate-inner">
           <p className="product-eyebrow">Practice App</p>
@@ -173,7 +174,7 @@ export const App = () => {
               data-testid="guide-open"
               onClick={() => setGuideOpen(true)}
             >
-              📖 사이트 사용법
+              <Icon name="book" />사이트 사용법
             </button>
             <a
               className="gate-guide-btn feedback-link"
@@ -182,7 +183,7 @@ export const App = () => {
               rel="noopener noreferrer"
               data-testid="feedback-link-gate"
             >
-              📝 이슈·보완점 제보
+              <Icon name="report" />이슈·보완점 제보
             </a>
           </div>
           <AnalyticsNotice variant="gate" />
@@ -192,10 +193,13 @@ export const App = () => {
           <h2>제공 콘텐츠</h2>
           <ul className="gate-content-list">
             <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>기출·예제 626문항</strong> — ISTQB FL v4.0 샘플문제 5세트, CSTS 기출·예제 7세트 전체 수록</span></li>
-            <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>연습·시험·랜덤·오답·퀵 5가지 모드</strong> — 즉시 채점 연습부터 제한시간이 있는 실전 CBT형 시험까지</span></li>
+            <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>연습·시험·퀵·오답 4가지 모드</strong> — 즉시 채점 연습부터 제한시간이 있는 실전 CBT형 시험까지</span></li>
             <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>챕터별 약점 분석</strong> — ISTQB 6챕터·CSTS 6도메인 단위 정답률과 회차별 성장 추이</span></li>
             <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>오답노트 자동 누적</strong> — 세트별 전 회차 오답 합집합, 퀵 모드 오답은 24시간 임시 목록</span></li>
-            <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>오프라인 PWA</strong> — 설치 후 인터넷 없이 전 세트 풀이, 진행 상태 자동 저장</span></li>
+            {/* APK에서는 이미 설치된 앱이라 'PWA·설치 후'라는 말이 맞지 않는다. */}
+            <li><span className="gci-bullet" aria-hidden="true">·</span><span>{window.AndroidTheme
+              ? <><strong>오프라인 풀이</strong> — 인터넷 없이 전 세트 풀이, 진행 상태 자동 저장</>
+              : <><strong>오프라인 PWA</strong> — 설치 후 인터넷 없이 전 세트 풀이, 진행 상태 자동 저장</>}</span></li>
           </ul>
         </section>
 
@@ -246,7 +250,7 @@ export const App = () => {
         </footer>
         </div>
         {guideOpen && <UserGuide onClose={() => setGuideOpen(false)} />}
-      </section>
+      </main>
       </ErrorBoundary>
     );
   }
@@ -258,6 +262,8 @@ export const App = () => {
         <a className="skip-link" href="#questionStem">본문 바로가기</a>
         <MobileTopBar />
         <main className="app-shell" data-drawer={drawerOpen ? 'open' : 'closed'} aria-label={`${activeProduct.toUpperCase()} 문제풀이 앱`}>
+          {/* 모바일에서는 사이드바(h1)가 닫힌 드로어 안이라 화면에 최상위 제목이 없다. */}
+          {!drawerOpen && <h1 className="sr-only mobile-page-title">{activeProduct.toUpperCase()} 문제 풀이</h1>}
           <ModeAnnouncer />
           <Sidebar />
           {drawerOpen && <div className="drawer-backdrop" onClick={() => setDrawerOpen(false)} aria-hidden="true" />}

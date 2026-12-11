@@ -1,3 +1,4 @@
+import { Icon } from '../common/Icon';
 import React, { useEffect, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useQuizStore, QUICK_SET_ID } from '../../store/useQuizStore';
@@ -514,12 +515,12 @@ export const AppModals = () => {
       {wrongNoteOpen && (
         <Modal
           title="오답 노트"
-          icon="📒"
+          icon={<Icon name="notebook" />}
           // 열자마자 규모를 알려 준다 — 종전에는 스크롤해 봐야 몇 개인지 알 수 있었다.
           subtitle={`퀵 ${quickWrongs.length}문항 · 세트 ${wrongNoteBySet.length}개`}
           // 목록 사이를 가르던 전체 안내를 바닥으로 내린다.
           footer={selectedWrong ? undefined : (
-            <>세트별 오답은 <b>전 회차 누적</b>이고, 사이드바의 <b>‘오답 다시 풀기’</b>는 최근 채점 기준으로 출제됩니다.</>
+            <>세트별 오답은 <b>전 회차 누적</b>이고, <b>‘오답 다시 풀기’</b>는 최근 채점 기준으로 출제됩니다.</>
           )}
           onClose={() => { setWrongNoteOpen(false); setWrongNoteSetId(null); }}
         >
@@ -534,7 +535,7 @@ export const AppModals = () => {
               {quickWrongs.length > 0 && (
                 <section className="quick-wrong-note" data-testid="quick-wrong-note">
                   <div className="wn-sec-head">
-                    <h4>⚡ 최근 퀵 오답</h4>
+                    <h4><Icon name="bolt" />최근 퀵 오답</h4>
                     <span className="wn-sec-badge">24시간 뒤 삭제</span>
                   </div>
                   <p className="stats-hint">
@@ -578,13 +579,13 @@ export const AppModals = () => {
                 </section>
               )}
               <div className="wn-sec-head">
-                <h4>📗 세트별 오답</h4>
+                <h4><Icon name="notebook" />세트별 오답</h4>
               </div>
               {wrongNoteBySet.length === 0 && (
                 // 빈 상태를 형태로 보여 준다 — 종전에는 본문과 같은 크기의 한 줄이라
                 // '내용'인지 '없음'인지 구분이 되지 않았다.
                 <p className="wn-empty" data-testid="wrong-note-sets-empty">
-                  <span aria-hidden="true">🗂️</span>
+                  <span aria-hidden="true"><Icon name="folder" /></span>
                   아직 없습니다 — 시험·미니 시험에서 채점하면 세트별로 모입니다.
                 </p>
               )}
@@ -722,7 +723,7 @@ export const AppModals = () => {
                 data-testid="guide-open-settings"
                 onClick={() => { setSettingsOpen(false); setGuideOpen(true); }}
               >
-                📖 사이트 사용법
+                <Icon name="book" />사이트 사용법
               </button>
             </section>
 
@@ -829,7 +830,7 @@ export const AppModals = () => {
               <p data-testid="grade-zero-warning">
                 <strong>한 문항도 풀지 않았습니다.</strong> 지금 채점하면
                 {' '}<strong>0점 회차로 기록</strong>되고 전 문항이 오답 노트에 쌓입니다.
-                그만두려면 사이드바의 ‘응시 포기’를 쓰세요 — 회차가 남지 않습니다.
+                그만두려면 메뉴의 ‘응시 포기’를 쓰세요 — 회차가 남지 않습니다.
               </p>
             ) : (
               <p>

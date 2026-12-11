@@ -21,9 +21,14 @@
       (function () {
         try {
           var pref = localStorage.getItem('istqb-theme') || 'system';
+          // APK는 네이티브에 직접 묻는다 — src/utils/systemTheme.ts와 같은 우선순위.
+          var native = window.AndroidTheme && window.AndroidTheme.isSystemDark;
           var dark =
             pref === 'dark' ||
-            (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            (pref === 'system' &&
+              (native
+                ? window.AndroidTheme.isSystemDark()
+                : window.matchMedia('(prefers-color-scheme: dark)').matches));
           document.body.dataset.theme = dark ? 'dark' : 'light';
           var font = localStorage.getItem('istqb-q-font');
           if (font) document.body.dataset.qfont = font;

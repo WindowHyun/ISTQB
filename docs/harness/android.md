@@ -20,6 +20,7 @@ npm run test:apk   # Pixel 7 + WebView UA + 안전영역 모사
 | --- | --- | --- | --- |
 | `AndroidBackup` | `MainActivity.BackupBridge` | `src/utils/storage.ts` | 백업 저장이 브라우저 다운로드로 폴백 |
 | `AndroidTheme` | `MainActivity.ThemeBridge` | `src/utils/nativeSystemBars.ts` | 시스템 바 색이 라이트로 고정(다크에서 흰 띠) |
+| `AndroidTheme.isSystemDark()` + `android-uimode-change` 이벤트 | `MainActivity.ThemeBridge` · `onConfigurationChanged` | `src/utils/systemTheme.ts` · `index.vite.html` 프리페인트 | WebView의 `prefers-color-scheme`으로 폴백(시스템 다크인데 라이트로 뜨는 기기가 있다) |
 
 - 브리지를 추가·변경하면 양쪽 이름을 이 표에 함께 적는다. 웹 쪽 타입은 `src/vite-env.d.ts`의 `Window` 확장에 둔다(타입은 네이티브와의 일치를 증명하지 않는다).
 - 색·치수 같은 값은 웹이 넘기고 네이티브는 받기만 한다. 팔레트의 정본은 `globals.css` 토큰 하나다.

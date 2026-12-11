@@ -11,6 +11,7 @@ import { TimerClock } from '../common/TimerClock';
 import { BRAND_LOGO_SRC } from '../../utils/brandLogo';
 import { showToast } from '../../utils/toast';
 import { FEEDBACK_SHEET_URL } from '../../utils/links';
+import { Icon } from '../common/Icon';
 import { isGradedMode, MODE_CAPTION } from '../../utils/modeLabel';
 
 
@@ -315,7 +316,7 @@ export const Sidebar = () => {
           )}
           {examLocked && (
             <>
-              <p className="exam-lock-hint" data-testid="exam-lock-hint">🔒 시험 응시 중 — 채점 후 세트·모드를 변경할 수 있습니다.</p>
+              <p className="exam-lock-hint" data-testid="exam-lock-hint"><Icon name="lock" />시험 응시 중 — 채점 후 세트·모드를 변경할 수 있습니다.</p>
               {/* 응시 포기 — 잠금의 공식 탈출구. 없으면 '설정→처음 화면으로'가 비공식 우회로가 된다. */}
               <button
                 type="button"
@@ -392,7 +393,7 @@ export const Sidebar = () => {
 
         <section className="action-section">
           {/* 버튼 두 개가 이미 '오답'을 말하고 있어 머리글은 화면에서 감춘다(보조기기엔 남김). */}
-          <h3 className="sr-only">오답 관리</h3>
+          <h2 className="sr-only">오답 관리</h2>
           <div className="actions">
             {/* 퀵에서는 이 버튼을 내린다. 퀵 오답은 세트 오답 버킷에 담기지 않는 사양이라
                 (useQuizSession의 채점 분기 · reviewTargetIds 참고) 여기서 다시 풀 대상이
@@ -409,11 +410,11 @@ export const Sidebar = () => {
             </button>
           </div>
           {mode === 'quick' && (
-            // 퀵에서 틀린 문항이 어디에도 남지 않는다는 것은 화면만 봐서는 알 수 없다.
-            // 밝혀 두지 않으면 "방금 틀렸는데 오답 노트에 왜 없냐"가 결함 신고로 돌아온다.
+            // 퀵 오답이 얼마나 남는지는 화면만 봐서는 알 수 없다. 오답 노트의 24시간
+            // 임시 목록(useQuizStore의 퀵 회차 보관 기간)과 같은 말을 해야 한다.
             <p className="action-hint" data-testid="quick-review-hint">
-              퀵에서 틀린 문항은 <strong>기록되지 않습니다</strong> — 그 자리에서 해설로 확인하세요.
-              오답을 남기려면 <strong>시험</strong> 모드로 채점하면 됩니다.
+              퀵에서 틀린 문항은 오답 노트에 <strong>24시간만</strong> 보관됩니다.
+              계속 남기려면 <strong>시험</strong> 모드로 채점하세요.
             </p>
           )}
         </section>
@@ -430,17 +431,16 @@ export const Sidebar = () => {
             data-testid="stats-open"
             onClick={() => { setStatsOpen(true); closeDrawer(); }}
           >
-            📊 통계
+            <Icon name="chart" />통계
           </button>
-          {/* 여기만 aria-label이 없다 — 보이는 말이 이미 전체 이름이라 덧붙일 게 없고,
-              label을 달면 접근성 이름에서 "⚙"가 빠져 기존 이름(“⚙ 설정”)이 바뀐다. */}
+          {/* 여기만 aria-label이 없다 — 보이는 말이 이미 전체 이름이다(아이콘은 aria-hidden). */}
           <button
             type="button"
             className="settings-open-btn"
             aria-haspopup="dialog"
             onClick={() => { setSettingsOpen(true); closeDrawer(); }}
           >
-            ⚙ 설정
+            <Icon name="gear" />설정
           </button>
           {/* 이슈·보완점 제보 — 결함은 풀이 중에 발견되므로 항상 보이는 사이드바에 둔다.
               새 탭으로 열어 풀이 세션(타이머·응시 잠금)을 끊지 않는다. */}
@@ -453,7 +453,7 @@ export const Sidebar = () => {
             data-testid="feedback-link"
             onClick={closeDrawer}
           >
-            📝 제보
+            <Icon name="report" />제보
           </a>
         </section>
       </div>

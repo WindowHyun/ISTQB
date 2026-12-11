@@ -1,4 +1,5 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useRef } from 'react';
+import { Icon } from '../common/Icon';
 import { useShallow } from 'zustand/react/shallow';
 import { useQuizStore } from '../../store/useQuizStore';
 import { answerKeyFor, gradeKeyFor } from '../../utils/answerKey';
@@ -147,6 +148,24 @@ export const QuestionCard = React.memo(({ question }: { question: Question }) =>
     setChecked(true);
   };
 
+  const checkRef = useRef<HTMLButtonElement>(null);
+  // 키보드의 엔터가 '정답 확인'과 같은 일을 한다. 다답형은 마지막 칸에서만 확인하고 그 전에는
+  // 다음 칸으로 간다. 한글 조합 중의 엔터는 글자를 확정할 뿐이라 건드리지 않는다.
+  const handleShortKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== 'Enter' || e.nativeEvent.isComposing || !immediate || reveal) return;
+    e.preventDefault();
+    const inputs = Array.from(e.currentTarget.closest('.short-answer')?.querySelectorAll('input') ?? []);
+    const next = inputs[inputs.indexOf(e.currentTarget) + 1];
+    if (next) { next.focus(); return; }
+    e.currentTarget.blur(); // 화면 키보드를 내려 해설이 보이게 한다.
+    handleCheck();
+  };
+  // APK는 edge-to-edge라 화면 키보드가 떠도 뷰포트가 줄지 않아 '정답 확인'이 가려진다.
+  const handleShortFocus = () => {
+    if (!window.matchMedia('(pointer: coarse)').matches) return;
+    window.setTimeout(() => checkRef.current?.scrollIntoView({ block: 'center' }), 300);
+  };
+
   const correct = isQuestionCorrect(question.answer, selected, question.type, parts, question.acceptedAnswers);
   const answerDisplay = isMultiPart
     ? parts!.map((p) => `${p.label} ${p.answer[0] ?? ''}`).join(' · ')
@@ -188,7 +207,9 @@ export const QuestionCard = React.memo(({ question }: { question: Question }) =>
       <div id="options" className="options">
         {isMulti && (
           <div className="multi-answer-badge">
-            <span className="badge-icon">⚠️</span> {question.answer.length}개 선택 문제 — 정답을 <strong>{question.answer.length}개</strong> 모두 고르세요.
+            <Icon name="warning" />
+            {/* 문장은 span 하나로 — 조각마다 flex 칸이 되면 큰 글자에서 세 단으로 쪼개진다. */}
+            <span>{question.answer.length}개 선택 문제 — 정답을 <strong>{question.answer.length}개</strong> 모두 고르세요.</span>
           </div>
         )}
 
@@ -222,11 +243,15 @@ export const QuestionCard = React.memo(({ question }: { question: Question }) =>
                   placeholder="정답 입력"
                   aria-label={`${p.label} 정답 입력`}
                   onChange={(e) => handlePartInput(i, e.target.value)}
+                  onKeyDown={handleShortKeyDown}
+                  onFocus={handleShortFocus}
+                  enterKeyHint={i === parts!.length - 1 ? 'done' : 'next'}
                 />
               </label>
             ))}
             {immediate && !reveal && (
               <button
+                ref={checkRef}
                 type="button"
                 className="short-answer-check"
                 onClick={handleCheck}
@@ -247,9 +272,13 @@ export const QuestionCard = React.memo(({ question }: { question: Question }) =>
               placeholder="정답을 입력하세요"
               aria-label="단답형 정답 입력"
               onChange={handleShortInput}
+              onKeyDown={handleShortKeyDown}
+              onFocus={handleShortFocus}
+              enterKeyHint="done"
             />
             {immediate && !reveal && (
               <button
+                ref={checkRef}
                 type="button"
                 className="short-answer-check"
                 onClick={handleCheck}
@@ -269,7 +298,7 @@ export const QuestionCard = React.memo(({ question }: { question: Question }) =>
           aria-live="polite"
         >
           <strong>
-            {correct ? '✅ 정답입니다' : '❌ 오답입니다'} · 정답 {answerDisplay}
+            <Icon name={correct ? 'check' : 'cross'} />{correct ? '정답입니다' : '오답입니다'} · 정답 {answerDisplay}
           </strong>
           <div className="feedback-body">
             <RichText content={question.explanation || '해설이 없습니다.'} />

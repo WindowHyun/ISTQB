@@ -24,7 +24,7 @@ test("주입: 음수 elapsedSeconds 백업으로 제한시간을 늘릴 수 있�
   });
 
   await openProduct(page, "ISTQB");
-  await page.getByRole("button", { name: "⚙ 설정" }).click();
+  await page.getByRole("button", { name: "설정", exact: true }).click();
   await page.locator('input[type="file"][accept=".json"]').setInputFiles({
     name: "evil-elapsed.json",
     mimeType: "application/json",

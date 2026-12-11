@@ -79,7 +79,7 @@ test("axe: 주요 화면 WCAG 2.1 AA 스캔", async ({ page }) => {
   await page.getByTestId("wrong-view-close").click();
 
   // 8) 설정
-  await page.getByRole("button", { name: "⚙ 설정" }).click();
+  await page.getByRole("button", { name: "설정", exact: true }).click();
   await scan(page, "설정", found);
   await page.keyboard.press("Escape");
 

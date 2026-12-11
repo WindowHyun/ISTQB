@@ -1,3 +1,4 @@
+import { Icon } from '../common/Icon';
 import { useMemo } from 'react';
 import { Modal } from '../common/Modal';
 import { ExamHistory } from '../../store/useQuizStore';
@@ -172,7 +173,7 @@ export const StatsDashboard = ({ histories, quickRounds = [], sets, duplicateGro
         ) : (
           <>
             <div className="stats-pass-banner" data-testid="stats-pass-banner">
-              🎯 {passCriterionLabel}
+              <Icon name="target" />{passCriterionLabel}
             </div>
             {summary && (
               <>
