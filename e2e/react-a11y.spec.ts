@@ -1,24 +1,22 @@
 import { test, expect } from "./fixtures";
-import { openProduct, openSet } from "./helpers";
+import { openProduct, openSet, gotoQuestion } from "./helpers";
 
 // 접근성(ARIA/키보드/포커스) — 레거시 대비 회귀 방지(#66).
 test.describe("접근성", () => {
-  test("모드 버튼에 aria-pressed가 반영된다", async ({ page }) => {
+  test("모드 버튼에 aria-pressed가 반영되고, 모드를 바꾸면 따라간다", async ({ page }) => {
     await openProduct(page, "ISTQB");
     const practice = page.locator('.segmented button[data-mode="practice"]');
-    await expect(practice).toHaveAttribute("aria-pressed", "true");
     const exam = page.locator('.segmented button[data-mode="exam"]');
+    await expect(practice).toHaveAttribute("aria-pressed", "true");
     await expect(exam).toHaveAttribute("aria-pressed", "false");
+    await exam.click();
+    await expect(exam).toHaveAttribute("aria-pressed", "true");
+    await expect(practice).toHaveAttribute("aria-pressed", "false");
   });
 
   test("풀이 모드 그룹에 role=group과 라벨이 있다", async ({ page }) => {
     await openProduct(page, "ISTQB");
     await expect(page.getByRole("group", { name: "풀이 모드" })).toBeVisible();
-  });
-
-  test("현재 문항 팔레트 버튼에 aria-current가 설정된다", async ({ page }) => {
-    await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
-    await expect(page.locator('#questionNav button[aria-current="true"]')).toHaveText("1");
   });
 
   test("보기 버튼에 aria-pressed가 반영된다", async ({ page }) => {
@@ -96,15 +94,9 @@ test.describe("접근성", () => {
     expect(worst).toBeGreaterThanOrEqual(3);
   });
 
-  // react-features에서 옮김
   test("그림 클릭 라이트박스는 닫기 버튼에 포커스가 가고 Tab이 갇힌다", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
-    // figure 문항(23번)으로 이동
-    const nav = page.locator("#questionNav button");
-    const n = await nav.count();
-    for (let i = 0; i < n; i++) {
-      if (((await nav.nth(i).textContent()) || "").trim() === "23") { await nav.nth(i).click(); break; }
-    }
+    await gotoQuestion(page, 23); // figure 문항
     await page.locator("#questionFigure img, #questionStem img").first().click();
     await expect(page.getByTestId("figure-lightbox")).toBeVisible();
     // 닫기 버튼에 포커스

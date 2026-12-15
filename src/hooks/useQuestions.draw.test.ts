@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { shuffleQuestions, buildQuickPool, type Question } from './useQuestions';
 import { makeCanonicalIdResolver } from '../utils/chapterStats';
+import { seeded } from '../test-utils/seeded';
 
 /**
  * 퀵 추첨의 무작위성 — 지금까지 "세트별 기여가 0이 아니다"(allsets.contract)까지만 봤다.
@@ -14,18 +15,6 @@ import { makeCanonicalIdResolver } from '../utils/chapterStats';
  *
  * 무작위성 테스트는 흔들리기 쉬우므로 시드 고정 PRNG로 Math.random을 대체해 결정적으로 만든다.
  */
-
-// mulberry32 — 짧고 분포가 좋은 시드 PRNG. 시드가 같으면 항상 같은 수열이 나온다.
-function seeded(seed: number) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 afterEach(() => vi.restoreAllMocks());
 

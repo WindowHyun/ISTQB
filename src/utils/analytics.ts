@@ -1,4 +1,3 @@
-import { Capacitor } from '@capacitor/core';
 import { safeGetItem, safeSetItem } from './safeStorage';
 
 // GA4 최소 사용 통계 — "어떤 기능을 얼마나 쓰는가"만 센다.
@@ -146,6 +145,11 @@ export function createAnalytics(env: AnalyticsEnv) {
 
 const hasWindow = typeof window !== 'undefined';
 
+// @capacitor/core를 import하지 않는다 — Capacitor 런타임이 메인 청크에 실린다(bundle.contract.test.ts).
+// 네이티브는 앱 스크립트보다 먼저 전역을 주입하고, 전역이 없으면 웹이다.
+const platform =
+  (hasWindow && (window as { Capacitor?: { getPlatform?: () => string } }).Capacitor?.getPlatform?.()) || 'web';
+
 const instance = createAnalytics({
   measurementId: import.meta.env.VITE_GA_ID,
   getItem: safeGetItem,
@@ -153,7 +157,7 @@ const instance = createAnalytics({
   win: hasWindow ? (window as unknown as GtagWindow) : undefined,
   doc: typeof document !== 'undefined' ? (document as unknown as AnalyticsDoc) : undefined,
   doNotTrack: () => typeof navigator !== 'undefined' && navigator.doNotTrack === '1',
-  platform: Capacitor.getPlatform(),
+  platform,
 });
 
 export const analyticsConfigured = instance.configured;

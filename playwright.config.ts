@@ -27,7 +27,7 @@ export default defineConfig({
     },
     {
       // 탐색형(explore-*.spec.ts) — 몽키·전수 스윕·완주 채점·페어와이즈·교차 정합·시드 랜덤.
-      // 변경과 무관하게 넓게 훑는 검사라 PR 게이트(react)에서 뺐다. daily-e2e.yml이 매일 돌리고,
+      // 변경과 무관하게 넓게 훑는 검사라 PR 게이트(react)에서 뺐다. daily-e2e.yml이 매주 돌리고,
       // 전수 스윕·완주 채점은 데이터·렌더 경로가 바뀐 PR에서도 돈다(ci.yml e2e-sweep).
       name: "explore",
       testMatch: /explore-.*\.spec\.ts/,

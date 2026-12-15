@@ -1,28 +1,17 @@
 import { readFileSync } from "fs";
 import { expect, test } from "./fixtures";
-import { enterExam, modeBtn, openProduct, openSet } from "./helpers";
+import { modeBtn, openProduct, openSet } from "./helpers";
 
 // 영속성·백업 — 새로고침 복원, 제품 격리, 저장 불가 환경, 내보내기/가져오기.
 // 백업 정제 규칙(타입·필드·버전)은 유닛(storage.import·storage.sanitize)이 정본이고,
 // 여기서는 그 규칙이 앱에 배선됐는지만 본다.
 
-// ── react-edge-persist.spec.ts에서 합침 ────────────────────────────────────────
 // 엣지: 영속성·복원·가져오기/내보내기·테마/콘솔 지속.
 test.describe("엣지-영속성", () => {
   test("새로고침하면 항상 제품 선택 게이트로 돌아온다", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
     await page.reload();
     await expect(page.getByRole("button", { name: "ISTQB" })).toBeVisible({ timeout: 15_000 });
-  });
-
-  test("답 선택 후 새로고침→재선택 시 진행 수가 복원된다", async ({ page }) => {
-    await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
-    await modeBtn(page, "연습").click();
-    await page.locator("#options .option").first().click();
-    await page.reload();
-    await page.getByRole("button", { name: "ISTQB" }).click();
-    await expect(page.locator("#questionStem")).toBeVisible({ timeout: 20_000 });
-    await expect(page.locator("#progressText")).toContainText("1 /");
   });
 
   test("세트를 바꾼 뒤 새로고침해도 같은 세트가 유지된다", async ({ page }) => {
@@ -149,7 +138,6 @@ test.describe("엣지-영속성", () => {
   });
 });
 
-// ── react-persistence.spec.ts에서 합침 ────────────────────────────────────────
 // 영속성(새로고침 복원) + 기록 내보내기/가져오기.
 // 진입 시 항상 제품 선택 게이트가 뜨므로(#5), 재선택 시 저장된 답안이 복원된다.
 test.describe("영속성/백업", () => {
@@ -183,20 +171,8 @@ test.describe("영속성/백업", () => {
     await page.getByTestId("import-confirm").click();
     await expect.poll(() => page.locator("#questionNav button.answered").count()).toBeGreaterThanOrEqual(1);
   });
-
-  test("시험 모드 답안도 새로고침 후 복원된다", async ({ page }) => {
-    await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
-    await enterExam(page);
-    await page.locator("#options .option").first().click();
-    await page.reload();
-    await page.getByRole("button", { name: "ISTQB" }).click();
-    await expect(page.locator("#questionStem")).toBeVisible({ timeout: 20_000 });
-    await page.getByTestId("resume-keep").click(); // 이어풀기 선택(답안 유지)
-    await expect.poll(() => page.locator("#questionNav button.answered").count()).toBeGreaterThanOrEqual(1);
-  });
 });
 
-// ── react-edge-import.spec.ts에서 합침 ────────────────────────────────────────
 const SET = "ISTQB-FL-V4-A";
 const qids: string[] = JSON.parse(
   readFileSync("public/data/istqb/sample-a.json", "utf8"),

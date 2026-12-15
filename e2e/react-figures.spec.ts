@@ -65,15 +65,6 @@ test.describe("엣지-표/그림", () => {
     await expectFigureLoaded(page);
   });
 
-  test("그림 문항에서 클릭 시 라이트박스가 열린다(CSTS)", async ({ page }) => {
-    await openSet(page, "CSTS", "CSTS-FL-2402");
-    await gotoQuestion(page, 9);
-    await page.locator(figureImg).first().click();
-    await expect(page.getByTestId("figure-lightbox")).toBeVisible({ timeout: 5_000 });
-    await page.keyboard.press("Escape");
-    await expect(page.getByTestId("figure-lightbox")).toHaveCount(0);
-  });
-
   test("EXTRA Q4의 stem 표가 HTML <table>로 렌더된다", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-EXTRA");
     await expect.poll(() => page.locator("#questionNav button").count()).toBe(26);

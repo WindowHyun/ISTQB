@@ -1,5 +1,5 @@
-import { test, expect, Page } from "./fixtures";
-import { enterExamMobile, expectSolved, openSet } from "./helpers";
+import { test, expect } from "./fixtures";
+import { enterExamMobile, expectSolved, openSet, simulateApkInsets } from "./helpers";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // APK(WebView) 비기능 테스트 — 모바일 디바이스 프로파일(Pixel 7 + WebView UA)에서
@@ -10,23 +10,6 @@ import { enterExamMobile, expectSolved, openSet } from "./helpers";
 const A = "ISTQB-FL-V4-A";
 const CI = !!process.env.CI;
 const budget = (local: number, ci: number) => (CI ? ci : local);
-
-const SAFE_TOP = 28;
-const SAFE_BOTTOM = 24;
-
-async function simulateApkInsets(page: Page) {
-  await page.addInitScript(
-    ([top, bottom]) => {
-      const apply = () => {
-        document.documentElement.style.setProperty("--safe-top", `${top}px`);
-        document.documentElement.style.setProperty("--safe-bottom", `${bottom}px`);
-      };
-      if (document.documentElement) apply();
-      document.addEventListener("DOMContentLoaded", apply);
-    },
-    [SAFE_TOP, SAFE_BOTTOM],
-  );
-}
 
 function note(testInfo: import("@playwright/test").TestInfo, key: string, value: string) {
   testInfo.annotations.push({ type: key, description: value });

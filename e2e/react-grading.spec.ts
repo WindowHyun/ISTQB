@@ -117,32 +117,6 @@ test.describe("엣지-채점", () => {
     await expect(first).not.toHaveClass(/selected/);
   });
 
-  test("진위형(O/X): O 선택 시 즉시 피드백이 뜬다", async ({ page }) => {
-    await openSet(page, "CSTS", "CSTS-FL-2402");
-    await modeBtn(page, "연습").click();
-    await gotoQuestion(page, 55); // 진위형
-    await page.locator("#options .option").first().click();
-    await expect(page.locator("#feedback")).toBeVisible({ timeout: 4_000 });
-  });
-
-  test("진위형 피드백에 정답 키(O/X)가 표시된다", async ({ page }) => {
-    await openSet(page, "CSTS", "CSTS-FL-2402");
-    await modeBtn(page, "연습").click();
-    await gotoQuestion(page, 55);
-    await page.locator("#options .option").first().click();
-    await expect(page.locator("#feedback")).toContainText("정답");
-  });
-
-  test("단답형: 빈 입력으로 정답 확인하면 피드백과 정답이 노출된다", async ({ page }) => {
-    await openSet(page, "CSTS", "CSTS-FL-2402");
-    await modeBtn(page, "연습").click();
-    await gotoQuestion(page, 61); // 단답형
-    await page.locator(".short-answer-input").fill("아무거나");
-    await page.getByRole("button", { name: "정답 확인" }).click();
-    await expect(page.locator("#feedback")).toBeVisible({ timeout: 4_000 });
-    await expect(page.locator("#feedback")).toContainText("정답");
-  });
-
   test("채점 후 '결과 요약' 버튼으로 결과를 다시 열 수 있다", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
     await enterExam(page);

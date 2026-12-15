@@ -1,5 +1,5 @@
 import { test, expect, Page } from "./fixtures";
-import { openProduct, reviewTotal } from "./helpers";
+import { openProduct, reviewTotal, openBar } from "./helpers";
 
 /**
  * '이력 비우기'가 남기던 유령 상태 회귀 가드.
@@ -9,10 +9,6 @@ import { openProduct, reviewTotal } from "./helpers";
  * 그대로 출제되고("0 / 38"), 그 세트를 다시 채점하면 같은 기록이 되살아났다.
  * 사용자에게는 "초기화했는데 이전 기록이 재생성된다"로 보인다.
  */
-
-async function openBar(page: Page) {
-  if (!(await page.locator(".segmented").isVisible())) await page.getByTestId("drawer-open").click();
-}
 
 async function examAndGrade(page: Page, answers: number) {
   await openBar(page);

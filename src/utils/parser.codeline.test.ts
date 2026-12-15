@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import fs from 'node:fs';
-import path from 'node:path';
+import { visibleTexts } from '../test-utils/dataset';
 import { isGenericCodeLine } from './parser';
 
 /**
@@ -19,32 +18,7 @@ import { isGenericCodeLine } from './parser';
  * 이 검사가 먼저 답한다.
  */
 
-const dataRoot = path.resolve(process.cwd(), 'www/data');
-const readJson = (rel: string) => JSON.parse(fs.readFileSync(path.join(dataRoot, rel), 'utf8'));
-const index = readJson('index.json');
-
-interface Q { number: number; stem?: unknown; explanation?: unknown; options?: { text?: string }[] }
-
-function textsOf(q: Q): string[] {
-  const out: string[] = [];
-  const walk = (v: unknown): void => {
-    if (v == null) return;
-    if (typeof v === 'string') { out.push(v); return; }
-    if (Array.isArray(v)) { v.forEach(walk); return; }
-    if (typeof v === 'object') { Object.values(v as Record<string, unknown>).forEach(walk); }
-  };
-  walk(q.stem);
-  walk(q.explanation);
-  for (const o of q.options ?? []) if (typeof o.text === 'string') out.push(o.text);
-  return out;
-}
-
-const corpus: { setId: string; number: number; text: string }[] = [];
-for (const set of index.sets as { id: string; path: string }[]) {
-  for (const q of readJson(set.path.replace(/^\.\//, '')).questions as Q[]) {
-    for (const text of textsOf(q)) corpus.push({ setId: set.id, number: q.number, text });
-  }
-}
+const corpus = visibleTexts();
 
 /** normalizeGenericCodeBlocks가 블록으로 바꾸는 조건과 같은 규칙(3줄 연속). */
 function codeRuns(text: string): string[][] {

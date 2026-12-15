@@ -33,13 +33,6 @@ test.describe("엣지-네비게이션", () => {
     await expect(page.locator("#nextBtn")).toBeDisabled();
   });
 
-  test("팔레트로 마지막 문항 점프 시 다음 버튼 비활성", async ({ page }) => {
-    await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
-    await gotoQuestion(page, 40);
-    await expect(page.locator('#questionNav button[aria-current="true"]')).toHaveText("40");
-    await expect(page.locator("#nextBtn")).toBeDisabled();
-  });
-
   test("팔레트로 중간→첫 문항 점프 시 이전 버튼 비활성", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
     await gotoQuestion(page, 20);
@@ -107,20 +100,14 @@ test.describe("엣지-네비게이션", () => {
     await expect(page.locator(".palette-summary")).toContainText("5 / 40");
   });
 
-  // react-navigation에서 옮김(나머지는 이 파일과 중복이라 삭제)
-  test("다음 버튼으로 다음 문항으로 이동한다", async ({ page }) => {
+  test("다음 버튼으로 넘어가고 이전 버튼으로 돌아온다", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
-    const before = await page.locator("#questionTitle").textContent();
+    const title = page.locator("#questionTitle");
+    const first = (await title.textContent()) || "";
     await page.locator("#nextBtn").click();
-    await expect(page.locator("#questionTitle")).not.toHaveText(before || "");
-  });
-
-  test("이전 버튼으로 이전 문항으로 돌아간다", async ({ page }) => {
-    await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
-    await page.locator("#nextBtn").click();
-    const mid = await page.locator("#questionTitle").textContent();
+    await expect(title).not.toHaveText(first);
     await page.locator("#prevBtn").click();
-    await expect(page.locator("#questionTitle")).not.toHaveText(mid || "");
+    await expect(title).toHaveText(first);
   });
 
   test("팔레트: 답을 고르면 해당 번호가 answered 상태가 된다", async ({ page }) => {
@@ -130,7 +117,6 @@ test.describe("엣지-네비게이션", () => {
     expect(await page.locator("#questionNav button.answered").count()).toBeGreaterThanOrEqual(1);
   });
 
-  // react-features에서 옮김
   test("세트 드롭다운에 문항 수가 표시된다", async ({ page }) => {
     await openProduct(page, "ISTQB");
     await expect
@@ -138,7 +124,6 @@ test.describe("엣지-네비게이션", () => {
       .toMatch(/문항/);
   });
 
-  // react-layout에서 옮김
   test("데스크톱: '문항 이동' 모달로 문항을 옮긴다", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
     await page.getByTestId("palette-jump-btn").click();

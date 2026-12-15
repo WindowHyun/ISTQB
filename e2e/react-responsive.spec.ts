@@ -256,14 +256,12 @@ test.describe("엣지-반응형", () => {
       expect(isReddish(colors.rate), `약한 챕터의 정답률 숫자가 붉지 않다(${colors.rate})`).toBe(true);
       expect(isReddish(colors.bar), `약한 챕터의 막대가 붉지 않다(${colors.bar})`).toBe(true);
     });
-    // react-layout에서 옮김
     test("모드 변경 시 드로어가 자동으로 닫힌다", async ({ page }) => {
       await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
       await page.getByTestId("drawer-open").click();
       await enterExam(page);
       await expect(page.locator(".app-shell")).toHaveAttribute("data-drawer", "closed");
     });
-    // react-responsive(구)에서 옮김 — 나머지는 이 파일과 중복
     test("하단 액션바 채점 흐름이 동작한다", async ({ page }) => {
       await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
       // 모드 변경은 드로어에서

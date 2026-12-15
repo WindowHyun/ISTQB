@@ -1,9 +1,8 @@
 import { expect, Page, test } from "./fixtures";
-import { answerCurrent, enterQuick, openProduct, quickNext, quickStat, waitForList } from "./helpers";
+import { answerCurrent, enterQuick, openProduct, quickNext, quickStat, waitForList, openBar } from "./helpers";
 
 // 퀵 랜덤 — 출제·이어풀기·복원력·퀵 오답 사양.
 
-// ── react-quick.spec.ts에서 합침 ────────────────────────────────────────
 // 퀵 랜덤 — 제품의 전 세트를 섞어 한 문항씩 내는 모드(끝을 정해 두지 않는다).
 // 세트 하나에 매이지 않아 setId가 센티넬(QUICK)이라, 세트를 전제하는 기존 경로들이
 // 조용히 어긋날 수 있다. 그 지점들을 여기서 고정한다.
@@ -177,7 +176,6 @@ test.describe("퀵 랜덤", () => {
 
 });
 
-// ── react-quick-resilience.spec.ts에서 합침 ────────────────────────────────────────
 /**
  * 퀵의 취약 지점 두 가지를 실제 브라우저에서 고정한다.
  *
@@ -337,15 +335,10 @@ test.describe("퀵 — 복원력", () => {
   });
 });
 
-// ── react-quick-wrongnote.spec.ts에서 합침 ────────────────────────────────────────
 /**
  * 퀵 오답의 새 사양 — 회차 기록은 남기지 않고, 오답만 24시간 임시로 보여준다.
  * 세트 그룹과 섞이지 않아야 하고(세트를 다 푼 것이 아니므로), 통계 요약에도 안 잡혀야 한다.
  */
-
-async function openBar(page: Page) {
-  if (!(await page.locator(".segmented").isVisible())) await page.getByTestId("drawer-open").click();
-}
 
 /**
  * 퀵을 한 회차 풀고 채점한다. `count`는 '몇 문항을 풀 것인가'다 — 종전의 size(회차 크기)와

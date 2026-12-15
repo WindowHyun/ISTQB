@@ -1,20 +1,16 @@
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
-import fs from 'node:fs';
-import path from 'node:path';
+import { dataIndex, loadSets } from '../test-utils/dataset';
 
 // 정규화 규칙은 빌드 스크립트에만 있다(런타임은 생성된 표를 읽기만 하므로 번들에 실리지
 // 않는다). createRequire로 CJS 모듈을 직접 들여와 규칙 자체를 검증한다.
 const require_ = createRequire(import.meta.url);
 const { stemKeyOf, answerTextKeyOf, normalize } = require_('../../scripts/lib/stemKey.cjs');
 
-const dataRoot = path.resolve(process.cwd(), 'www/data');
-const readJson = (rel: string) => JSON.parse(fs.readFileSync(path.join(dataRoot, rel), 'utf8'));
-const index = readJson('index.json');
 
 const byId: Record<string, { id: string; chapter?: string; type?: string }> = {};
-for (const set of index.sets) {
-  for (const q of readJson(set.path.replace(/^\.\//, '')).questions) byId[q.id] = q;
+for (const { questions } of loadSets<{ id: string; chapter?: string; type?: string }>()) {
+  for (const q of questions) byId[q.id] = q;
 }
 
 describe('stemKey — 재수록 판정 규칙', () => {
@@ -88,7 +84,7 @@ describe('answerTextKey — 정답 본문 기준 판정', () => {
 });
 
 describe('duplicateGroups — 생성된 표의 정합성', () => {
-  const groups: string[][] = index.duplicateGroups;
+  const groups: string[][] = dataIndex.duplicateGroups;
 
   it('표가 존재하고 46그룹 96문항이다', () => {
     expect(Array.isArray(groups)).toBe(true);

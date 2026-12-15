@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import fs from 'node:fs';
-import path from 'node:path';
+import { visibleTexts } from '../test-utils/dataset';
 import { PDF_JOIN_RULES } from './parser';
 
 /**
@@ -21,39 +20,7 @@ import { PDF_JOIN_RULES } from './parser';
  * ALLOWED에 근거와 함께 적어야 통과한다.
  */
 
-const dataRoot = path.resolve(process.cwd(), 'www/data');
-const readJson = (rel: string) => JSON.parse(fs.readFileSync(path.join(dataRoot, rel), 'utf8'));
-const index = readJson('index.json');
-
-interface Q {
-  number: number;
-  stem?: unknown;
-  explanation?: unknown;
-  options?: { text?: string }[];
-}
-
-/** 문항에서 사용자에게 보이는 문자열을 전부 모은다(중첩 블록 포함). */
-function textsOf(q: Q): string[] {
-  const out: string[] = [];
-  const walk = (v: unknown): void => {
-    if (v == null) return;
-    if (typeof v === 'string') { out.push(v); return; }
-    if (Array.isArray(v)) { v.forEach(walk); return; }
-    if (typeof v === 'object') { Object.values(v as Record<string, unknown>).forEach(walk); }
-  };
-  walk(q.stem);
-  walk(q.explanation);
-  for (const o of q.options ?? []) if (typeof o.text === 'string') out.push(o.text);
-  return out;
-}
-
-const corpus: { setId: string; number: number; text: string }[] = [];
-for (const set of index.sets as { id: string; path: string }[]) {
-  const questions = readJson(set.path.replace(/^\.\//, '')).questions as Q[];
-  for (const q of questions) {
-    for (const text of textsOf(q)) corpus.push({ setId: set.id, number: q.number, text });
-  }
-}
+const corpus = visibleTexts();
 
 /**
  * 결합 규칙이 발동해도 되는 지점 — 전부 원본 PDF 추출 아티팩트다.

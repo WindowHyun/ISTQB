@@ -9,7 +9,7 @@
 | 유닛(vitest) | `npm test` / `npm run test:cov` | 순수 로직·저장 계층·스크립트 계약. 커버리지 바닥은 `vitest.config.ts` |
 | 뮤테이션(Stryker) | `test:mutation` · `test:mutation:storage` | 유닛이 결함을 실제로 죽이는지 |
 | 기능 E2E | `npm run test:e2e`(`react`) | 화면 배선·모드 전이·저장 복원 |
-| 탐색 E2E | `npm run test:explore` | 전수 스윕·몽키·페어와이즈·교차 정합·axe. PR 게이트 밖(야간), 데이터·렌더 경로 변경 시에는 PR에서도 실행 |
+| 탐색 E2E | `npm run test:explore` | 전수 스윕·몽키·페어와이즈·교차 정합·시드 랜덤. PR 게이트 밖(주간 예약), 데이터·렌더 경로 변경 시에는 PR에서도 실행 |
 | 비기능 | `npm run test:nf` | 성능·오프라인·타이머·저장 내구성 |
 | APK/WebView | `npm run test:apk` | 안전영역·터치 타깃·재시작 복원 |
 
@@ -18,7 +18,7 @@
 ## E2E 작성 규칙
 
 - 스펙 파일은 **도메인 이름**으로 둔다(`react-<도메인>.spec.ts`). 생긴 시점(`final`, `phase2`, `edge-*`)으로 이름 붙이지 않는다. 새 테스트는 같은 도메인 파일에 넣고, 같은 동작을 검사하는 테스트가 이미 있는지 먼저 찾는다.
-- 진입·대기는 `e2e/helpers.ts`의 헬퍼(`openProduct`·`openSet`·`waitForList`·`expectMode`)를 쓴다. 헬퍼 상단 주석이 단언 규약의 정본이다.
+- 진입·대기는 `e2e/helpers.ts`의 헬퍼(`openProduct`·`openSet`·`waitForList`·`expectMode`)를 쓴다. 헬퍼 상단 주석이 단언 규약의 정본이다. 두 스펙에서 쓰게 된 헬퍼는 여기로 옮기고 복사하지 않는다.
 - `#questionStem`이 보인다는 것은 상태 단언이 아니다(모든 모드에서 보인다). 모드는 `expectMode`, 세트는 셀렉트 값, 채점은 결과 모달·점수를 직접 읽는다.
 - 출제 목록은 비동기로 온다. 진입 완료는 `data-list-mode|set|chapter`로 기다린다(`waitForList`).
 - `page.waitForTimeout`은 lint가 막는다(`eslint.config.mjs`). 상태를 기다린다:
@@ -60,8 +60,14 @@
 
 `vitest.config.ts`의 임계값은 실측보다 약 2%p 낮은 바닥이다. 올리는 방법은 렌더러 도입이 아니라 훅·컴포넌트 안의 순수 로직을 모듈로 꺼내 유닛으로 덮는 것이다. 꺼낼 때마다 임계값도 올린다.
 
+## 유닛 공용 헬퍼
+
+문항 데이터를 읽는 유닛은 `src/test-utils/dataset.ts`, 무작위를 고정하는 유닛은 `src/test-utils/seeded.ts`를 쓴다.
+
 ## 로컬 실행
 
+- CI는 Node 24다. Node 25+의 내장 `localStorage`는 jsdom을 가리므로 `vitest.shared.config.ts`가 끈다.
+- 글꼴 폭에 기대는 레이아웃 단언을 쓰지 않는다 — 같은 폭에서도 OS에 따라 줄바꿈이 달라진다.
 - Playwright 스위트는 한 번에 하나만 실행한다. 여러 개는 `npm run test:e2e:all`로 한 번에(서버·빌드를 공유한다).
 - 설치된 Chromium 빌드가 `@playwright/test`가 요구하는 빌드와 다르면(클라우드 컨테이너 등) `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium-<빌드>/chrome-linux/chrome`처럼 실행 파일을 지정한다. `playwright.config.ts`가 이 환경변수를 `launchOptions.executablePath`로 넘긴다.
 
