@@ -8,6 +8,7 @@ import {
   openProduct,
   openQuestionList,
   openSet,
+  settle,
   submitGrade,
   waitForList,
 } from "./helpers";
@@ -426,6 +427,30 @@ test.describe("모바일 터치 타깃·채점 뒤 가독성(375x812)", () => {
     await expectTouchable(".result-actions");
   });
 
+  test("기록이 없는 통계·오답 노트는 시험 시작 화면으로 이어진다", async ({ page }) => {
+    await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
+    for (const open of ["stats", "wrong-note"]) {
+      if (open === "stats") {
+        await page.getByTestId("drawer-open").click();
+        await page.getByTestId("stats-open").click();
+      } else {
+        await page.getByTestId("wrong-note-chip").click();
+      }
+      const dialog = page.locator(".modal-panel");
+      await expect(dialog, "없어진 '랜덤 모드'를 안내한다").not.toContainText("랜덤");
+      const go = page.getByTestId("empty-exam-btn");
+      expect((await go.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      await go.click();
+      await expect(dialog).toHaveCount(0);
+      await expect(page.locator(".app-shell")).toHaveAttribute("data-drawer", "closed");
+      await expect(page.getByTestId("exam-start-gate"), open).toBeVisible();
+      // 다음 입구를 재기 전에 연습으로 돌아간다.
+      await page.getByTestId("drawer-open").click();
+      await page.locator('.segmented button[data-mode="practice"]').click();
+      await waitForList(page, { mode: "practice" });
+    }
+  });
+
   test("통계 모달의 버튼이 44px 이상이다", async ({ page }) => {
     await openStatsAfterGrading(page);
     const dialog = page.getByRole("dialog").last();
@@ -453,5 +478,72 @@ test.describe("모바일 터치 타깃·채점 뒤 가독성(375x812)", () => {
     const options = page.locator("#options .option");
     await expect(options.first()).toBeDisabled();
     expect(await options.evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity))).toEqual(["1", "1", "1", "1"]);
+  });
+});
+
+// 결과 창의 버튼이 세 개일 때 '닫기'가 혼자 아랫줄로 접혀 화면 밖으로 잘렸다.
+for (const width of [320, 360]) test.describe(`작은 폰(${width}x640)`, () => {
+  test.use({ viewport: { width, height: 640 } });
+
+  test("채점 결과의 버튼이 한 줄에 서고 스크롤 없이 온전히 보인다", async ({ page }) => {
+    await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
+    await page.getByTestId("drawer-open").click();
+    await enterExam(page);
+    await page.locator("#options .option").first().click();
+    await submitGrade(page, "grade-button-m");
+    await expect(page.getByTestId("result-summary")).toBeVisible();
+    await settle(page);
+    const panel = (await page.locator(".modal-panel").boundingBox())!;
+    const boxes = await page.locator(".result-actions button").evaluateAll((els) => els.map((e) => {
+      const r = e.getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom };
+    }));
+    expect(boxes.length).toBe(2);
+    expect(boxes[0].top, "버튼이 두 줄로 접혔다").toBe(boxes[1].top);
+    expect(boxes[0].bottom, "버튼이 창 아래로 잘렸다").toBeLessThanOrEqual(panel.y + panel.height);
+  });
+});
+
+// 한국어는 기본값이 글자 사이 줄바꿈이라 '제한시/간'처럼 꺾인다. 어절 단위로 묶되(keep-all) 가장 긴 세트 제목에서도 넘치지 않는다.
+test.describe("한글 줄바꿈(320x640)", () => {
+  test.use({ viewport: { width: 320, height: 640 } });
+
+  test("안내문·제목은 어절 단위로 줄바꿈하고 가로로 넘치지 않는다", async ({ page }) => {
+    await openSet(page, "CSTS", "CSTS-EL-SW-EXAMPLE"); // 제목이 가장 긴 세트
+    // 한 단어(공백 없는 덩어리)가 두 줄에 걸쳤는지 글자 상자로 잰다. 덩어리가 칸보다 길면 꺾이는 것이 맞으므로 뺀다.
+    const broken = (scope: string) => page.locator(scope).evaluate((root) => {
+      const out: string[] = [];
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const node = walker.currentNode as Text;
+        const parent = node.parentElement!;
+        if (!parent.getClientRects().length || parent.closest(".sr-only, select, table")) continue;
+        for (const m of node.data.matchAll(/[가-힣]{2,8}/g)) {
+          const range = document.createRange();
+          range.setStart(node, m.index);
+          range.setEnd(node, m.index + m[0].length);
+          const tops = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)));
+          if (tops.size > 1) out.push(m[0]);
+        }
+      }
+      return out;
+    });
+    const overflow = (scope: string) => page.locator(scope).evaluate((e) => e.scrollWidth - e.clientWidth);
+
+    await page.getByTestId("drawer-open").click();
+    expect(await broken(".sidebar"), "드로어").toEqual([]);
+    expect(await overflow(".sidebar")).toBeLessThanOrEqual(0);
+    await page.locator('.segmented button[data-mode="exam"]').click();
+    await expect(page.getByTestId("exam-start-gate")).toBeVisible();
+    expect(await broken(".exam-gate"), "시험 시작 화면").toEqual([]);
+    expect(await overflow(".exam-gate")).toBeLessThanOrEqual(0);
+    await page.getByTestId("exam-start-btn").click();
+    await page.getByTestId("grade-button-m").click();
+    await expect(page.getByTestId("confirm-grade")).toBeVisible();
+    expect(await broken(".modal-panel"), "채점 확인").toEqual([]);
+    await page.getByTestId("confirm-grade").click();
+    await expect(page.getByTestId("result-summary")).toBeVisible();
+    expect(await broken(".modal-panel"), "채점 결과").toEqual([]);
+    expect(await overflow(".modal-body")).toBeLessThanOrEqual(0);
   });
 });

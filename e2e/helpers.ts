@@ -363,7 +363,8 @@ export async function submitGrade(page: Page, testid = "grade-button") {
 
 // 채점 결과 요약 모달 닫기 — 스펙마다 반복되던 시퀀스의 공용 헬퍼.
 export async function closeResult(page: Page) {
-  await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+  const dialog = page.getByRole("dialog").filter({ has: page.getByTestId("result-summary") });
+  await dialog.getByRole("button", { name: "닫기", exact: true }).click(); // 머리의 ✕ — 닫는 버튼은 하나다
 }
 
 // "응시 1회 완료"(시험 진입→1문항 응답→채점→결과 닫기) — 회차 누적이 필요한

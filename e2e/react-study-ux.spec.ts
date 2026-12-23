@@ -1,5 +1,5 @@
 import { test, expect } from "./fixtures";
-import { completeAttempt, enterExam, enterMiniTest, gotoQuestion, modeBtn, openProduct, openSet, submitGrade } from "./helpers";
+import { closeResult, completeAttempt, enterExam, enterMiniTest, gotoQuestion, modeBtn, openProduct, openSet, submitGrade } from "./helpers";
 
 // 학습 UX 개선: 이어풀기 배너(A) · 제출 전 검토(E) · 오답 해설(F) · 피드백 aria-live(I).
 
@@ -109,7 +109,7 @@ test.describe("학습 UX — 오답 노트 재설계(세트명·내 답·정답)
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
 
     await page.getByRole("button", { name: "오답 노트" }).click();
     // 1단계: 세트 목록
@@ -127,14 +127,14 @@ test.describe("학습 UX — 오답 노트 재설계(세트명·내 답·정답)
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
 
     // 채점 후 잠금 해제 → 다른 세트로 전환(모드 유지) → 시작 게이트 통과 후 채점 → 회차 2건
     await page.locator("#examSelect").selectOption("ISTQB-FL-V4-C");
     await page.getByTestId("exam-start-btn").click();
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
 
     await page.getByRole("button", { name: "오답 노트" }).click();
     await expect(page.getByTestId("wrong-note-set-btn")).toHaveCount(2);
@@ -179,7 +179,7 @@ test.describe("학습 UX — 시험 모드 이어풀기/유지(#1·#2·#6)", () 
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await expect(page.locator("#options .option").first()).toBeDisabled(); // 채점 직후 잠금
     // 연습 갔다가 다시 시험 → 잠금 해제(재응시)
     await modeBtn(page, "연습").click();
@@ -193,7 +193,7 @@ test.describe("학습 UX — 시험 모드 이어풀기/유지(#1·#2·#6)", () 
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await page.reload();
     await page.getByRole("button", { name: "ISTQB" }).click();
     await expect(page.locator("#questionStem")).toBeVisible({ timeout: 20_000 });
@@ -259,7 +259,7 @@ test.describe("학습 UX — 재접속 이어풀기/새로풀기 선택(B안)", 
     await enterExam(page);
     await page.locator("#options .option").first().click(); // A 답
     await submitGrade(page); // 채점 → 잠금 해제(세트 변경 가능)
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     // C로 전환(답안 없음 → 모달 없음, 시작 게이트)
     await page.locator("#examSelect").selectOption("ISTQB-FL-V4-C");
     await expect(page.getByTestId("exam-start-gate")).toBeVisible();
@@ -380,13 +380,13 @@ test.describe("코드리뷰 수정 회귀 — 오답 목록 보존·가드 이�
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
 
     await enterMiniTest(page); // 위 시험 회차가 챕터 통계를 만들어 뒀다
     // 추첨 첫 문항이 단답형일 수 있어 응답 없이 채점한다(미응답 확인 → 채점).
     // 응답 여부와 무관하게 랜덤 채점은 reviewIds를 기록하므로 덮어쓰기 검증에 충분하다.
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
 
     await modeBtn(page, "오답").click();
     await expect.poll(() => page.locator("#questionNav button").count(), { timeout: 10_000 })
@@ -400,7 +400,7 @@ test.describe("코드리뷰 수정 회귀 — 오답 목록 보존·가드 이�
     await enterMiniTest(page);
     const titleBefore = await page.locator("#questionTitle").textContent();
     await submitGrade(page); // 미응답 확인 → 채점
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await expect(page.locator("#questionTitle")).toHaveText(titleBefore || "");
     await expect(page.locator("#questionNav button")).toHaveCount(10);
   });
@@ -412,12 +412,12 @@ test.describe("코드리뷰 수정 회귀 — 오답 목록 보존·가드 이�
     await enterMiniTest(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     // 2) 시험을 시작·응답·채점하면 잠금이 풀린다.
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     // 3) 잠금 해제 후 채점된 랜덤으로 이동하면 재추첨·초기화되어 새로 풀 수 있다.
     await enterMiniTest(page);
     await expect(page.locator("#options .option").first()).toBeEnabled();

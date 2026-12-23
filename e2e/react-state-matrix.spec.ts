@@ -1,5 +1,5 @@
 import { test, expect, Page } from "./fixtures";
-import { openProduct, settle, settleMode } from "./helpers";
+import { closeResult, openProduct, settle, settleMode } from "./helpers";
 
 const note = (s: string) => console.log("· " + s);
 const problems: string[] = [];
@@ -113,7 +113,7 @@ test("상태 전이: 채점 완료 후 전 모드 왕복과 세트 변경", asyn
   const c = page.getByTestId("confirm-grade");
   if (await c.count()) await c.click();
   await expect(page.getByTestId("result-summary")).toBeVisible({ timeout: 15_000 });
-  await page.getByTestId("result-summary").getByRole("button", { name: "닫기", exact: true }).click();
+  await closeResult(page);
 
   const gradedState = await state(page);
   if (gradedState.setLocked) bad(`채점이 끝났는데 세트가 여전히 잠겨 있음`);

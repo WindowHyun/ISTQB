@@ -1,5 +1,5 @@
 import { test, expect, Page } from "./fixtures";
-import { enterExam, modeBtn, openSet, submitGrade } from "./helpers";
+import { closeResult, enterExam, modeBtn, openSet, submitGrade } from "./helpers";
 
 const SET = "ISTQB-FL-V4-A";
 const SET_PATH = "istqb/sample-a.json";
@@ -26,7 +26,7 @@ test.describe("오답 재풀이 루프", () => {
     await openSet(page, "ISTQB", SET);
     await enterExam(page);
     await submitGrade(page); // 전부 미응답 → 40문항 오답
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
 
     await page.getByRole("button", { name: /오답 다시 풀기|오답 풀기/ }).click();
     await expect(page.locator("#questionStem")).toBeVisible({ timeout: 10_000 });
@@ -48,7 +48,7 @@ test.describe("오답 재풀이 루프", () => {
     await openSet(page, "ISTQB", SET);
     await enterExam(page);
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await page.getByRole("button", { name: /오답 다시 풀기|오답 풀기/ }).click();
     await expect(page.locator("#questionStem")).toBeVisible({ timeout: 10_000 });
     await answerCurrentCorrectly(page);
@@ -67,7 +67,7 @@ test.describe("오답 재풀이 루프", () => {
     await openSet(page, "ISTQB", SET);
     await enterExam(page);
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await page.getByRole("button", { name: /오답 다시 풀기|오답 풀기/ }).click();
     await expect(page.locator("#questionStem")).toBeVisible({ timeout: 10_000 });
     await expect(page.getByTestId("complete-review-btn")).toBeDisabled();
@@ -77,7 +77,7 @@ test.describe("오답 재풀이 루프", () => {
     await openSet(page, "ISTQB", SET);
     await enterExam(page);
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await page.getByRole("button", { name: /오답 다시 풀기|오답 풀기/ }).click();
     await expect(page.locator("#questionStem")).toBeVisible({ timeout: 10_000 });
     const num = await answerCurrentCorrectly(page);

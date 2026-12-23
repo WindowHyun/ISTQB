@@ -1,5 +1,5 @@
 import { test, expect, Page } from "./fixtures";
-import { answerCurrent, flushSaves, openProduct, settleMode } from "./helpers";
+import { closeResult, answerCurrent, flushSaves, openProduct, settleMode } from "./helpers";
 
 /**
  * 전이 매트릭스 — 퀵을 포함한 4모드(연습·시험·오답·퀵).
@@ -164,7 +164,7 @@ test("전이: 시험 응시 중에는 퀵 진입이 잠기고, 채점 후 풀린
   const c = page.getByTestId("confirm-grade");
   if (await c.count()) await c.click();
   await expect(page.getByTestId("result-summary")).toBeVisible({ timeout: 20_000 });
-  await page.getByTestId("result-summary").getByRole("button", { name: "닫기", exact: true }).click();
+  await closeResult(page);
   const after = await snapshot(page);
   if (after.quickDisabled !== false) bad(`채점 후에도 퀵 시작이 잠겨 있음 (${after.quickDisabled})`);
 
@@ -288,7 +288,7 @@ test("전이 전수: 4모드 16개 순서쌍을 모두 밟아도 앱이 살아 �
         const c = page.getByTestId("confirm-grade");
         if (await c.count()) await c.click();
         await expect(page.getByTestId("result-summary")).toBeVisible({ timeout: 20_000 });
-        await page.getByTestId("result-summary").getByRole("button", { name: "닫기", exact: true }).click();
+        await closeResult(page);
       }
 
       await goAny(page, from);

@@ -1,5 +1,5 @@
 import { test, expect, Page } from "./fixtures";
-import { answerCurrent, flushSaves, goNextQuestion, openProduct, waitForList } from "./helpers";
+import { closeResult, answerCurrent, flushSaves, goNextQuestion, openProduct, waitForList } from "./helpers";
 
 /**
  * 정합성 테스트 — 같은 사실이 화면마다 같은 값으로 보이는가.
@@ -57,7 +57,7 @@ test("정합성: 시험 회차의 점수가 결과 모달·통계·이력에서 
   const resultRate = num(await page.getByTestId("result-rate").textContent(), /(\d+)%/);
   const scoreText = await page.getByTestId("result-score").textContent();
   const correctFromScore = num(scoreText, /(\d+)\s*\//);
-  await page.getByTestId("result-summary").getByRole("button", { name: "닫기", exact: true }).click();
+  await closeResult(page);
 
   // 2) IndexedDB 이력
   const stored = await page.evaluate(async () => {
@@ -113,7 +113,7 @@ test("정합성: 챕터 분모 합이 실제로 푼 서로 다른 문항 수를 
     await expect(page.locator("#questionStem")).toBeVisible({ timeout: 20_000 });
     await answerAll(page, 45);
     await grade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기", exact: true }).click();
+    await closeResult(page);
   }
 
   await openBar(page);
@@ -156,7 +156,7 @@ test("정합성: 오답 수가 결과·오답노트·재풀이에서 어긋나�
   const wrongFromResult = num(body, /오답\s*(\d+)개/);
 
   // 2) 오답노트에 실린 문항 수(전 그룹 합)
-  await page.getByTestId("result-summary").getByRole("button", { name: "닫기", exact: true }).click();
+  await closeResult(page);
   await openBar(page);
   await page.getByRole("button", { name: /오답 노트/ }).first().click();
   await expect(page.getByTestId("wrong-note")).toBeVisible({ timeout: 20_000 });

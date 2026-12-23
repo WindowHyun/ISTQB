@@ -1,5 +1,5 @@
 import { test, expect } from "./fixtures";
-import { enterExam, openProduct, openSet, settle, submitGrade } from "./helpers";
+import { closeResult, enterExam, openProduct, openSet, settle, submitGrade } from "./helpers";
 
 // 엣지: 모달 상호작용(Esc·백드롭·전환·설정 토글·통계 빈/비우기).
 test.describe("엣지-모달", () => {
@@ -39,7 +39,7 @@ test.describe("엣지-모달", () => {
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await page.getByTestId("stats-open").click();
     await expect(page.getByTestId("stats-dashboard").locator(".stl-rounds li")).toHaveCount(1);
   });
@@ -57,7 +57,7 @@ test.describe("엣지-모달", () => {
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await page.getByTestId("stats-open").click();
     await page.getByRole("button", { name: "이력 비우기" }).click();
     await page.getByTestId("stats-clear-confirm").click();
@@ -264,7 +264,7 @@ test.describe("엣지-오답노트 레이아웃", () => {
     await openSet(page, "CSTS", "CSTS-FL-2405");
     await enterExam(page);
     await submitGrade(page); // 전부 미응답 → 전 문항 오답
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
 
     await page.getByRole("button", { name: "오답 노트" }).click();
     await page.getByTestId("wrong-note-set-btn").first().click();

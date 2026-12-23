@@ -1,5 +1,5 @@
 import { test, expect } from "./fixtures";
-import { openProduct } from "./helpers";
+import { closeResult, openProduct } from "./helpers";
 
 const note = (s: string) => console.log("· " + s);
 
@@ -115,7 +115,7 @@ test("주입: IndexedDB가 막힌 환경에서 채점·통계", async ({ page })
   const c = page.getByTestId("confirm-grade");
   if (await c.count()) await c.click();
   await expect(page.getByTestId("result-summary")).toBeVisible({ timeout: 15_000 });
-  await page.getByTestId("result-summary").getByRole("button", { name: "닫기", exact: true }).click();
+  await closeResult(page);
   await page.getByTestId("stats-open").click();
   await expect(page.getByTestId("stats-dashboard")).toBeVisible();
   note(`IndexedDB 차단 상태: 채점·통계 도달`); // 페이지 예외 0건은 공용 fixture가 단언한다

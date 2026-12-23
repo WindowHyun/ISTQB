@@ -1,5 +1,5 @@
 import { expect, Page, test } from "./fixtures";
-import { enterExam, isReddish, modeBtn, openProduct, openSet, settle, submitGrade } from "./helpers";
+import { closeResult, enterExam, isReddish, modeBtn, openProduct, openSet, settle, submitGrade } from "./helpers";
 
 // 학습 통계 — 요약·회차 타임라인·약점 분석·챕터 분모.
 
@@ -525,7 +525,7 @@ test.describe("챕터 분모 — 재풀이", () => {
     const confirm = page.getByTestId("confirm-grade");
     if (await confirm.count()) await confirm.click();
     await expect(page.getByTestId("result-summary")).toBeVisible({ timeout: 15_000 });
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기", exact: true }).click();
+    await closeResult(page);
   }
 
   // 챕터 행의 분모(t)만 모아 합한다. 순위 그룹은 "38% (3/8)", 보류 그룹은 "3/8문항"으로
@@ -629,7 +629,7 @@ test.describe("학습 누적 — 회차 비교·타임라인(Phase 2)", () => {
     await expect(compare).toBeVisible();
     await expect(compare).toContainText("1회차");
     await expect(compare).toContainText("첫 응시");
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
 
     // 잠금 해제 후 재응시(채점된 시험 재진입 → 초기화) — 2회차.
     await modeBtn(page, "연습").click();
@@ -649,12 +649,12 @@ test.describe("학습 누적 — 회차 비교·타임라인(Phase 2)", () => {
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await modeBtn(page, "연습").click();
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
 
     // 학습 통계 열기 → 세트별 회차 타임라인에 2회차가 표시된다.
     await page.getByTestId("stats-open").click();
@@ -726,7 +726,7 @@ test.describe("약점 분석(Phase 3)", () => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
     await enterExam(page);
     await submitGrade(page); // 전부 미응답 채점 → 챕터 전부 0%
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
 
     await page.getByTestId("stats-open").click();
     const chapters = page.getByTestId("stats-chapters");
@@ -762,7 +762,7 @@ test.describe("약점 분석(Phase 3)", () => {
     // 1회차(시험): 전부 미응답 → 40문항 전부 오답.
     await enterExam(page);
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     // 2회차(같은 세트 시험 재응시): 첫 문항만 정답 → 최신 회차 오답 39.
     // 종전에는 랜덤으로 2회차를 만들었는데 그 진입로가 사라졌다(퀵에 흡수). 이 검사가 재는
     // 것은 '세트 단위 회차가 둘일 때 오답이 합산되는가'이므로, 회차를 만드는 모드가
@@ -775,7 +775,7 @@ test.describe("약점 분석(Phase 3)", () => {
     await expect(page.locator("#questionStem")).toBeVisible();
     await answerCurrentCorrectly(page, "istqb/sample-a.json");
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
 
     // 최신 회차만 보여주면 39 — 합산이므로 40이어야 한다.
     await page.getByRole("button", { name: "오답 노트" }).click();
