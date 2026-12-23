@@ -9,6 +9,7 @@ import {
   openQuestionList,
   openSet,
   submitGrade,
+  waitForList,
 } from "./helpers";
 
 // 채점 1회를 마친 상태 — 오답 노트 배지와 챕터 통계가 생긴다.
@@ -354,5 +355,103 @@ test.describe("엣지-반응형", () => {
         expect(box!.height, `${id}: 터치 타깃 44px 미만 ${JSON.stringify(box)}`).toBeGreaterThanOrEqual(44);
       }
     });
+  });
+});
+
+// ── 오답 보기 화면(모바일 레이아웃) ─────────────────────────────────────────
+// 하단 바가 없는 화면이라 이동·출구가 문제 헤더의 버튼 줄뿐이다. 모바일에서 `.topbar-actions`를 통째로 숨기는
+// 규칙이 여기에도 걸려 뒤로가기 버튼이 없는 iPhone 설치형 앱에서 나갈 길이 사라진 적이 있다.
+async function openWrongView(page: Page) {
+  await page.getByTestId("wrong-note-chip").click();
+  // 노트는 마지막에 보던 세트의 오답 목록으로 다시 열린다 — 세트 목록이 뜰 때만 세트를 고른다.
+  const setBtn = page.getByTestId("wrong-note-set-btn").first();
+  const item = page.getByTestId("wrong-note-item-btn").first();
+  await expect(setBtn.or(item)).toBeVisible();
+  if (await setBtn.isVisible()) await setBtn.click();
+  await item.click();
+  await expect(page.getByTestId("wrong-view-screen")).toBeVisible();
+}
+
+for (const width of [320, 375, 768]) {
+  test.describe(`오답 보기 ${width}px`, () => {
+    test.use({ viewport: { width, height: 760 } });
+
+    test("이동·출구 버튼이 보이고 44px 이상이며 실제로 돌아간다", async ({ page }) => {
+      await gradeOnceMobile(page);
+      await openWrongView(page);
+      for (const id of ["wrong-note-prev", "wrong-note-next", "wrong-view-back", "wrong-view-close"]) {
+        const btn = page.getByTestId(id);
+        await expect(btn, `${id}가 보이지 않는다`).toBeVisible();
+        const box = (await btn.boundingBox())!;
+        expect(Math.min(box.width, box.height), `${id}: 터치 타깃 44px 미만`).toBeGreaterThanOrEqual(44);
+        expect(box.x + box.width, `${id}: 화면 밖으로 넘친다`).toBeLessThanOrEqual(width);
+      }
+      await page.getByTestId("wrong-note-next").click();
+      await expect(page.getByTestId("wrong-note-pos")).toContainText("2 /");
+      await page.getByTestId("wrong-view-close").click();
+      await expect(page.getByTestId("wrong-view-screen")).toHaveCount(0);
+      await expect(page.locator(".mobile-actionbar")).toBeVisible();
+    });
+  });
+}
+
+test.describe("모바일 터치 타깃·채점 뒤 가독성(375x812)", () => {
+  test.use({ viewport: { width: 375, height: 812 } });
+
+  test("오답 보기 중 모드를 누르면 풀이로 넘어간다 — 다른 모드든 지금 모드든", async ({ page }) => {
+    await gradeOnceMobile(page);
+    for (const step of ["시험→연습", "연습→연습"]) {
+      await openWrongView(page);
+      await page.getByTestId("drawer-open").click();
+      await page.locator('.segmented button[data-mode="practice"]').click();
+      await expect(page.getByTestId("wrong-view-screen"), step).toHaveCount(0);
+      await waitForList(page, { mode: "practice" });
+    }
+  });
+
+  test("채점 확인·결과 모달의 버튼이 44px 이상이다", async ({ page }) => {
+    await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
+    await page.getByTestId("drawer-open").click();
+    await enterExam(page);
+    const expectTouchable = async (scope: string) => {
+      const heights = await page.locator(`${scope} button`).evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
+      expect(heights.length, `${scope}에 버튼이 없다`).toBeGreaterThan(0);
+      expect(Math.min(...heights), `${scope}: 44px 미만`).toBeGreaterThanOrEqual(44);
+    };
+    await page.getByTestId("grade-button-m").click();
+    await expect(page.getByTestId("confirm-grade")).toBeVisible();
+    await expectTouchable(".confirm-actions");
+    await page.getByTestId("confirm-grade").click();
+    await expect(page.getByTestId("result-summary")).toBeVisible();
+    await expectTouchable(".result-actions");
+  });
+
+  test("통계 모달의 버튼이 44px 이상이다", async ({ page }) => {
+    await openStatsAfterGrading(page);
+    const dialog = page.getByRole("dialog").last();
+    for (const target of [
+      dialog.locator(".modal-close"),
+      dialog.locator(".modal-header-actions > button:not(.modal-close)"),
+    ]) {
+      const box = (await target.boundingBox())!;
+      expect(Math.min(box.width, box.height), `${await target.getAttribute("class")}: 44px 미만`).toBeGreaterThanOrEqual(44);
+    }
+    // 회차 삭제 ✕는 글자만 작고 누르는 자리가 넓다 — 상자가 아니라 중심에서 21px 떨어진 네 점이 그 버튼에 닿는지 본다.
+    const del = page.getByTestId("round-delete-btn").first();
+    await del.scrollIntoViewIfNeeded();
+    const hits = await del.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const [x, y] = [r.x + r.width / 2, r.y + r.height / 2];
+      return [[-21, 0], [21, 0], [0, -21], [0, 21]].map(([dx, dy]) => document.elementFromPoint(x + dx, y + dy) === el);
+    });
+    expect(hits, "회차 삭제 ✕의 누르는 자리가 44px보다 좁다").toEqual([true, true, true, true]);
+  });
+
+  // axe는 disabled 요소의 대비를 재지 않아, 잠긴 보기가 반투명해져도 자동 스캔은 통과한다.
+  test("채점 뒤 잠긴 보기는 흐려지지 않는다", async ({ page }) => {
+    await gradeOnceMobile(page);
+    const options = page.locator("#options .option");
+    await expect(options.first()).toBeDisabled();
+    expect(await options.evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity))).toEqual(["1", "1", "1", "1"]);
   });
 });

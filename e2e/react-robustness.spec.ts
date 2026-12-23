@@ -130,6 +130,7 @@ test("주입: 문항 데이터 요청이 실패하면 오류 안내와 재시도
   note(`네트워크 실패: ${(await page.getByTestId("load-error").innerText()).replace(/\n/g, " ").slice(0, 80)}`);
   // 재시도가 실제로 복구되는지 — 안내만 띄우고 못 벗어나면 앱이 잠긴다.
   await page.unroute("**/data/istqb/**");
+  expect((await page.getByTestId("load-retry").boundingBox())!.height, "'다시 시도'가 글자 높이로 납작하다").toBeGreaterThanOrEqual(44);
   await page.getByTestId("load-retry").click();
   await expect(page.locator("#questionStem")).toBeVisible({ timeout: 20_000 });
   note("재시도 후 복구: OK");

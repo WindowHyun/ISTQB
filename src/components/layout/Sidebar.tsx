@@ -31,7 +31,7 @@ export const Sidebar = () => {
     mode, setId, activeProduct, drawerOpen,
     setMode, setSetId, beginSession, clearAnswers,
     setStatsOpen, setSettingsOpen, setWrongNoteOpen, setResultOpen, setDrawerOpen,
-    setQuitExamOpen, startQuick,
+    setQuitExamOpen, startQuick, setWrongView,
   } = useQuizStore(useShallow((s) => ({
     mode: s.mode, setId: s.setId, activeProduct: s.activeProduct, drawerOpen: s.drawerOpen,
     setMode: s.setMode, setSetId: s.setSetId, beginSession: s.beginSession,
@@ -41,6 +41,7 @@ export const Sidebar = () => {
     setDrawerOpen: s.setDrawerOpen,
     setQuitExamOpen: s.setQuitExamOpen,
     startQuick: s.startQuick,
+    setWrongView: s.setWrongView,
   })));
   const asideRef = React.useRef<HTMLElement>(null);
   const certLabel = activeProduct === 'csts' ? 'CSTS' : 'ISTQB';
@@ -117,6 +118,8 @@ export const Sidebar = () => {
         clearAnswers(setId, mode);
         beginSession();
       }
+      // 오답 보기 중에 지금 모드를 누른 것은 '풀이로 돌아가기'다 — 그대로 두면 눌러도 아무 일이 없다.
+      setWrongView(null);
       closeDrawer();
       return;
     }
