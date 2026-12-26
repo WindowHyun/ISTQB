@@ -71,7 +71,7 @@ async function answerCorrectly(page: Page, q: Q) {
   }
 }
 
-test("전수 기능: 12세트를 정답으로 완주하면 전부 100%가 나온다", async ({ page }) => {
+test("전수 기능: 14세트를 정답으로 완주하면 전부 100%가 나온다", async ({ page }) => {
   // 예산 5분. 실측 1.2분(단독) — 종전 30분은 25배였다.
   // 예산을 잡 타임아웃(30분)보다 작게 유지하는 이유는 explore-fullsweep 주석 참고.
   test.setTimeout(300_000);
@@ -139,11 +139,11 @@ test("전수 기능: 12세트를 정답으로 완주하면 전부 100%가 나온
 
   console.log(`\n=== 전수 기능: ${graded}세트 / ${answered}문항 · 이상 ${problems.length}건 ===`);
   console.log("=== 콘솔 오류 ===\n" + (errors.length ? [...new Set(errors)].join("\n") : "없음"));
-  // 제목이 '12세트'라고 말하는 만큼 실제로 12세트를 채점했는지 먼저 못 박는다.
+  // 제목이 '14세트'라고 말하는 만큼 실제로 14세트를 채점했는지 먼저 못 박는다.
   // 이 검사가 없으면 매니페스트가 비거나 잘려도 루프가 0회 돌고 problems가 빈 채로
   // 초록이 된다 — 이름은 전수인데 아무것도 안 본 상태다. index.json은 빌드 타임에
   // 생성되는 파생 필드를 싣고 있어(questionCount 등) 잘못 생성될 여지가 실제로 있다.
-  expect(graded, `12세트를 채점하지 못했다 — ${graded}세트만 돌았다`).toBe(12);
+  expect(graded, `14세트를 채점하지 못했다 — ${graded}세트만 돌았다`).toBe(14);
   expect(problems).toEqual([]);
   expect(errors).toEqual([]);
 });

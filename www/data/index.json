@@ -42,6 +42,14 @@
       "questionCount": 26
     },
     {
+      "id": "ISTQB-FL-V4-P1",
+      "legacySetId": "P1",
+      "certification": "ISTQB",
+      "title": "ISTQB FL v4.0 예상문제 1",
+      "path": "./istqb/predicted-1.json",
+      "questionCount": 40
+    },
+    {
       "id": "CSTS-FL-2402",
       "legacySetId": "2402FL",
       "certification": "CSTS",
@@ -95,6 +103,14 @@
       "certification": "CSTS",
       "title": "SW 테스트 전문가(CSTS) 자격시험 예제문제_정답포함",
       "path": "./csts/csts-example-answer-included.json",
+      "questionCount": 70
+    },
+    {
+      "id": "CSTS-FL-P1",
+      "legacySetId": "FL-P1",
+      "certification": "CSTS",
+      "title": "CSTS FL 예상문제 1",
+      "path": "./csts/csts-fl-predicted-1.json",
       "questionCount": 70
     }
   ],

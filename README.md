@@ -5,7 +5,7 @@
 ![License](https://img.shields.io/badge/License-MIT%20(code)-yellow)
 ![stack](https://img.shields.io/badge/React%2019-TypeScript-blue)
 
-ISTQB Foundation Level v4.0 및 CSTS(SW 테스트 전문가) 한국어 기출 **12세트·626문항**을 푸는 오프라인 CBT 문제 풀이 앱입니다.
+ISTQB Foundation Level v4.0 및 CSTS(SW 테스트 전문가) 한국어 기출 **12세트·626문항**과 자체 제작 예상문제 **2세트·110문항**을 푸는 오프라인 CBT 문제 풀이 앱입니다.
 
 > **한 줄 요약** — 단순 기능 구현을 넘어 **테스트 자동화(유닛 + E2E 4개 프로젝트) · 데이터 정합성 검증 ·
 > 결함 근본원인 분석(RCA) · CI 품질 게이트**로 품질을 책임진 1인 프로젝트입니다.
@@ -224,7 +224,7 @@ flowchart LR
   SRC -.정합성 verify.-> CI
 ```
 
-- **데이터 정본**: `www/data/index.json`(세트 인덱스) + `www/data/{istqb,csts}/*.json`(세트별 문제). 공통 스키마는 `id` 기반 `stem` / `options` / `explanation` 블록 구조이며, **626문항 전부 `chapter`(대단원) 태깅**(정의: `www/data/taxonomy.json` — ISTQB 6챕터·CSTS 6도메인)되어 약점 분석의 기반이 됩니다. `verify`가 `chapter` 값을 taxonomy에 대조 검증합니다.
+- **데이터 정본**: `www/data/index.json`(세트 인덱스) + `www/data/{istqb,csts}/*.json`(세트별 문제). 공통 스키마는 `id` 기반 `stem` / `options` / `explanation` 블록 구조이며, **736문항 전부 `chapter`(대단원) 태깅**(정의: `www/data/taxonomy.json` — ISTQB 6챕터·CSTS 6도메인)되어 약점 분석의 기반이 됩니다. `verify`가 `chapter` 값을 taxonomy에 대조 검증합니다.
 - **단일 런타임(React)**: 웹·APK 모두 React 앱(`dist/index.html`) — 웹은 Vercel, APK는 Capacitor가 `dist`를 패키징. 레거시 바닐라 앱은 제거됨. `www/`는 **콘텐츠 자산 정본**(data·images) 전용.
 
 ## 포함된 문제
@@ -253,7 +253,16 @@ flowchart LR
 | 2019년도 예제(일반등급) | 70 |
 | SW 테스트 전문가 예제(정답포함) | 70 |
 
-**총 12세트 · 626문항**이 포함되어 있습니다.
+### 예상문제 (2세트 · 110문항)
+
+출제 경향과 챕터 비중을 분석해 자체 제작한 문항입니다. **실제 출제된 문항이 아니며**, 원본 PDF 대조 게이트의 대상도 아닙니다.
+
+| 세트 | 문항 수 |
+| --- | --- |
+| ISTQB FL v4.0 예상문제 1 | 40 |
+| CSTS FL 예상문제 1 | 70 |
+
+**총 14세트 · 736문항**(기출·예제 626 + 예상 110)이 포함되어 있습니다.
 
 ## 기술 스택
 
@@ -282,7 +291,7 @@ npm run test:e2e:all   # 위 스위트를 한 번의 호출로(로컬 동시 실
 npm run test:mutation  # 뮤테이션 — 채점·통계 순수 로직 (Stryker, break 85)
 npm run test:mutation:storage  # 뮤테이션 — 영속화·상태 계층 (break 68, 약 12분)
 npm run typecheck:test # 테스트·e2e 타입 검사
-npm run verify      # 데이터 정합성 검증 (626문항 정답·이미지·스키마)
+npm run verify      # 데이터 정합성 검증 (736문항 정답·이미지·스키마)
 python3 scripts/verify-pdf-data.py  # 원본 PDF 대조 게이트 (텍스트·정답·밑줄·해설·줄바꿈 공백, pymupdf 필요)
 npm run build       # tsc 타입 검사 후 dist/ 정적 빌드
 npm run size        # 번들 크기 예산 검사 (build 후)

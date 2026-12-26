@@ -16,7 +16,7 @@ import { answerKeyFor, answerKeyPrefix } from './answerKey';
  * 열린다) 시작 게이트 재출현으로 타이머까지 소거된다. 어느 것도 화면에서 즉시
  * 드러나지 않는 종류의 고장이다.
  *
- * 여기서 실제 데이터(12세트 626문항) 전수로 가정을 검사한다. 규약이 깨지는 순간
+ * 여기서 실제 데이터(14세트 736문항) 전수로 가정을 검사한다. 규약이 깨지는 순간
  * CI가 멈추므로, 파싱을 그대로 두어도 안전하다.
  */
 
@@ -53,7 +53,7 @@ describe('답안 키 규약 — 실제 데이터 전수', () => {
     expect(bad, '문항 id가 답안 키 파싱을 오판하게 만든다').toEqual([]);
   });
 
-  it('전 세트 626문항의 시험 답안 키가 원래 setId로 되뽑힌다(왕복)', () => {
+  it('전 세트 736문항의 시험 답안 키가 원래 setId로 되뽑힌다(왕복)', () => {
     const mismatched: string[] = [];
     let checked = 0;
     for (const { set, questions } of loaded) {
@@ -63,7 +63,7 @@ describe('답안 키 규약 — 실제 데이터 전수', () => {
         if (setIdFromAnswerKey(key) !== set.id) mismatched.push(key);
       }
     }
-    expect(checked).toBe(626);
+    expect(checked).toBe(736);
     expect(mismatched.slice(0, 5), '답안 키에서 setId를 되뽑지 못했다').toEqual([]);
   });
 

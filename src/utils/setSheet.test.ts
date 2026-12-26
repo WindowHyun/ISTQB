@@ -42,6 +42,15 @@ describe('setDisplay — 짧은 이름 파생', () => {
     expect(setDisplay({ certification: 'ISTQB', title: 'ISTQB FL v4.0 샘플문제 모음' }).name).toBe('샘플문제 모음');
   });
 
+  it('자체 제작 예상문제는 기출과 다른 묶음에 들어간다', () => {
+    expect(setDisplay({ certification: 'ISTQB', title: 'ISTQB FL v4.0 예상문제 1' })).toEqual({
+      group: '예상문제 (자체 제작)', name: '예상문제 1', context: 'ISTQB · 자체 제작', recognized: true,
+    });
+    expect(setDisplay({ certification: 'CSTS', title: 'CSTS FL 예상문제 12' })).toEqual({
+      group: '예상문제 (자체 제작)', name: '예상문제 12', context: 'CSTS · 자체 제작', recognized: true,
+    });
+  });
+
   it('규칙에 걸리지 않으면 원제목을 그대로 쓰고 recognized=false로 표시한다', () => {
     // 틀린 이름을 지어내느니 길더라도 정확한 이름을 보인다. 계약 테스트가 이 값을 본다.
     expect(setDisplay({ certification: 'CSTS', title: '새로 들어온 세트' })).toEqual({

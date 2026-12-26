@@ -4,7 +4,7 @@ import path from 'node:path';
 import { PDF_JOIN_RULES } from './parser';
 
 /**
- * PDF 낱말 결합 규칙 — 626문항 전수 대조.
+ * PDF 낱말 결합 규칙 — 736문항 전수 대조.
  *
  * `stripPdfNoise`의 결합 규칙은 조건 없는 전역 치환이라, 의도한 아티팩트만이 아니라
  * **정상 문장의 낱말 경계까지 붙일 수 있다.** 실제로 그랬다: `/할\s+인/`이
@@ -72,7 +72,7 @@ const ALLOWED = new Set([
 const fresh = (re: RegExp) => new RegExp(re.source, re.flags);
 
 describe('PDF 낱말 결합 규칙 — 전수 발동 지점', () => {
-  it('626문항의 모든 텍스트를 대상으로 검사한다(표본이 비면 검사가 헛돈다)', () => {
+  it('736문항의 모든 텍스트를 대상으로 검사한다(표본이 비면 검사가 헛돈다)', () => {
     expect(corpus.length).toBeGreaterThan(3000);
     expect(PDF_JOIN_RULES.length).toBeGreaterThan(20);
   });

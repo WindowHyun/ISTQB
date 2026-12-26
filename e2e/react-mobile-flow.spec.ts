@@ -462,9 +462,9 @@ test.describe("세트 선택 시트", () => {
     const sheet = page.getByTestId("set-sheet");
     await expect(sheet).toBeVisible();
 
-    await expect(sheet.locator(".sgrp")).toHaveText(["공개답안 · FL", "일반등급 예제"]);
+    await expect(sheet.locator(".sgrp")).toHaveText(["공개답안 · FL", "일반등급 예제", "예상문제 (자체 제작)"]);
     const names = await sheet.locator(".srow-top b").allTextContents();
-    expect(names).toEqual(["2402 FL", "2403 FL", "2404 FL", "2405 FL", "2018 일반등급 예제", "2019 일반등급 예제", "예제문제 (정답 포함)"]);
+    expect(names).toEqual(["2402 FL", "2403 FL", "2404 FL", "2405 FL", "2018 일반등급 예제", "2019 일반등급 예제", "예제문제 (정답 포함)", "예상문제 1"]);
 
     const current = sheet.locator('[data-testid="set-row"][aria-current="true"]');
     await expect(current).toHaveCount(1);
@@ -480,12 +480,12 @@ test.describe("세트 선택 시트", () => {
     expect((await page.getByRole("button", { name: "닫기", exact: true }).boundingBox())!.height).toBeGreaterThanOrEqual(44);
   });
 
-  test("ISTQB는 샘플문제 묶음 하나에 다섯 세트가 있다", async ({ page }) => {
+  test("ISTQB는 샘플문제 다섯 세트와 예상문제 묶음으로 나뉜다", async ({ page }) => {
     await openSet(page, "ISTQB", "ISTQB-FL-V4-A");
     await page.getByTestId("set-sheet-open").click();
     const sheet = page.getByTestId("set-sheet");
-    await expect(sheet.locator(".sgrp")).toHaveText(["FL v4.0 샘플문제"]);
-    await expect(sheet.locator(".srow-top b")).toHaveText(["샘플문제 A", "샘플문제 B", "샘플문제 C", "샘플문제 D", "샘플문제 모음"]);
+    await expect(sheet.locator(".sgrp")).toHaveText(["FL v4.0 샘플문제", "예상문제 (자체 제작)"]);
+    await expect(sheet.locator(".srow-top b")).toHaveText(["샘플문제 A", "샘플문제 B", "샘플문제 C", "샘플문제 D", "샘플문제 모음", "예상문제 1"]);
   });
 
   test("풀이 진행(k / N 풀이)은 저장된 답안에서 계산한다", async ({ page }) => {

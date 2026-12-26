@@ -7,7 +7,7 @@ import { makeCanonicalIdResolver } from './chapterStats';
 import { isQuestionCorrect, shortAnswerCandidates } from './answer';
 
 /**
- * 모든 세트 검증 — 12세트 626문항을 세트 단위로 훑어 데이터 계약을 못 박는다.
+ * 모든 세트 검증 — 14세트 736문항을 세트 단위로 훑어 데이터 계약을 못 박는다.
  *
  * 렌더·채점의 전수 검사는 E2E(explore-fullsweep / explore-fullgrade)가 한다. 여기서는
  * 브라우저를 띄우지 않고 확인할 수 있는 구조적 계약을 본다 — 세트가 하나 늘거나
@@ -34,14 +34,14 @@ const sets: SetEntry[] = index.sets;
 const loaded = sets.map((s) => ({ set: s, questions: readJson(s.path.replace(/^\.\//, '')).questions as Q[] }));
 
 describe('모든 세트 — 구조 계약', () => {
-  it('index.json이 12세트를 싣고 있다', () => {
-    expect(sets).toHaveLength(12);
-    expect(sets.filter((s) => s.certification === 'ISTQB')).toHaveLength(5);
-    expect(sets.filter((s) => s.certification === 'CSTS')).toHaveLength(7);
+  it('index.json이 14세트를 싣고 있다', () => {
+    expect(sets).toHaveLength(14);
+    expect(sets.filter((s) => s.certification === 'ISTQB')).toHaveLength(6);
+    expect(sets.filter((s) => s.certification === 'CSTS')).toHaveLength(8);
   });
 
-  it('전 세트 문항 수 합이 626이다', () => {
-    expect(loaded.reduce((n, { questions }) => n + questions.length, 0)).toBe(626);
+  it('전 세트 문항 수 합이 736이다', () => {
+    expect(loaded.reduce((n, { questions }) => n + questions.length, 0)).toBe(736);
   });
 
   it.each(loaded.map(({ set }) => set.id))('%s — 문항 번호가 1..N 연속이고 중복이 없다', (setId) => {

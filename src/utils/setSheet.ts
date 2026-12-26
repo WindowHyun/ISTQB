@@ -10,7 +10,7 @@ import { answerKeyPrefix } from './answerKey';
  *
  * 이름을 데이터에 새로 적지 않고 규칙으로 파생하는 이유: 데이터 정본(`www/data/`)은 문항을
  * 고치는 도구가 다루는 영역이고, 표시 이름은 화면의 사정이다. 둘을 한 파일에 섞으면 화면을
- * 바꿀 때마다 데이터 계약(626문항·id)을 건드리게 된다. 대신 **규칙에 걸리지 않는 새 세트가
+ * 바꿀 때마다 데이터 계약(문항 수·id)을 건드리게 된다. 대신 **규칙에 걸리지 않는 새 세트가
  * 들어오면 계약 테스트가 실패**하게 해(`recognized`) 이름을 정하는 순간을 놓치지 않는다.
  */
 
@@ -57,6 +57,12 @@ const RULES: { test: RegExp; build: (m: RegExpMatchArray, cert: string) => Built
       name: `샘플문제 ${m[2]}`,
       context: `${cert} · FL ${m[1]}`,
     }),
+  },
+  {
+    // `ISTQB FL v4.0 예상문제 1` · `CSTS FL 예상문제 1` — 자체 제작 세트. 원본 시험지가 없는 문항이
+    // 기출로 읽히지 않게 묶음 이름에 출처를 밝힌다.
+    test: /^(?:ISTQB\s+FL\s+v[\d.]+|CSTS\s+FL)\s+예상문제\s+(\d+)$/,
+    build: (m, cert) => ({ group: '예상문제 (자체 제작)', name: `예상문제 ${m[1]}`, context: `${cert} · 자체 제작` }),
   },
 ];
 

@@ -1,0 +1,3657 @@
+{
+  "meta": {
+    "id": "CSTS-FL-P1",
+    "certification": "CSTS",
+    "level": "Foundation Level",
+    "version": "FL 예상 1",
+    "setId": "FL-P1",
+    "legacySetId": "FL-P1",
+    "title": "CSTS FL 예상문제 1",
+    "source": "자체 제작 예상문제(실제 출제 문항 아님)"
+  },
+  "questions": [
+    {
+      "id": "CSTS-FL-P1-001",
+      "number": 1,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "<보기>의 (가)~(다)를 나타내는 용어를 순서대로 올바르게 나열한 것은?"
+        },
+        {
+          "type": "note",
+          "text": "<보기>"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "marker": "(가)",
+              "text": "개발자가 할인 기준을 “5만원 초과”로 잘못 이해했다."
+            },
+            {
+              "marker": "(나)",
+              "text": "“5만원 이상”을 비교해야 하는 코드에 > 연산자가 사용되었다."
+            },
+            {
+              "marker": "(다)",
+              "text": "5만원을 결제한 고객에게 할인이 적용되지 않았다."
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "결함 - 오류 - 장애"
+        },
+        {
+          "key": "b",
+          "text": "장애 - 결함 - 오류"
+        },
+        {
+          "key": "c",
+          "text": "오류 - 장애 - 결함"
+        },
+        {
+          "key": "d",
+          "text": "오류 - 결함 - 장애"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 사람의 잘못된 이해는 결함이 아니라 오류입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 원인에서 결과로 이어지는 순서가 반대로 되어 있습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 코드에 남은 잘못은 결함이고, 사용자가 겪는 잘못된 동작이 장애입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답입니다. 사람의 실수가 오류, 그 결과로 코드에 남은 잘못이 결함, 결함이 실행되어 외부로 드러난 현상이 장애입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "4",
+      "chapter": "소프트웨어 테스트 기초"
+    },
+    {
+      "id": "CSTS-FL-P1-002",
+      "number": 2,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "다음 중 확인(Validation) 활동으로 가장 적절한 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "실제 사용자가 업무를 수행하며 요구를 만족하는지 평가한다."
+        },
+        {
+          "key": "b",
+          "text": "인터페이스 명세서와 구현된 함수의 매개변수가 일치하는지 점검한다."
+        },
+        {
+          "key": "c",
+          "text": "설계서가 요구사항 명세서의 모든 내용을 빠짐없이 반영했는지 검토한다."
+        },
+        {
+          "key": "d",
+          "text": "소스 코드가 코딩 표준을 준수했는지 검사한다."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답입니다. 확인은 사용자의 요구와 의도한 용도에 맞는 “올바른 제품”을 만들었는지 평가하는 활동입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 명세와 구현의 일치 여부를 보는 검증 활동입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 이전 단계 산출물과의 일치 여부를 보는 검증(Verification) 활동입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 정해진 규칙의 준수 여부를 보는 검증 활동입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "1",
+      "chapter": "소프트웨어 테스트 기초"
+    },
+    {
+      "id": "CSTS-FL-P1-003",
+      "number": 3,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "소프트웨어 테스트의 원리에 대한 설명으로 올바르지 않은 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "모든 입력과 조건의 조합을 테스트하는 것은 일반적으로 불가능하다."
+        },
+        {
+          "key": "b",
+          "text": "테스트는 대상 소프트웨어가 사용되는 상황에 맞게 달라져야 한다."
+        },
+        {
+          "key": "c",
+          "text": "테스트 활동을 일찍 시작하면 결함 수정 비용을 줄일 수 있다."
+        },
+        {
+          "key": "d",
+          "text": "결함이 발견되지 않았다면 결함이 없음이 증명된 것이다."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 올바른 설명입니다. 따라서 위험과 우선순위에 따라 테스트를 선택합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 올바른 설명입니다. 안전이 중요한 시스템과 일반 쇼핑몰은 테스트 방법이 다릅니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 올바른 설명입니다. 결함은 늦게 발견될수록 수정 비용이 커지는 경향이 있습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답입니다. 테스트는 결함이 존재함을 보여줄 수 있지만, 결함이 없음을 증명할 수는 없습니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "4",
+      "chapter": "소프트웨어 테스트 기초"
+    },
+    {
+      "id": "CSTS-FL-P1-004",
+      "number": 4,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "다음에서 설명하는 소프트웨어 품질 특성은 무엇인가?"
+        },
+        {
+          "type": "paragraph",
+          "text": "주어진 조건에서 사용하는 자원의 양에 대비한 성능의 정도로, 응답 시간, 처리율, 자원 사용량 등을 평가한다."
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "성능 효율성"
+        },
+        {
+          "key": "b",
+          "text": "유지보수성"
+        },
+        {
+          "key": "c",
+          "text": "신뢰성"
+        },
+        {
+          "key": "d",
+          "text": "기능 적합성"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답입니다. 시간 반응성, 자원 활용성, 용량을 다루는 품질 특성입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 제품을 효과적이고 효율적으로 수정할 수 있는 정도입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 정해진 조건에서 정해진 기간 동안 기능을 수행하는 정도입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 명시적·묵시적 요구를 만족하는 기능을 제공하는 정도입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "1",
+      "chapter": "소프트웨어 테스트 기초"
+    },
+    {
+      "id": "CSTS-FL-P1-005",
+      "number": 5,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "테스트 오라클(Test Oracle)에 대한 설명으로 가장 올바른 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "테스트가 요구사항이나 코드를 실행한 정도를 나타내는 척도이다."
+        },
+        {
+          "key": "b",
+          "text": "테스트 대상을 실행하는 데 필요한 하드웨어와 소프트웨어의 집합이다."
+        },
+        {
+          "key": "c",
+          "text": "테스트를 실행하는 과정에서 일어난 일을 시간순으로 남긴 기록이다."
+        },
+        {
+          "key": "d",
+          "text": "실제 결과가 올바른지 판단하는 근거가 되는 정보이다."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 테스트 커버리지에 대한 설명입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 테스트 환경에 대한 설명입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 테스트 로그에 대한 설명입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답입니다. 테스트 오라클은 기대 결과를 결정하고 실제 결과의 정확성을 판단하는 근거로, 명세서, 기존 시스템, 전문가의 지식 등이 될 수 있습니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "4",
+      "chapter": "소프트웨어 테스트 기초"
+    },
+    {
+      "id": "CSTS-FL-P1-006",
+      "number": 6,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "다음 중 테스트 케이스에 포함되는 정보와 가장 거리가 먼 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "종료 보고서 승인일"
+        },
+        {
+          "key": "b",
+          "text": "입력에 대한 예상 결과"
+        },
+        {
+          "key": "c",
+          "text": "테스트 대상에 입력하는 값"
+        },
+        {
+          "key": "d",
+          "text": "테스트 실행 전 사전 조건"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답입니다. 테스트 종료 단계의 보고서를 관리하는 정보이며, 개별 테스트 케이스의 구성 요소가 아닙니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 실제 결과와 비교하기 위해 테스트 케이스에 포함됩니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 테스트 케이스의 기본 구성 요소입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 테스트를 실행하기 전에 만족해야 하는 상태로, 테스트 케이스에 포함됩니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "1",
+      "chapter": "소프트웨어 테스트 기초"
+    },
+    {
+      "id": "CSTS-FL-P1-007",
+      "number": 7,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "V 모델에서 개발 단계와 이에 대응하는 테스트 단계를 올바르게 연결한 것은?"
+        },
+        {
+          "type": "note",
+          "text": "<보기>"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "marker": "(가)",
+              "text": "사용자 요구사항 분석"
+            },
+            {
+              "marker": "(나)",
+              "text": "아키텍처 설계"
+            },
+            {
+              "marker": "(다)",
+              "text": "상세 설계"
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "(가) 인수 테스트, (나) 단위 테스트, (다) 통합 테스트"
+        },
+        {
+          "key": "b",
+          "text": "(가) 단위 테스트, (나) 통합 테스트, (다) 인수 테스트"
+        },
+        {
+          "key": "c",
+          "text": "(가) 시스템 테스트, (나) 단위 테스트, (다) 통합 테스트"
+        },
+        {
+          "key": "d",
+          "text": "(가) 인수 테스트, (나) 통합 테스트, (다) 단위 테스트"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 아키텍처 설계와 상세 설계에 대응하는 단계가 서로 바뀌었습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 사용자 요구사항과 상세 설계에 대응하는 단계가 서로 바뀌었습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 아키텍처 설계와 상세 설계에 대응하는 단계가 서로 바뀌었고, 사용자 요구사항은 인수 테스트에 대응합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답입니다. 사용자 요구사항은 인수 테스트, 구성 요소의 구조와 인터페이스를 정하는 아키텍처 설계는 통합 테스트, 상세 설계는 단위 테스트의 기준이 됩니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "4",
+      "chapter": "소프트웨어 개발과 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-008",
+      "number": 8,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "하향식 통합 테스트에 대한 설명으로 올바른 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "아직 통합되지 않은 하위 모듈을 스텁으로 대체한다."
+        },
+        {
+          "key": "b",
+          "text": "시스템의 주요 제어 흐름은 마지막에야 확인할 수 있다."
+        },
+        {
+          "key": "c",
+          "text": "모든 모듈을 한꺼번에 결합하여 테스트한다."
+        },
+        {
+          "key": "d",
+          "text": "하위 모듈을 호출하는 드라이버를 주로 개발한다."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답입니다. 하향식은 상위 모듈부터 통합하므로 호출되는 하위 모듈의 역할을 스텁이 대신합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 상위 모듈부터 통합하므로 주요 제어 흐름을 일찍 확인할 수 있습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 빅뱅 통합 테스트에 대한 설명입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 상향식 통합 테스트에 대한 설명입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "1",
+      "chapter": "소프트웨어 개발과 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-009",
+      "number": 9,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "단위 테스트에 대한 설명으로 올바르지 않은 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "필요한 경우 스텁이나 드라이버를 사용해 대상을 분리한다."
+        },
+        {
+          "key": "b",
+          "text": "사용자의 전체 업무 절차를 확인하는 것이 주된 목적이다."
+        },
+        {
+          "key": "c",
+          "text": "구조 기반 테스트 기법을 적용하기에 적합하다."
+        },
+        {
+          "key": "d",
+          "text": "일반적으로 해당 코드를 작성한 개발자가 수행한다."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 올바른 설명입니다. 다른 모듈에 의존하지 않고 테스트하기 위해 사용합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답입니다. 시스템 테스트나 인수 테스트의 목적에 해당합니다. 단위 테스트는 개별 모듈의 기능과 구조를 확인합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 올바른 설명입니다. 코드 단위로 커버리지를 측정하기 쉽습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 올바른 설명입니다. 코드에 대한 지식이 필요하므로 주로 개발자가 수행합니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "2",
+      "chapter": "소프트웨어 개발과 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-010",
+      "number": 10,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "다음 사례에서 수행한 테스트 유형은 무엇인가?"
+        },
+        {
+          "type": "paragraph",
+          "text": "예매 시스템이 예상하는 최대 동시 사용자는 5,000명이다. 테스트팀은 동시 사용자를 5,000명 이상으로 계속 늘리면서 시스템이 어느 지점에서 실패하는지, 부하가 줄어든 뒤 정상적으로 회복하는지 확인하였다."
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "스트레스 테스트"
+        },
+        {
+          "key": "b",
+          "text": "내구성 테스트"
+        },
+        {
+          "key": "c",
+          "text": "부하 테스트"
+        },
+        {
+          "key": "d",
+          "text": "사용성 테스트"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답입니다. 예상 한계를 넘는 부하를 가해 실패 지점과 회복 여부를 확인하는 테스트입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 일정한 부하를 오랜 시간 가해 메모리 누수 등을 확인하는 테스트입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 예상되는 부하 범위 안에서 시스템의 동작을 평가하는 테스트입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 사용자가 시스템을 쉽고 효율적으로 사용할 수 있는지 평가하는 테스트입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "1",
+      "chapter": "소프트웨어 개발과 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-011",
+      "number": 11,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "알파 테스트와 베타 테스트에 대한 설명으로 올바른 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "알파 테스트는 제품이 정식 출시된 다음 불특정 다수가 수행한다."
+        },
+        {
+          "key": "b",
+          "text": "베타 테스트는 실제 사용자가 자신의 환경에서 수행한다."
+        },
+        {
+          "key": "c",
+          "text": "알파 테스트와 베타 테스트는 단위 테스트의 한 종류이다."
+        },
+        {
+          "key": "d",
+          "text": "베타 테스트는 개발자가 코드의 분기를 확인하기 위해 수행한다."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 알파 테스트는 출시 전에 개발 조직의 환경에서 수행합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답입니다. 베타 테스트는 개발 조직의 통제를 벗어난 실제 사용 환경에서 이루어집니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 두 테스트는 모두 인수 테스트의 한 형태입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 코드의 분기를 확인하는 것은 구조 기반 테스트이며, 주로 단위 테스트에서 수행합니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "2",
+      "chapter": "소프트웨어 개발과 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-012",
+      "number": 12,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "소프트웨어 일부를 수정한 뒤 회귀 테스트를 하려고 한다. 전체 테스트 케이스를 모두 실행할 시간이 없을 때 취할 방법으로 가장 적절한 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "수정한 모듈의 테스트 케이스만 실행하고 연관된 모듈은 제외한다."
+        },
+        {
+          "key": "b",
+          "text": "작성한 순서대로 시간이 허락하는 만큼 실행한다."
+        },
+        {
+          "key": "c",
+          "text": "실패했던 테스트 케이스가 통과하면 회귀 테스트를 생략한다."
+        },
+        {
+          "key": "d",
+          "text": "변경의 영향을 분석하여 위험이 높은 테스트 케이스부터 실행한다."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 회귀 테스트는 변경하지 않은 부분에 생긴 부작용을 찾는 것이 목적이므로 연관된 모듈을 제외해서는 안 됩니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 작성 순서는 변경의 영향이나 위험과 관련이 없습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 이는 재테스트만 수행한 것으로, 변경의 부작용은 확인하지 못합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답입니다. 제한된 시간에는 영향 분석으로 테스트 케이스를 선택하고 위험에 따라 우선순위를 정하는 것이 효과적입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "4",
+      "chapter": "소프트웨어 개발과 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-013",
+      "number": 13,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "애자일 개발에서의 테스트에 대한 설명으로 올바르지 않은 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "모든 기능의 개발이 끝난 뒤에 테스트를 한 번 수행한다."
+        },
+        {
+          "key": "b",
+          "text": "짧은 주기로 변경이 반복되므로 회귀 테스트 자동화가 중요하다."
+        },
+        {
+          "key": "c",
+          "text": "개발자와 테스터가 긴밀하게 협력하며 품질에 함께 책임을 진다."
+        },
+        {
+          "key": "d",
+          "text": "사용자 스토리의 인수 조건을 테스트의 기준으로 활용한다."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답입니다. 애자일에서는 반복 주기마다 개발과 테스트를 함께 수행합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 올바른 설명입니다. 반복마다 회귀 테스트의 양이 늘어나기 때문입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 올바른 설명입니다. 애자일은 팀 전체의 협업을 강조합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 올바른 설명입니다. 인수 조건은 스토리의 완료 여부를 판단하는 근거가 됩니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "1",
+      "chapter": "소프트웨어 개발과 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-014",
+      "number": 14,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "테스트 주도 개발(TDD)의 한 주기를 순서대로 올바르게 나열한 것은?"
+        },
+        {
+          "type": "note",
+          "text": "<보기>"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "marker": "(가)",
+              "text": "테스트를 통과하는 최소한의 코드를 작성한다."
+            },
+            {
+              "marker": "(나)",
+              "text": "동작을 유지하면서 코드의 구조를 개선한다."
+            },
+            {
+              "marker": "(다)",
+              "text": "아직 구현되지 않은 기능에 대해 실패하는 테스트를 작성한다."
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "(다) - (나) - (가)"
+        },
+        {
+          "key": "b",
+          "text": "(가) - (다) - (나)"
+        },
+        {
+          "key": "c",
+          "text": "(나) - (다) - (가)"
+        },
+        {
+          "key": "d",
+          "text": "(다) - (가) - (나)"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 리팩토링은 테스트를 통과하는 코드가 있어야 할 수 있습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 코드를 먼저 작성하므로 테스트가 개발을 주도하지 않습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 개선할 코드와 테스트가 없는 상태에서 리팩토링부터 시작합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답입니다. 실패하는 테스트를 먼저 작성하고, 이를 통과하는 코드를 작성한 뒤 리팩토링합니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "4",
+      "chapter": "소프트웨어 개발과 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-015",
+      "number": 15,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "병원 예약 시스템과 건강보험 시스템이 환자 정보를 서로 교환하고, 교환한 정보를 올바르게 사용할 수 있는지 확인하려고 한다. 가장 적합한 테스트는?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "회복성 테스트"
+        },
+        {
+          "key": "b",
+          "text": "상호운용성 테스트"
+        },
+        {
+          "key": "c",
+          "text": "이식성 테스트"
+        },
+        {
+          "key": "d",
+          "text": "접근성 테스트"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 장애가 발생한 뒤 데이터와 상태를 복구할 수 있는지 확인하는 테스트입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답입니다. 둘 이상의 시스템이 정보를 교환하고 교환한 정보를 사용할 수 있는지 확인하는 테스트입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 다른 하드웨어나 운영 환경으로 옮겨 사용할 수 있는지 확인하는 테스트입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 장애인을 포함한 다양한 사용자가 시스템을 이용할 수 있는지 확인하는 테스트입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "2",
+      "chapter": "소프트웨어 개발과 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-016",
+      "number": 16,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "오래 사용한 시스템을 폐기할 때 수행하는 유지보수 테스트로 가장 적절한 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "새로운 기능을 추가하고 사용자의 만족도를 조사한다."
+        },
+        {
+          "key": "b",
+          "text": "최대 동시 사용자 수를 늘려 시스템의 한계를 측정한다."
+        },
+        {
+          "key": "c",
+          "text": "보관할 데이터를 이관하고 다시 조회할 수 있는지 확인한다."
+        },
+        {
+          "key": "d",
+          "text": "모든 모듈의 단위 테스트를 새로 작성하여 문장 커버리지를 높인다."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 폐기할 시스템에 기능을 추가하는 것은 목적에 맞지 않습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 운영을 마치는 시스템의 처리 한계를 측정할 필요는 없습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답입니다. 시스템을 폐기할 때는 데이터의 이관과 보관, 보관된 데이터의 복원과 조회를 테스트해야 할 수 있습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 더 이상 사용하지 않을 코드의 커버리지를 높이는 것은 효과가 없습니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "3",
+      "chapter": "소프트웨어 개발과 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-017",
+      "number": 17,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "다음 중 정적 테스트로 발견하기에 가장 적합하지 않은 결함은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "요구사항 명세서의 모호한 표현"
+        },
+        {
+          "key": "b",
+          "text": "선언했지만 사용하지 않는 변수"
+        },
+        {
+          "key": "c",
+          "text": "코딩 표준을 위반한 함수 이름"
+        },
+        {
+          "key": "d",
+          "text": "동시 접속 증가에 따른 응답 지연"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 명세서를 리뷰하여 찾기에 적합합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 정적 분석 도구로 쉽게 찾을 수 있습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 코드 리뷰나 정적 분석으로 찾기에 적합합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답입니다. 시스템을 실제로 실행해 부하를 가해야 확인할 수 있으므로 동적 테스트가 적합합니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "4",
+      "chapter": "정적 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-018",
+      "number": 18,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "일반적인 인스펙션의 절차를 순서대로 올바르게 나열한 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "계획 → 준비 → 개관 → 재작업 → 검토 회의 → 추적"
+        },
+        {
+          "key": "b",
+          "text": "계획 → 개관 → 준비 → 검토 회의 → 재작업 → 추적"
+        },
+        {
+          "key": "c",
+          "text": "개관 → 계획 → 검토 회의 → 준비 → 추적 → 재작업"
+        },
+        {
+          "key": "d",
+          "text": "계획 → 개관 → 검토 회의 → 준비 → 재작업 → 추적"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 개관은 개별 준비보다 먼저 이루어지고, 재작업은 검토 회의 다음에 이루어집니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답입니다. 인스펙션은 계획과 개관을 거쳐 각자 준비한 뒤 회의에서 결함을 확정하고, 작성자의 재작업 결과를 추적해 마칩니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 계획이 가장 먼저이며, 준비 없이 회의를 할 수 없습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 참가자는 검토 회의 전에 산출물을 개별적으로 검토해야 합니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "2",
+      "chapter": "정적 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-019",
+      "number": 19,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "다음 중 워크스루에 대한 설명으로 가장 올바른 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "산출물의 작성자가 내용을 설명하며 진행을 주도한다."
+        },
+        {
+          "key": "b",
+          "text": "외부의 독립된 조직이 표준과 규정의 준수 여부를 평가한다."
+        },
+        {
+          "key": "c",
+          "text": "리뷰 유형 중 가장 공식적이며 통계적인 지표 수집을 필수로 한다."
+        },
+        {
+          "key": "d",
+          "text": "관리자가 일정과 자원의 상태를 평가하여 의사결정을 내린다."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답입니다. 워크스루는 작성자가 참가자에게 산출물을 설명하면서 의견을 듣고 이해를 공유하는 리뷰입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 감사에 대한 설명입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 인스펙션에 대한 설명입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 관리 리뷰에 대한 설명입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "1",
+      "chapter": "정적 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-020",
+      "number": 20,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "<보기>의 코드를 정적 분석했을 때 발견할 수 있는 데이터 흐름 이상(anomaly)은 무엇인가?"
+        },
+        {
+          "type": "note",
+          "text": "<보기>"
+        },
+        {
+          "type": "code",
+          "lines": [
+            "int total;",
+            "total = 100;",
+            "total = price * count;",
+            "printf(\"%d\", total);"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "정의하지 않은 변수를 사용함"
+        },
+        {
+          "key": "b",
+          "text": "정의한 변수를 사용하지 않고 소멸함"
+        },
+        {
+          "key": "c",
+          "text": "정의한 값을 사용하지 않고 다시 정의함"
+        },
+        {
+          "key": "d",
+          "text": "이미 해제한 메모리를 다시 해제함"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. total은 출력하기 전에 값이 정의되어 있습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 마지막에 정의한 값은 printf에서 사용됩니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답입니다. total에 100을 저장한 뒤 한 번도 사용하지 않고 다른 값을 저장했으므로 정의-정의 이상에 해당합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 코드에 동적 메모리를 해제하는 부분이 없습니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "3",
+      "chapter": "정적 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-021",
+      "number": 21,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "리뷰 회의에서 두 참가자의 논쟁이 길어지자, 한 사람이 논의를 정리하고 회의가 목적에 맞게 진행되도록 조정하였다. 이 사람이 맡은 역할은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "기록자"
+        },
+        {
+          "key": "b",
+          "text": "중재자"
+        },
+        {
+          "key": "c",
+          "text": "검토자"
+        },
+        {
+          "key": "d",
+          "text": "작성자"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 발견된 결함과 결정 사항을 기록하는 역할입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답입니다. 회의가 효과적으로 진행되도록 이끌고 참가자 사이의 의견을 조정하는 역할입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 산출물을 검토해 결함을 찾는 역할입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 리뷰 대상 산출물을 만들고 결함을 수정하는 역할입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "2",
+      "chapter": "정적 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-022",
+      "number": 22,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "<보기>의 명세에 동등 분할을 적용할 때, 모든 동등 클래스를 한 번 이상 테스트하는 입력값의 집합은?"
+        },
+        {
+          "type": "note",
+          "text": "<보기>"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "marker": "-",
+              "text": "점수는 정수로 입력한다."
+            },
+            {
+              "marker": "-",
+              "text": "0점 이상 60점 미만이면 불합격이다."
+            },
+            {
+              "marker": "-",
+              "text": "60점 이상 100점 이하이면 합격이다."
+            },
+            {
+              "marker": "-",
+              "text": "그 외의 점수는 오류로 처리한다."
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "{-10, 60, 100, 150}"
+        },
+        {
+          "key": "b",
+          "text": "{0, 59, 60, 100}"
+        },
+        {
+          "key": "c",
+          "text": "{-1, 45, 59, 101}"
+        },
+        {
+          "key": "d",
+          "text": "{-5, 30, 75, 120}"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 60과 100이 같은 클래스이며 0~59 클래스가 없습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 유효한 두 클래스의 경계만 있고 0 미만과 100 초과 클래스가 없습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 45와 59가 같은 클래스이며 60~100 클래스가 없습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답입니다. 0 미만, 0~59, 60~100, 100 초과의 네 클래스에서 하나씩 선택했습니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "4",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-023",
+      "number": 23,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "입력값의 유효 범위가 5 이상 15 이하인 정수이다. 2-value 경계값 분석으로 두 경계를 모두 테스트할 때 필요한 입력값은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "5, 15"
+        },
+        {
+          "key": "b",
+          "text": "5, 10, 15"
+        },
+        {
+          "key": "c",
+          "text": "4, 5, 15, 16"
+        },
+        {
+          "key": "d",
+          "text": "4, 5, 6, 14, 15, 16"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 경계에 있는 유효한 값만 있고 경계 바로 바깥의 값이 없습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 10은 경계와 관련이 없는 값이고, 경계 바로 바깥의 값이 없습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답입니다. 2-value는 경계값과 경계 바로 바깥의 가장 가까운 값을 선택합니다. 하한에서 4와 5, 상한에서 15와 16이 필요합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 경계값과 양쪽 이웃 값을 모두 선택하는 3-value 방식으로 선택한 값입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "3",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-024",
+      "number": 24,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "배송비는 회원 등급(일반, 우수, VIP), 쿠폰 사용 여부(예, 아니오), 배송 지역(일반, 도서 산간)에 따라 결정된다. 결정표를 단순화하기 전 필요한 규칙(조건 조합)의 수는?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "7개"
+        },
+        {
+          "key": "b",
+          "text": "8개"
+        },
+        {
+          "key": "c",
+          "text": "12개"
+        },
+        {
+          "key": "d",
+          "text": "16개"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 각 조건이 가질 수 있는 값의 수를 더한 결과(3+2+2)입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 세 조건이 모두 두 가지 값만 가진다고 본 결과(2×2×2)입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답입니다. 각 조건이 가질 수 있는 값의 수를 곱하면 3×2×2=12개입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 조건이 가질 수 있는 값의 수를 잘못 계산한 결과입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "3",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-025",
+      "number": 25,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "<보기>의 상태 전이표에서 “카드 삽입 → 비밀번호 오류 → 비밀번호 일치 → 출금 완료 → 카드 삽입 → 취소”의 순서로 이벤트를 발생시켰다. 전체 유효 전이 중 실행된 전이의 비율은? (소수점 첫째 자리에서 반올림)"
+        },
+        {
+          "type": "note",
+          "text": "<보기>"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "현재 상태",
+              "이벤트",
+              "다음 상태"
+            ],
+            [
+              "대기",
+              "카드 삽입",
+              "인증"
+            ],
+            [
+              "인증",
+              "비밀번호 일치",
+              "메뉴"
+            ],
+            [
+              "인증",
+              "비밀번호 오류",
+              "인증"
+            ],
+            [
+              "인증",
+              "취소",
+              "대기"
+            ],
+            [
+              "메뉴",
+              "출금 완료",
+              "대기"
+            ],
+            [
+              "메뉴",
+              "취소",
+              "대기"
+            ]
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "50%"
+        },
+        {
+          "key": "b",
+          "text": "67%"
+        },
+        {
+          "key": "c",
+          "text": "83%"
+        },
+        {
+          "key": "d",
+          "text": "100%"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 전이 6개 중 3개만 실행한 경우의 값입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 전이 6개 중 4개만 실행한 경우의 값입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답입니다. 카드 삽입, 비밀번호 오류, 비밀번호 일치, 출금 완료, 인증 상태의 취소까지 서로 다른 전이 5개를 실행했으므로 5/6은 약 83%입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 메뉴 상태에서 취소하는 전이를 실행하지 않았습니다. 인증 상태의 취소와는 다른 전이입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "3",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-026",
+      "number": 26,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "값이 각각 2개인 입력 변수 3개가 있다. 페어와이즈(Pairwise) 조합 테스트에 필요한 최소 테스트 케이스 수는?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "2개"
+        },
+        {
+          "key": "b",
+          "text": "4개"
+        },
+        {
+          "key": "c",
+          "text": "6개"
+        },
+        {
+          "key": "d",
+          "text": "8개"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. Each choice 조합에 필요한 수이며, 두 변수의 모든 값 조합을 포함하지 못합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답입니다. 두 변수의 값 조합이 4가지이므로 적어도 4개가 필요하며, (0,0,0), (0,1,1), (1,0,1), (1,1,0)의 4개로 모든 쌍을 포함할 수 있습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 모든 쌍을 포함할 수는 있지만 최소가 아닙니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 모든 조합을 테스트할 때 필요한 수(2×2×2)입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "2",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-027",
+      "number": 27,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "<보기>의 함수에 대해 100% 결정 커버리지를 만족하는 테스트 케이스의 집합은?"
+        },
+        {
+          "type": "note",
+          "text": "<보기>"
+        },
+        {
+          "type": "code",
+          "lines": [
+            "int f(int a, int b) {",
+            "  int r = 0;",
+            "  if (a > 0)",
+            "    r = r + a;",
+            "  if (b > 0)",
+            "    r = r + b;",
+            "  else",
+            "    r = r - 1;",
+            "  return r;",
+            "}"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "f(3, 2), f(4, 5)"
+        },
+        {
+          "key": "b",
+          "text": "f(3, 2), f(-1, 2)"
+        },
+        {
+          "key": "c",
+          "text": "f(3, 2), f(-1, -2)"
+        },
+        {
+          "key": "d",
+          "text": "f(3, 2), f(3, -2)"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 두 결정의 거짓인 경우를 모두 실행하지 않습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. b > 0이 거짓인 경우를 실행하지 않습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답입니다. 첫 번째 호출에서 두 결정이 모두 참, 두 번째 호출에서 모두 거짓이 되어 결정 결과 4개를 모두 실행합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. a > 0이 거짓인 경우를 실행하지 않습니다. 문장 커버리지는 100%이지만 결정 커버리지는 75%입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "3",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-028",
+      "number": 28,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "조건식 A && (B || C)에 대해 100% MC/DC(변경 조건/결정 커버리지)를 만족하는 최소 테스트 케이스 수는?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "2개"
+        },
+        {
+          "key": "b",
+          "text": "4개"
+        },
+        {
+          "key": "c",
+          "text": "6개"
+        },
+        {
+          "key": "d",
+          "text": "8개"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 결정의 참과 거짓만 확인할 수 있는 수입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답입니다. 각 조건이 독립적으로 결정 결과에 영향을 주는 것을 보여야 하며, 조건이 n개일 때 최소 n+1개가 필요합니다. 이 식은 4개로 만족할 수 있습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 조건마다 별도의 쌍을 사용한 수이며, 쌍끼리 테스트 케이스를 공유하면 더 줄일 수 있습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 모든 조건 조합을 실행하는 다중 조건 커버리지에 필요한 수입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "2",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-029",
+      "number": 29,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "조건식 if (x > 0 && y > 0)에 대해 (x=1, y=-1)과 (x=-1, y=1)로 테스트하였다. 조건 커버리지와 결정 커버리지는 각각 얼마인가?"
+        },
+        {
+          "type": "paragraph",
+          "text": "(단, short circuit evaluation은 없다고 가정한다.)"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "조건 커버리지 100%, 결정 커버리지 50%"
+        },
+        {
+          "key": "b",
+          "text": "조건 커버리지 50%, 결정 커버리지 100%"
+        },
+        {
+          "key": "c",
+          "text": "조건 커버리지 100%, 결정 커버리지 100%"
+        },
+        {
+          "key": "d",
+          "text": "조건 커버리지 50%, 결정 커버리지 50%"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답입니다. 두 조건은 각각 참과 거짓을 모두 가졌지만, 전체 조건식은 두 번 모두 거짓입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 조건 커버리지와 결정 커버리지의 값이 서로 바뀌었습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 전체 조건식이 참이 되는 경우를 실행하지 않았습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. x > 0과 y > 0은 각각 참과 거짓을 모두 가졌으므로 조건 커버리지는 100%입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "1",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-030",
+      "number": 30,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "어떤 함수의 제어 흐름 그래프가 노드 9개와 간선 11개로 이루어져 있고 하나로 연결되어 있다. 이 함수의 순환 복잡도는?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "2"
+        },
+        {
+          "key": "b",
+          "text": "3"
+        },
+        {
+          "key": "c",
+          "text": "4"
+        },
+        {
+          "key": "d",
+          "text": "20"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 간선 수에서 노드 수를 뺀 값(11-9)으로, 2를 더하지 않았습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 11-9+1로 계산한 값입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답입니다. 순환 복잡도 = 간선 수 - 노드 수 + 2 = 11 - 9 + 2 = 4입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 노드 수와 간선 수를 더한 값입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "3",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-031",
+      "number": 31,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "구조 기반 테스트의 커버리지에 대한 설명으로 올바르지 않은 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "조건 커버리지 100%이면 결정 커버리지도 항상 100%이다."
+        },
+        {
+          "key": "b",
+          "text": "결정 커버리지 100%를 달성하면 문장 커버리지 100%도 달성된다."
+        },
+        {
+          "key": "c",
+          "text": "경로 커버리지는 반복문이 있으면 100% 달성하기 어려울 수 있다."
+        },
+        {
+          "key": "d",
+          "text": "다중 조건 커버리지는 결정에 포함된 조건의 모든 조합을 요구한다."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답입니다. 개별 조건이 참과 거짓을 모두 가져도 전체 조건식은 한 가지 결과만 가질 수 있으므로 결정 커버리지를 보장하지 않습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 올바른 설명입니다. 모든 결정 결과를 실행하면 실행 가능한 문장도 모두 실행됩니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 올바른 설명입니다. 반복 횟수에 따라 경로의 수가 매우 많아지기 때문입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 올바른 설명입니다. 그래서 조건의 수가 늘어나면 테스트 케이스가 급격히 증가합니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "1",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-032",
+      "number": 32,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "데이터 흐름 테스트에서 <보기>의 밑줄 친 변수 사용을 분류하는 용어는?"
+        },
+        {
+          "type": "note",
+          "text": "<보기>"
+        },
+        {
+          "type": "paragraph",
+          "text": "if (<u>count</u> > 10) 문에서 변수 count의 값은 분기의 방향을 결정하는 데 사용된다."
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "def(정의)"
+        },
+        {
+          "key": "b",
+          "text": "p-use(술어 사용)"
+        },
+        {
+          "key": "c",
+          "text": "c-use(계산 사용)"
+        },
+        {
+          "key": "d",
+          "text": "kill(소멸)"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 변수에 값을 저장하는 경우입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답입니다. 변수가 조건식에서 참과 거짓을 판단하는 데 사용되는 경우입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 변수가 계산식이나 출력에 사용되는 경우입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 변수의 메모리가 해제되거나 유효 범위를 벗어나는 경우입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "2",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-033",
+      "number": 33,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "다음 중 명세 기반 테스트 기법이 아닌 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "분류 트리 기법"
+        },
+        {
+          "key": "b",
+          "text": "원인-결과 그래프"
+        },
+        {
+          "key": "c",
+          "text": "데이터 흐름 테스트"
+        },
+        {
+          "key": "d",
+          "text": "구문(Syntax) 테스트"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 입력 영역을 분류와 클래스로 나누는 명세 기반 테스트 기법입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 명세의 입력 조건과 결과 사이의 논리 관계를 나타내는 명세 기반 테스트 기법입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답입니다. 코드에서 변수가 정의되고 사용되는 관계를 분석하는 구조 기반 테스트 기법입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 입력 형식의 정의를 바탕으로 하는 명세 기반 테스트 기법입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "3",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-034",
+      "number": 34,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "시나리오 테스트에 대한 설명으로 가장 올바른 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "명세 없이 무작위로 생성한 값을 입력하는 기법이다."
+        },
+        {
+          "key": "b",
+          "text": "프로그램의 모든 분기를 실행하는 것을 완료 기준으로 한다."
+        },
+        {
+          "key": "c",
+          "text": "개별 함수의 매개변수 경계를 확인하는 데 가장 적합하다."
+        },
+        {
+          "key": "d",
+          "text": "정상적인 기본 흐름과 함께 대안 흐름, 예외 흐름도 테스트한다."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 랜덤 테스트에 가까운 설명입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 구조 기반 테스트인 분기 테스트에 대한 설명입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 경계값 분석에 대한 설명입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답입니다. 시나리오 테스트는 사용자와 시스템의 상호작용 흐름을 바탕으로 기본 흐름과 대안·예외 흐름을 테스트합니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "4",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-035",
+      "number": 35,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "다음 사례에서 테스터가 사용한 테스트 기법은 무엇인가?"
+        },
+        {
+          "type": "paragraph",
+          "text": "테스터는 과거 프로젝트의 결함 이력과 자신의 경험을 바탕으로 “0으로 나누기”, “빈 파일 입력”, “중복 전송”처럼 결함이 생기기 쉬운 상황의 목록을 만들고, 이를 확인하는 테스트 케이스를 작성하였다."
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "조합 테스트"
+        },
+        {
+          "key": "b",
+          "text": "기본 경로 테스트"
+        },
+        {
+          "key": "c",
+          "text": "오류 추정"
+        },
+        {
+          "key": "d",
+          "text": "원인-결과 그래프"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 입력 변수의 값을 조합해 테스트하는 명세 기반 기법입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 제어 흐름 그래프의 독립 경로를 실행하는 구조 기반 기법입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답입니다. 경험과 과거 결함을 바탕으로 결함이 있을 만한 부분을 예상해 테스트하는 경험 기반 기법입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 입력 조건과 결과의 논리 관계를 그래프로 표현하는 명세 기반 기법입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "3",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-036",
+      "number": 36,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "입력 변수 A, B, C의 값이 각각 3개, 2개, 4개이다. Base choice 조합 테스트로 만들어지는 테스트 케이스 수는?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "4개"
+        },
+        {
+          "key": "b",
+          "text": "7개"
+        },
+        {
+          "key": "c",
+          "text": "9개"
+        },
+        {
+          "key": "d",
+          "text": "24개"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 가장 많은 값을 가진 변수에 맞춘 Each choice의 최소 테스트 케이스 수입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답입니다. 기본 조합 1개에, 변수를 하나씩 기본값이 아닌 값으로 바꾼 (3-1)+(2-1)+(4-1)=6개를 더해 7개입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 각 변수의 값의 수를 단순히 더한 결과(3+2+4)입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 모든 조합을 테스트하는 All combinations의 테스트 케이스 수(3×2×4)입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "2",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-037",
+      "number": 37,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "다음 중 테스트 계획서에 포함되는 내용과 가장 거리가 먼 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "테스트 케이스의 실행 결과"
+        },
+        {
+          "key": "b",
+          "text": "테스트 전략과 테스트 완료 기준"
+        },
+        {
+          "key": "c",
+          "text": "테스트 일정과 필요 인력"
+        },
+        {
+          "key": "d",
+          "text": "테스트 범위와 제외 대상"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답입니다. 테스트를 실행한 뒤 테스트 로그나 결과 문서에 기록하는 내용입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 테스트 전략의 일부로 계획서에 포함됩니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 테스트 계획에서 자원과 일정을 정합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 테스트 계획에서 정하는 기본 항목입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "1",
+      "chapter": "테스트 관리"
+    },
+    {
+      "id": "CSTS-FL-P1-038",
+      "number": 38,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "위험 노출도를 “발생 확률 × 예상 손실액”으로 계산할 때, <보기>의 위험을 노출도가 높은 순서대로 나열한 것은?"
+        },
+        {
+          "type": "note",
+          "text": "<보기>"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "위험",
+              "발생 확률",
+              "예상 손실액(만 원)"
+            ],
+            [
+              "A",
+              "20%",
+              "500"
+            ],
+            [
+              "B",
+              "50%",
+              "180"
+            ],
+            [
+              "C",
+              "10%",
+              "800"
+            ],
+            [
+              "D",
+              "40%",
+              "300"
+            ]
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "C - A - D - B"
+        },
+        {
+          "key": "b",
+          "text": "D - A - B - C"
+        },
+        {
+          "key": "c",
+          "text": "D - B - A - C"
+        },
+        {
+          "key": "d",
+          "text": "B - D - A - C"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 예상 손실액이 큰 순서입니다. 발생 확률도 함께 고려해야 합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답입니다. 노출도는 A 100, B 90, C 80, D 120만 원이므로 D, A, B, C 순입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. A의 노출도(100만 원)가 B의 노출도(90만 원)보다 높습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 발생 확률이 높은 순서입니다. 예상 손실액도 함께 고려해야 합니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "2",
+      "chapter": "테스트 관리"
+    },
+    {
+      "id": "CSTS-FL-P1-039",
+      "number": 39,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "회사 홈페이지 첫 화면에 회사 이름이 잘못 표기된 것이 신제품 발표 하루 전에 발견되었다. 기능에는 아무런 영향이 없다. 이 결함의 심각도와 우선순위로 가장 적절한 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "심각도 낮음, 우선순위 낮음"
+        },
+        {
+          "key": "b",
+          "text": "심각도 높음, 우선순위 낮음"
+        },
+        {
+          "key": "c",
+          "text": "심각도 높음, 우선순위 높음"
+        },
+        {
+          "key": "d",
+          "text": "심각도 낮음, 우선순위 높음"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 발표를 하루 앞두고 있어 수정을 미루기 어렵습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 기능에 영향이 없으므로 심각도가 높다고 보기 어렵고, 발표 전에 수정해야 하므로 우선순위는 높습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 시급하게 수정해야 하지만 기능에는 영향이 없으므로 심각도는 낮습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답입니다. 시스템 기능에 미치는 영향은 작지만 회사의 이미지에 주는 영향이 커서 빨리 수정해야 합니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "4",
+      "chapter": "테스트 관리"
+    },
+    {
+      "id": "CSTS-FL-P1-040",
+      "number": 40,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "개발자가 수정 완료로 처리한 결함에 대해 재테스트를 수행했더니 같은 현상이 다시 발생했다. 이 결함의 상태를 변경하는 방법으로 가장 적절한 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "종료(Closed)로 변경하고 테스트를 마친다."
+        },
+        {
+          "key": "b",
+          "text": "연기(Deferred)로 변경하고 다음 테스트 케이스를 실행한다."
+        },
+        {
+          "key": "c",
+          "text": "재오픈(Reopen)으로 변경하여 다시 수정하도록 한다."
+        },
+        {
+          "key": "d",
+          "text": "중복(Duplicate)으로 변경하고 기존 결함을 삭제한다."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 수정이 확인된 결함만 종료할 수 있습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 이해관계자가 다음 릴리스에서 수정하기로 결정했을 때 사용하는 상태입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답입니다. 수정이 확인되지 않은 결함은 다시 열어 원인 분석과 수정 단계로 돌려보냅니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 이미 등록된 다른 결함과 같을 때 사용하는 상태이며, 기존 결함의 이력을 삭제해서도 안 됩니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "3",
+      "chapter": "테스트 관리"
+    },
+    {
+      "id": "CSTS-FL-P1-041",
+      "number": 41,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "결함 보고서 작성 방법으로 올바르지 않은 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "결함을 만든 개발자의 부주의를 지적한다."
+        },
+        {
+          "key": "b",
+          "text": "다른 사람이 재현할 수 있도록 절차를 구체적으로 기록한다."
+        },
+        {
+          "key": "c",
+          "text": "테스트 대상의 버전과 테스트 환경을 기록한다."
+        },
+        {
+          "key": "d",
+          "text": "예상 결과와 실제 결과를 구분하여 기록한다."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답입니다. 결함 보고서는 사람을 비난하지 않고 사실을 객관적으로 기록해야 합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 올바른 설명입니다. 재현 절차는 원인을 분석하는 데 중요한 정보입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 올바른 설명입니다. 버전이나 환경에 따라 재현 여부가 달라질 수 있습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 올바른 설명입니다. 두 결과의 차이가 결함을 판단하는 근거가 됩니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "1",
+      "chapter": "테스트 관리"
+    },
+    {
+      "id": "CSTS-FL-P1-042",
+      "number": 42,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "<보기>에서 결함 밀도(KLOC당 결함 수)가 가장 높은 모듈은?"
+        },
+        {
+          "type": "note",
+          "text": "<보기>"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "모듈",
+              "크기(KLOC)",
+              "발견된 결함 수"
+            ],
+            [
+              "A",
+              "5",
+              "20"
+            ],
+            [
+              "B",
+              "12",
+              "36"
+            ],
+            [
+              "C",
+              "8",
+              "40"
+            ],
+            [
+              "D",
+              "10",
+              "25"
+            ]
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "A"
+        },
+        {
+          "key": "b",
+          "text": "B"
+        },
+        {
+          "key": "c",
+          "text": "C"
+        },
+        {
+          "key": "d",
+          "text": "D"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 결함 밀도는 20/5=4.0입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 결함 밀도는 36/12=3.0입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답입니다. 결함 밀도는 40/8=5.0으로 가장 높습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 결함 밀도는 25/10=2.5입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "3",
+      "chapter": "테스트 관리"
+    },
+    {
+      "id": "CSTS-FL-P1-043",
+      "number": 43,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "다음 중 테스트 제어 활동에 해당하는 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "계획 대비 테스트 케이스 실행률을 매일 집계한다."
+        },
+        {
+          "key": "b",
+          "text": "테스트 케이스에 따라 입력값을 넣고 결과를 기록한다."
+        },
+        {
+          "key": "c",
+          "text": "요구사항을 분석하여 테스트할 피처를 식별한다."
+        },
+        {
+          "key": "d",
+          "text": "일정이 지연되어 우선순위와 인력을 조정한다."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 진행 상황에 대한 정보를 모으는 모니터링 활동입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 테스트 실행 활동입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 테스트 설계 활동입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답입니다. 계획과 실제의 차이를 바로잡기 위한 조치이므로 테스트 제어 활동입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "4",
+      "chapter": "테스트 관리"
+    },
+    {
+      "id": "CSTS-FL-P1-044",
+      "number": 44,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "다음 중 테스트 완료 기준으로 적절하지 않은 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "분기 커버리지가 목표인 85%에 도달했다."
+        },
+        {
+          "key": "b",
+          "text": "테스트 계획서가 승인되었다."
+        },
+        {
+          "key": "c",
+          "text": "심각도가 높은 미해결 결함이 0건이다."
+        },
+        {
+          "key": "d",
+          "text": "요구사항의 98% 이상이 테스트로 확인되었다."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 구조적 커버리지를 이용한 완료 기준입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답입니다. 테스트를 시작할 수 있는지 판단하는 시작 기준에 해당합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 남아 있는 결함의 수준을 나타내는 완료 기준입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 테스트의 충분함을 나타내는 완료 기준입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "2",
+      "chapter": "테스트 관리"
+    },
+    {
+      "id": "CSTS-FL-P1-045",
+      "number": 45,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "ISO/IEC/IEEE 29119-2의 동적 테스트 프로세스에 속하지 않는 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "테스트 실행"
+        },
+        {
+          "key": "b",
+          "text": "테스트 설계 및 구현"
+        },
+        {
+          "key": "c",
+          "text": "테스트 환경 구축 및 유지"
+        },
+        {
+          "key": "d",
+          "text": "조직의 테스트 정책 수립"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 동적 테스트 프로세스에 속합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 동적 테스트 프로세스에 속합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 동적 테스트 프로세스에 속합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답입니다. 조직 테스트 프로세스에서 수행하는 활동입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "4",
+      "chapter": "테스트 프로세스와 도구"
+    },
+    {
+      "id": "CSTS-FL-P1-046",
+      "number": 46,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "테스트 하네스(Test Harness)에 대한 설명으로 가장 올바른 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "스텁과 드라이버 등으로 구성한 테스트 실행 환경이다."
+        },
+        {
+          "key": "b",
+          "text": "하나의 목적을 위해 함께 실행하는 테스트 케이스의 묶음이다."
+        },
+        {
+          "key": "c",
+          "text": "테스트 케이스를 실행하는 순서와 준비 작업을 적은 문서이다."
+        },
+        {
+          "key": "d",
+          "text": "테스트의 목적과 범위, 일정과 자원을 정리한 문서이다."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답입니다. 테스트 하네스는 테스트 대상을 분리해 실행할 수 있도록 스텁, 드라이버, 실행 지원 도구 등으로 구성한 환경입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 테스트 스위트에 대한 설명입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 테스트 절차에 대한 설명입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 테스트 계획서에 대한 설명입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "1",
+      "chapter": "테스트 프로세스와 도구"
+    },
+    {
+      "id": "CSTS-FL-P1-047",
+      "number": 47,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "테스트팀은 작성한 단위 테스트가 소스 코드 중 어느 부분을 실행하지 않았는지 확인하려고 한다. 가장 적합한 도구는?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "결함 관리 도구"
+        },
+        {
+          "key": "b",
+          "text": "커버리지 측정 도구"
+        },
+        {
+          "key": "c",
+          "text": "성능 테스트 도구"
+        },
+        {
+          "key": "d",
+          "text": "형상 관리 도구"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 결함을 등록하고 상태를 추적하는 도구입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답입니다. 테스트 중 실행된 코드와 실행되지 않은 코드를 측정하여 보여 줍니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 가상 사용자로 부하를 만들고 응답 시간을 측정하는 도구입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 산출물의 버전과 변경 이력을 관리하는 도구입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "2",
+      "chapter": "테스트 프로세스와 도구"
+    },
+    {
+      "id": "CSTS-FL-P1-048",
+      "number": 48,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "다음 중 테스트 자동화를 적용하기에 가장 적합하지 않은 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "가상 사용자 1만 명의 동시 접속을 만들어 내는 부하 테스트"
+        },
+        {
+          "key": "b",
+          "text": "같은 계산 기능을 수천 개의 데이터로 확인하는 테스트"
+        },
+        {
+          "key": "c",
+          "text": "새 디자인에 대한 사용자의 느낌을 한 번 평가하는 테스트"
+        },
+        {
+          "key": "d",
+          "text": "매일 새 빌드에 대해 반복하는 회귀 테스트"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 사람이 직접 수행하기 어려우므로 자동화가 필요합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 같은 절차를 많은 데이터로 반복하므로 자동화에 적합합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답입니다. 사람의 주관적 판단이 필요하고 반복되지 않으므로 자동화의 효과가 작습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 자주 반복되므로 자동화의 효과가 큽니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "3",
+      "chapter": "테스트 프로세스와 도구"
+    },
+    {
+      "id": "CSTS-FL-P1-049",
+      "number": 49,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "로그인 기능을 자동으로 테스트하기 위해 하나의 스크립트를 작성하고, 300개의 아이디와 비밀번호, 예상 결과를 외부 표에 저장한 뒤 한 행씩 읽어 실행하였다. 이 자동화 방식은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "기록/재생 방식"
+        },
+        {
+          "key": "b",
+          "text": "모델 기반 방식"
+        },
+        {
+          "key": "c",
+          "text": "키워드 주도 방식"
+        },
+        {
+          "key": "d",
+          "text": "데이터 주도 방식"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 사용자의 조작을 기록한 뒤 그대로 다시 실행하는 방식입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 시스템의 동작을 나타내는 모델에서 테스트 케이스를 생성하는 방식입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답이 아닙니다. 테스트 동작을 나타내는 키워드를 정의하고 이를 조합해 테스트를 작성하는 방식입니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답입니다. 입력값과 예상 결과를 스크립트에서 분리해 외부에 저장하고, 같은 스크립트로 반복 실행하는 방식입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "4",
+      "chapter": "테스트 프로세스와 도구"
+    },
+    {
+      "id": "CSTS-FL-P1-050",
+      "number": 50,
+      "type": "multiple_choice",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "테스트 환경에 대한 설명으로 올바르지 않은 것은?"
+        }
+      ],
+      "options": [
+        {
+          "key": "a",
+          "text": "운영 데이터를 테스트에 사용할 때는 개인정보를 비식별화해야 한다."
+        },
+        {
+          "key": "b",
+          "text": "테스트를 실행하기 전에 환경이 요구사항대로 구축되었는지 점검한다."
+        },
+        {
+          "key": "c",
+          "text": "성능 테스트는 개발자 PC에서 해도 운영 환경과 같은 결과를 얻는다."
+        },
+        {
+          "key": "d",
+          "text": "테스트 환경의 구성과 버전을 기록하면 결함을 재현하는 데 도움이 된다."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "a) 정답이 아닙니다. 올바른 설명입니다. 테스트 과정에서 개인정보가 유출되는 것을 막아야 합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "b) 정답이 아닙니다. 올바른 설명입니다. 환경 문제로 인한 잘못된 실패를 줄일 수 있습니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "c) 정답입니다. 성능은 하드웨어와 네트워크 등 환경의 영향을 크게 받으므로 운영 환경과 비슷한 환경이 필요합니다."
+        },
+        {
+          "type": "paragraph",
+          "text": "d) 정답이 아닙니다. 올바른 설명입니다. 같은 환경을 다시 구성할 수 있어야 결함을 재현하기 쉽습니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "3",
+      "chapter": "테스트 프로세스와 도구"
+    },
+    {
+      "id": "CSTS-FL-P1-051",
+      "number": 51,
+      "type": "true_false",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "소프트웨어에 있는 하나의 결함은 반드시 한 가지 장애로만 나타난다. ( O / X )"
+        }
+      ],
+      "options": [],
+      "answer": [
+        "x"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "하나의 결함이 여러 장애를 일으킬 수도 있고, 실행되지 않거나 조건이 맞지 않아 장애가 나타나지 않을 수도 있습니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "X",
+      "chapter": "소프트웨어 테스트 기초"
+    },
+    {
+      "id": "CSTS-FL-P1-052",
+      "number": 52,
+      "type": "true_false",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "상향식 통합 테스트에서는 하위 모듈을 호출할 상위 모듈을 대신하기 위해 스텁이 필요하다. ( O / X )"
+        }
+      ],
+      "options": [],
+      "answer": [
+        "x"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "아직 통합되지 않은 상위 모듈의 역할은 드라이버가 대신합니다. 스텁은 하향식 통합 테스트에서 하위 모듈을 대신합니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "X",
+      "chapter": "소프트웨어 개발과 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-053",
+      "number": 53,
+      "type": "true_false",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "재테스트는 결함이 수정된 뒤, 그 결함 때문에 실패했던 테스트를 다시 실행하여 수정 여부를 확인하는 것이다. ( O / X )"
+        }
+      ],
+      "options": [],
+      "answer": [
+        "o"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "재테스트는 결함이 실제로 수정되었는지 확인하는 테스트이며, 변경의 부작용을 확인하는 회귀 테스트와 구분됩니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "O",
+      "chapter": "소프트웨어 개발과 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-054",
+      "number": 54,
+      "type": "true_false",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "정적 분석 도구는 프로그램을 실행하지 않고도 도달할 수 없는 코드를 찾아낼 수 있다. ( O / X )"
+        }
+      ],
+      "options": [],
+      "answer": [
+        "o"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "정적 분석 도구는 소스 코드의 제어 흐름을 분석하여 어떤 경우에도 실행되지 않는 코드를 찾아낼 수 있습니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "O",
+      "chapter": "정적 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-055",
+      "number": 55,
+      "type": "true_false",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "문장 커버리지 100%를 달성하면 결정 커버리지도 항상 100%가 된다. ( O / X )"
+        }
+      ],
+      "options": [],
+      "answer": [
+        "x"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "예를 들어 else가 없는 if 문은 조건이 참인 경우만 실행해도 문장 커버리지가 100%가 되지만, 거짓인 경우는 실행되지 않습니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "X",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-056",
+      "number": 56,
+      "type": "true_false",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "같은 경계에 경계값 분석을 적용할 때, 3-value 방식은 2-value 방식보다 더 많은 값을 테스트한다. ( O / X )"
+        }
+      ],
+      "options": [],
+      "answer": [
+        "o"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "한 경계에서 2-value 방식은 경계값과 이웃 값 하나를, 3-value 방식은 경계값과 양쪽 이웃 값을 선택합니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "O",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-057",
+      "number": 57,
+      "type": "true_false",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "상태 전이 테스트에서 0-스위치 커버리지는 연속된 두 전이의 모든 조합을 실행하는 것을 요구한다. ( O / X )"
+        }
+      ],
+      "options": [],
+      "answer": [
+        "x"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "0-스위치 커버리지는 모든 단일 전이를 실행하는 것을 요구합니다. 연속된 두 전이의 조합을 실행하는 것은 1-스위치 커버리지입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "X",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-058",
+      "number": 58,
+      "type": "true_false",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "위험 기반 테스트에서는 위험의 발생 가능성과 영향을 함께 고려하여 테스트의 우선순위를 정한다. ( O / X )"
+        }
+      ],
+      "options": [],
+      "answer": [
+        "o"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "위험 수준은 일반적으로 발생 가능성과 영향을 조합해 평가하며, 수준이 높은 위험과 관련된 부분을 먼저, 더 철저히 테스트합니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "O",
+      "chapter": "테스트 관리"
+    },
+    {
+      "id": "CSTS-FL-P1-059",
+      "number": 59,
+      "type": "true_false",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "심각도가 높은 결함은 언제나 우선순위도 가장 높다. ( O / X )"
+        }
+      ],
+      "options": [],
+      "answer": [
+        "x"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "심각도는 시스템에 미치는 영향의 정도이고 우선순위는 수정의 시급성입니다. 거의 사용하지 않는 기능의 심각한 결함은 우선순위가 낮을 수 있습니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "X",
+      "chapter": "테스트 관리"
+    },
+    {
+      "id": "CSTS-FL-P1-060",
+      "number": 60,
+      "type": "true_false",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "테스트 종료 단계에서는 이후 재사용할 테스트 산출물을 보관하고 테스트 환경을 합의된 상태로 정리한다. ( O / X )"
+        }
+      ],
+      "options": [],
+      "answer": [
+        "o"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "테스트 종료 단계에서는 테스트 자산의 보관, 테스트 환경의 정리, 교훈의 식별, 테스트 종료 보고를 수행합니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "O",
+      "chapter": "테스트 프로세스와 도구"
+    },
+    {
+      "id": "CSTS-FL-P1-061",
+      "number": 61,
+      "type": "short_answer",
+      "stem": [
+        {
+          "type": "prompt",
+          "text": "다음에서 설명하는 소프트웨어 품질 특성은 무엇인가?"
+        },
+        {
+          "type": "paragraph",
+          "text": "소프트웨어를 하나의 하드웨어, 소프트웨어 또는 운영 환경에서 다른 환경으로 옮길 수 있는 정도를 말하며, 적응성, 설치성, 대체성을 하위 특성으로 가진다."
+        }
+      ],
+      "options": [],
+      "answer": [
+        "이식성",
+        "Portability"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "이식성은 다른 환경으로 옮겨 사용할 수 있는 정도를 나타내는 품질 특성입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "이식성, Portability",
+      "chapter": "소프트웨어 테스트 기초"
+    },
+    {
+      "id": "CSTS-FL-P1-062",
+      "number": 62,
+      "type": "short_answer",
+      "stem": [
+        {
+          "type": "prompt",
+          "text": "다음에서 설명하는 테스트 원리는 무엇인가?"
+        },
+        {
+          "type": "paragraph",
+          "text": "같은 테스트 케이스를 계속 반복해서 실행하면 새로운 결함을 더 이상 발견하지 못하게 된다. 따라서 테스트 케이스를 정기적으로 검토하고 개선해야 한다. 이 현상을 농약에 내성이 생긴 해충에 비유한 이름이다."
+        }
+      ],
+      "options": [],
+      "answer": [
+        "살충제 패러독스",
+        "살충제 역설"
+      ],
+      "acceptedAnswers": [
+        "Pesticide paradox",
+        "살충제의 역설"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "같은 테스트를 반복하면 결함을 찾는 효과가 점점 떨어진다는 원리입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "살충제 패러독스, 살충제 역설",
+      "chapter": "소프트웨어 테스트 기초"
+    },
+    {
+      "id": "CSTS-FL-P1-063",
+      "number": 63,
+      "type": "short_answer",
+      "stem": [
+        {
+          "type": "prompt",
+          "text": "다음에서 설명하는 테스트는 무엇인가?"
+        },
+        {
+          "type": "paragraph",
+          "text": "새로운 빌드를 받았을 때 본격적인 테스트를 시작하기에 앞서, 주요 기능이 기본적으로 동작하는지 간단하고 빠르게 확인하는 테스트이다. 하드웨어의 전원을 처음 켰을 때 연기가 나는지 살펴보던 것에서 이름이 유래했다고 알려져 있다."
+        }
+      ],
+      "options": [],
+      "answer": [
+        "스모크 테스트",
+        "Smoke Test"
+      ],
+      "acceptedAnswers": [
+        "스모크 테스팅",
+        "Smoke Testing",
+        "스모크",
+        "Smoke"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "스모크 테스트를 통과하지 못한 빌드는 상세한 테스트를 진행하지 않고 개발팀에 돌려보낼 수 있습니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "스모크 테스트, Smoke Test",
+      "chapter": "소프트웨어 개발과 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-064",
+      "number": 64,
+      "type": "short_answer",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "<보기>의 모듈 구조에 하향식 통합 테스트를 적용한다. 하위 모듈이 하나도 통합되지 않은 상태에서 M1을 처음 테스트할 때 필요한 스텁은 몇 개인가? (단, 호출되는 모듈마다 스텁을 하나씩 만든다.)"
+        },
+        {
+          "type": "note",
+          "text": "<보기>"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "marker": "-",
+              "text": "M1은 M2, M3, M4를 호출한다."
+            },
+            {
+              "marker": "-",
+              "text": "M2는 M5, M6을 호출한다."
+            },
+            {
+              "marker": "-",
+              "text": "M4는 M7을 호출한다."
+            }
+          ]
+        }
+      ],
+      "options": [],
+      "answer": [
+        "3개"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "M1이 직접 호출하는 모듈은 M2, M3, M4이므로 스텁 3개가 필요합니다. M5, M6, M7은 스텁으로 대체된 모듈이 호출하므로 이 시점에는 필요하지 않습니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "3개",
+      "chapter": "소프트웨어 개발과 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-065",
+      "number": 65,
+      "type": "short_answer",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "요구사항 명세서를 인스펙션하여 요구사항 결함 24개를 발견하고 모두 수정하였다. 이후의 개발과 테스트 단계에서 인스펙션이 놓친 요구사항 결함 6개가 추가로 발견되었다. 이 인스펙션의 결함 제거 효율은 몇 %인가?"
+        },
+        {
+          "type": "paragraph",
+          "text": "(결함 제거 효율 = 해당 활동에서 제거한 결함 수 ÷ 그 시점에 존재한 전체 결함 수 × 100)"
+        }
+      ],
+      "options": [],
+      "answer": [
+        "80%"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "인스펙션 시점에 존재한 요구사항 결함은 24+6=30개이므로, 24÷30×100=80%입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "80%",
+      "chapter": "정적 테스트"
+    },
+    {
+      "id": "CSTS-FL-P1-066",
+      "number": 66,
+      "type": "short_answer",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "<보기>의 명세에 동등 분할과 2-value 경계값 분석을 적용하려고 한다. 동등 클래스의 수와, 경계값 분석으로 선택한 서로 다른 입력값의 수는 각각 몇 개인가?"
+        },
+        {
+          "type": "note",
+          "text": "<보기>"
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "marker": "-",
+              "text": "택배 무게는 kg 단위의 정수로 입력하며, 0과 음수도 입력할 수 있다."
+            },
+            {
+              "marker": "-",
+              "text": "1kg 이상 10kg 이하이면 요금은 4,000원이다."
+            },
+            {
+              "marker": "-",
+              "text": "11kg 이상 20kg 이하이면 요금은 6,000원이다."
+            },
+            {
+              "marker": "-",
+              "text": "그 외의 무게는 오류로 처리하며, 너무 가벼운 경우와 너무 무거운 경우의 오류 메시지가 다르다."
+            }
+          ]
+        }
+      ],
+      "options": [],
+      "answer": [
+        "동등 클래스: 4개, 경계값: 6개"
+      ],
+      "answerParts": [
+        {
+          "label": "동등 클래스",
+          "answer": [
+            "4",
+            "4개"
+          ]
+        },
+        {
+          "label": "경계값",
+          "answer": [
+            "6",
+            "6개"
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "동등 클래스는 0 이하, 1~10, 11~20, 21 이상의 4개입니다. 경계값은 각 경계의 양쪽 값인 0과 1, 10과 11, 20과 21의 6개입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "동등 클래스: 4개, 경계값: 6개",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-067",
+      "number": 67,
+      "type": "short_answer",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "<보기>의 코드에서 100% 결정 커버리지를 만족하기 위한 최소 테스트 케이스는 몇 개인가?"
+        },
+        {
+          "type": "note",
+          "text": "<보기>"
+        },
+        {
+          "type": "code",
+          "lines": [
+            "if (score >= 90)",
+            "  grade = 'A';",
+            "else if (score >= 80)",
+            "  grade = 'B';",
+            "else if (score >= 70)",
+            "  grade = 'C';",
+            "else",
+            "  grade = 'D';"
+          ]
+        }
+      ],
+      "options": [],
+      "answer": [
+        "4개"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "세 결정이 순서대로 이어져 있어 한 번 실행할 때 A, B, C, D 중 하나의 경로만 지나갑니다. 예를 들어 95, 85, 75, 60의 4개가 필요합니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "4개",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-068",
+      "number": 68,
+      "type": "short_answer",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "어떤 시스템은 상태가 3개, 이벤트가 4개이며, 상태와 이벤트의 모든 조합 중 유효한 전이는 5개이다. 상태 전이표에 나타나는 무효 전이는 몇 개인가? (단, 상태와 이벤트의 조합 하나에는 최대 하나의 전이만 있다.)"
+        }
+      ],
+      "options": [],
+      "answer": [
+        "7개"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "상태와 이벤트의 조합은 3×4=12개이고 유효한 전이가 5개이므로, 무효 전이는 12-5=7개입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "7개",
+      "chapter": "테스트 기법"
+    },
+    {
+      "id": "CSTS-FL-P1-069",
+      "number": 69,
+      "type": "short_answer",
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "3점 추정(PERT)으로 테스트 기간을 추정하려고 한다. 낙관치가 5일, 가능치가 8일, 비관치가 17일일 때 추정 기간은 며칠인가?"
+        }
+      ],
+      "options": [],
+      "answer": [
+        "9일"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "추정 기간은 (낙관치 + 4×가능치 + 비관치) ÷ 6 = (5 + 32 + 17) ÷ 6 = 9일입니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "9일",
+      "chapter": "테스트 관리"
+    },
+    {
+      "id": "CSTS-FL-P1-070",
+      "number": 70,
+      "type": "short_answer",
+      "stem": [
+        {
+          "type": "prompt",
+          "text": "다음에서 설명하는 용어는 무엇인가?"
+        },
+        {
+          "type": "paragraph",
+          "text": "테스트를 분석하고 설계하는 근거로 사용하는 모든 정보를 말한다. 요구사항 명세서, 설계 문서, 사용자 스토리, 소스 코드 등이 이에 해당한다."
+        }
+      ],
+      "options": [],
+      "answer": [
+        "테스트 베이시스",
+        "Test Basis"
+      ],
+      "acceptedAnswers": [
+        "테스트 베이스",
+        "테스트 근거"
+      ],
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "테스트 베이시스를 분석하여 테스트할 항목을 식별하고 테스트 케이스를 도출합니다."
+        }
+      ],
+      "tags": [],
+      "difficulty": "normal",
+      "figure": null,
+      "answerText": "테스트 베이시스, Test Basis",
+      "chapter": "테스트 프로세스와 도구"
+    }
+  ]
+}

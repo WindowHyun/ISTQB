@@ -6,7 +6,7 @@ import { test, expect, Page } from "./fixtures";
 // 개별 E2E는 문제가 됐던 특정 문항만 짚는다. 그 사이에 구멍이 있다 — 데이터는
 // 멀쩡한데 화면에서만 깨지는 문항(보기 텍스트 누락, 이미지 404, 유형과 입력
 // 위젯 불일치, 좁은 화면에서 잘려 도달 불가)은 누가 열어 보기 전까지 모른다.
-// 문항이 추가·수정될 때마다 사람이 626개를 다시 볼 수는 없으므로 여기서 훑는다.
+// 문항이 추가·수정될 때마다 사람이 736개를 다시 볼 수는 없으므로 여기서 훑는다.
 //
 // 실패시키는 것과 관찰만 남기는 것을 구분한다: 잘려서 볼 수 없으면 결함이지만,
 // 스크롤로 도달 가능하면 정상이다(안내 문구는 별도 스펙에서 검증).
@@ -130,7 +130,7 @@ function expectedText(q: { stem?: unknown; options?: { text?: string }[] }): str
 }
 
 for (const width of [1280, 390]) {
-  test(`전수: 12세트 626문항 렌더 검사 (${width}px)`, async ({ page }) => {
+  test(`전수: 14세트 736문항 렌더 검사 (${width}px)`, async ({ page }) => {
     // 예산 5분. 실측은 폭당 43초(단독)이고 전체 스위트와 워커를 나눠 써도 그 언저리다.
     // 종전 30분은 실측의 42배였는데, 그 크기가 곧 결함이었다 — 이 검사가 멈추면 30분을
     // 조용히 태우고, e2e 잡의 벽시계(30분)가 먼저 끝나 **리포트가 한 줄도 안 남는다**.
@@ -205,7 +205,7 @@ for (const width of [1280, 390]) {
     console.log(`\n=== ${width}px: ${checked}문항 검사 · 결함 ${problems.length}건 · 관찰 ${notices.length}건 ===`);
     for (const n of [...new Set(notices)]) console.log("  ℹ " + n);
     console.log("=== 콘솔 오류 ===\n" + (errors.length ? [...new Set(errors)].join("\n") : "없음"));
-    expect(checked).toBe(626);
+    expect(checked).toBe(736);
     expect(errors).toEqual([]);
     expect(problems).toEqual([]);
   });

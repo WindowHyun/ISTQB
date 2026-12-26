@@ -4,7 +4,7 @@ import path from 'node:path';
 import { isGenericCodeLine } from './parser';
 
 /**
- * 태그 없는 코드 판정 — 626문항 전수 대조.
+ * 태그 없는 코드 판정 — 736문항 전수 대조.
  *
  * `normalizeGenericCodeBlocks`는 코드로 보이는 줄이 **세 줄 이상** 이어지면 그 구간을
  * 어두운 고정폭 블록으로 바꾼다. 판정이 틀리는 방향이 중요하다: 코드를 산문으로 두면
@@ -61,7 +61,7 @@ function codeRuns(text: string): string[][] {
 }
 
 describe('태그 없는 코드 판정 — 전수', () => {
-  it('626문항의 모든 텍스트를 검사한다(표본이 비면 검사가 헛돈다)', () => {
+  it('736문항의 모든 텍스트를 검사한다(표본이 비면 검사가 헛돈다)', () => {
     expect(corpus.length).toBeGreaterThan(3000);
   });
 
