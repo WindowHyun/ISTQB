@@ -1,6 +1,7 @@
 import { test, expect, Page } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 import {
+  closeResult,
   answerCurrent, enterExam, gotoQuestion, gotoQuestionMobile, openProduct, openQuestionList, openSet, settle, submitGrade,
 } from "./helpers";
 
@@ -58,7 +59,7 @@ test("axe: 주요 화면 WCAG 2.1 AA 스캔", async ({ page }) => {
   await page.getByTestId("confirm-grade").click();
   await expect(page.getByTestId("result-summary")).toBeVisible({ timeout: 15_000 });
   await scan(page, "채점결과", found);
-  await page.getByTestId("result-summary").getByRole("button", { name: "닫기", exact: true }).click();
+  await closeResult(page);
 
   // 6) 통계
   await page.getByTestId("stats-open").click();
@@ -188,7 +189,7 @@ test("axe: 모바일 풀이 흐름 — 헤더·하단 바·목록 시트·세트
     await answerCurrent(page);
     await submitGrade(page, "grade-button-m");
     await expect(page.getByTestId("result-summary")).toBeVisible({ timeout: 15_000 });
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기", exact: true }).click();
+    await closeResult(page);
     await expect(page.locator(".mtb-wrong b")).toBeVisible();
     await settle(page);
     await scan(page, at("채점 뒤 화면(오답 노트 배지)"), found);

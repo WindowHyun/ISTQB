@@ -193,7 +193,7 @@ export const App = () => {
           <h2>제공 콘텐츠</h2>
           <ul className="gate-content-list">
             <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>기출·예제 626문항</strong> — ISTQB FL v4.0 샘플문제 5세트, CSTS 기출·예제 7세트 전체 수록</span></li>
-            <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>연습·시험·퀵·오답 4가지 모드</strong> — 즉시 채점 연습부터 제한시간이 있는 실전 CBT형 시험까지</span></li>
+            <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>연습·시험·미니 시험·오답·퀵 5가지 모드</strong> — 즉시 채점 연습부터 제한시간이 있는 실전 CBT형 시험까지</span></li>
             <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>챕터별 약점 분석</strong> — ISTQB 6챕터·CSTS 6도메인 단위 정답률과 회차별 성장 추이</span></li>
             <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>오답노트 자동 누적</strong> — 세트별 전 회차 오답 합집합, 퀵 모드 오답은 24시간 임시 목록</span></li>
             {/* APK에서는 이미 설치된 앱이라 'PWA·설치 후'라는 말이 맞지 않는다. */}

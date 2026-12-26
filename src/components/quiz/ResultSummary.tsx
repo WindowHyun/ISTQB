@@ -96,7 +96,7 @@ export const ResultSummary = ({
               다시 풀기
             </button>
           )}
-          <button type="button" onClick={onClose}>닫기</button>
+          {/* '닫기'는 두지 않는다 — 머리의 ✕와 같은 일이고, 작은 폰에서 혼자 아랫줄로 접혀 화면 밖으로 잘렸다. */}
         </div>
       </div>
     </Modal>

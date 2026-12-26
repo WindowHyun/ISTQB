@@ -1,5 +1,5 @@
 import { test, expect } from "./fixtures";
-import { openSet, submitGrade } from "./helpers";
+import { closeResult, openSet, submitGrade } from "./helpers";
 
 // 시드 랜덤 스모크(살충제 패러독스 대응) — 매 실행 다른 세트·문항·답 조합을 밟되,
 // 시드를 로그로 남겨 실패 시 SMOKE_SEED로 정확히 재현한다.
@@ -84,7 +84,7 @@ test("랜덤 응시 스모크: 무작위 답안 조합의 점수가 데이터 �
   // 채점 → 점수가 데이터 기준 기대값과 정확히 일치해야 한다(나머지 문항은 전부 미응답=오답).
   await submitGrade(page);
   await expect(page.getByTestId("result-summary")).toBeVisible();
-  await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+  await closeResult(page);
   await expect(page.getByTestId("score")).toHaveText(
     `점수 ${expectedCorrect} / ${questions.length}`,
     { timeout: 8_000 },

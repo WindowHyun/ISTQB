@@ -1,4 +1,5 @@
 import { test, expect, Page } from "./fixtures";
+import { closeResult } from "./helpers";
 
 // 전수 채점 테스트 — 모든 세트를 실제로 "정답만 골라" 끝까지 풀고 채점한다.
 //
@@ -133,7 +134,7 @@ test("전수 기능: 12세트를 정답으로 완주하면 전부 100%가 나온
     graded += 1;
     answered += qs.length;
     console.log(`· ${s.id} (${qs.length}문항) → ${rate} / ${score}`);
-    await res.getByRole("button", { name: "닫기", exact: true }).click();
+    await closeResult(page);
   }
 
   console.log(`\n=== 전수 기능: ${graded}세트 / ${answered}문항 · 이상 ${problems.length}건 ===`);

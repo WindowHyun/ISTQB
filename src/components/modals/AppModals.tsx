@@ -23,6 +23,7 @@ import { loadSetQuestions, peekSetQuestions } from '../../utils/questionLoader';
 import { MODE_LABEL } from '../../utils/modeLabel';
 import { formatAnswerList } from '../../utils/answerDisplay';
 import { useBackDismiss } from '../../hooks/useBackDismiss';
+import { enterExamMode } from '../../hooks/useExamEntry';
 import { useWrongNote } from '../../hooks/useWrongNote';
 import { BACK_PRIORITY } from '../../utils/backGuard';
 
@@ -288,6 +289,14 @@ export const AppModals = () => {
     setChapterFilter(chapter);
     beginSession();
   };
+  // 통계·오답 노트 빈 화면의 다음 행동 — 열린 오버레이를 닫고 시험 시작 화면을 보여 준다.
+  const handleGoExam = () => {
+    setStatsOpen(false);
+    setWrongNoteOpen(false);
+    setDrawerOpen(false);
+    setWrongView(null);
+    enterExamMode();
+  };
   const handlePracticeChapter = (chapter: string) => startChapterSession(chapter, 'practice');
   const handleMiniTestChapter = (chapter: string) => startChapterSession(chapter, 'random');
 
@@ -344,9 +353,9 @@ export const AppModals = () => {
         <Modal title="세트 변경" onClose={() => setPendingSetChange(null)}>
           <div className="modal-body confirm-body" data-testid="pending-set-change-modal">
             <p>
-              랜덤 모드로 <strong>{answered}문항</strong>을 푸는 중입니다.
+              미니 시험으로 <strong>{answered}문항</strong>을 푸는 중입니다.
               세트를 바꾸면 <strong>지금 뽑힌 문항과 답안이 사라집니다</strong>
-              (랜덤은 세트별로 보관하지 않습니다).
+              (미니 시험은 세트별로 보관하지 않습니다).
             </p>
             <div className="confirm-actions">
               <button type="button" data-testid="pending-set-change-cancel" onClick={() => setPendingSetChange(null)}>
@@ -526,7 +535,12 @@ export const AppModals = () => {
         >
           <div className="modal-body" data-testid="wrong-note">
             {wrongNoteBySet.length === 0 && quickWrongs.length === 0 ? (
-              <p>표시할 오답이 없습니다. (시험·랜덤 모드에서 채점하면 기록됩니다)</p>
+              <div className="modal-empty">
+                <p>표시할 오답이 없습니다. 시험을 채점하거나 퀵에서 틀리면 여기에 모입니다.</p>
+                {!examLocked && (
+                  <button type="button" className="primary" data-testid="empty-exam-btn" onClick={handleGoExam}>시험 모드로 가기</button>
+                )}
+              </div>
             ) : !selectedWrong ? (
               // 1단계: 오답이 있는 세트 선택
               <>
@@ -818,6 +832,7 @@ export const AppModals = () => {
           practiceLocked={examLocked}
           certification={activeProduct}
           onDeleteRound={handleDeleteRound}
+          onGoExam={handleGoExam}
         />
       )}
 

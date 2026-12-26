@@ -385,7 +385,9 @@ export const useQuizStore = create<QuizState>((set, get) => ({
   // id를 그대로 달고 있었다. 진입로마다 규칙을 두는 대신 모드 전환의 단일 통로인
   // 여기서 세운다(사이드바의 자동 세트 선택 effect가 이미 이 불변식을 전제로 가드한다).
   setMode: (mode) => set((state) => {
-    const next: Partial<QuizState> = { mode };
+    // 오답 보기(wrongView)는 풀이 화면을 대신 덮는다 — 풀이 맥락(모드·세트·챕터)을 바꾸는 액션은 모두 함께 닫는다.
+    // 남기면 상단은 '퀵'인데 본문은 이전 오답 문항인 화면이 된다. 입구마다 두지 않고 스토어에서 지킨다.
+    const next: Partial<QuizState> = { mode, wrongView: null };
     // 모드/세트가 바뀌면 챕터 필터는 의미를 잃으므로 함께 해제한다(필터는 현재 연습 세션 한정).
     // 단 "같은 모드로 재확정"하는 경로에서는 해제하지 않는다 — 복원 직후 App이 저장된 모드를
     // 그대로 setMode로 재확정하는데, 여기서 필터가 지워지면 미니 시험(랜덤+챕터) 복원이
@@ -402,7 +404,7 @@ export const useQuizStore = create<QuizState>((set, get) => ({
     }
     return next;
   }),
-  setSetId: (setId) => set({ setId, chapterFilter: null }),
+  setSetId: (setId) => set({ setId, chapterFilter: null, wrongView: null }),
   setIndex: (indexOrFn) => set((state) => ({
     index: typeof indexOrFn === 'function' ? indexOrFn(state.index) : indexOrFn
   })),
@@ -535,9 +537,9 @@ export const useQuizStore = create<QuizState>((set, get) => ({
   }),
   startTimer: () => set({ lastTick: Date.now() }),
   resetTimer: () => set({ elapsedSeconds: 0, lastTick: Date.now() }),
-  beginSession: () => set({ index: 0, elapsedSeconds: 0, lastTick: Date.now() }),
+  beginSession: () => set({ index: 0, elapsedSeconds: 0, lastTick: Date.now(), wrongView: null }),
   setNavCollapsed: (navCollapsed) => set({ navCollapsed }),
-  setChapterFilter: (chapterFilter) => set({ chapterFilter }),
+  setChapterFilter: (chapterFilter) => set({ chapterFilter, wrongView: null }),
   setDrawerOpen: (drawerOpen) => set({ drawerOpen }),
   setSettingsOpen: (settingsOpen) => set({ settingsOpen }),
   setStatsOpen: (statsOpen) => set({ statsOpen }),
@@ -572,7 +574,7 @@ export const useQuizStore = create<QuizState>((set, get) => ({
     const prev = get();
     // 세트 교체 + 새 세션 개시(beginSession과 동일) + 드로어 닫기 + 보류 해제.
     set({
-      setId: newSetId, chapterFilter: null,
+      setId: newSetId, chapterFilter: null, wrongView: null,
       index: 0, elapsedSeconds: 0, lastTick: Date.now(),
       drawerOpen: false, setSheetOpen: false, pendingSetChange: null,
     });
@@ -602,7 +604,7 @@ export const useQuizStore = create<QuizState>((set, get) => ({
     }
     return {
       mode: 'quick', setId: QUICK_SET_ID, quickSize, quickDraw: null, index: 0,
-      chapterFilter: null, quickNonce: state.quickNonce + 1,
+      chapterFilter: null, wrongView: null, quickNonce: state.quickNonce + 1,
       answers: nextAnswers,
       // 답안과 함께 채점 표시도 비운다 — 남으면 새 회차의 첫 문항이 이미 채점된 얼굴로
       // 뜬다(재수록 문항이 다시 뽑히면 같은 키를 만난다).

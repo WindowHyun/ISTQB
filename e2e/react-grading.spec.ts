@@ -1,5 +1,5 @@
 import { test, expect } from "./fixtures";
-import { enterExam, gotoQuestion, modeBtn, openSet, submitGrade } from "./helpers";
+import { closeResult, enterExam, gotoQuestion, modeBtn, openSet, submitGrade } from "./helpers";
 
 // 엣지: 채점(미응답 확인·컷스코어·복수정답·진위형·단답형).
 test.describe("엣지-채점", () => {
@@ -148,7 +148,7 @@ test.describe("엣지-채점", () => {
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await page.getByTestId("result-open").click();
     await expect(page.getByTestId("result-summary")).toBeVisible();
   });
@@ -158,7 +158,7 @@ test.describe("엣지-채점", () => {
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     const correct = await page.locator("#questionNav button.correct").count();
     const missed = await page.locator("#questionNav button.missed").count();
     expect(correct + missed).toBeGreaterThan(0);
@@ -177,7 +177,7 @@ test.describe("엣지-채점", () => {
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     const before = await page.locator("#timerText").textContent();
     // eslint-disable-next-line no-restricted-syntax -- "타이머가 멈췄다"는 부정 단언의 관찰 창(2틱 이상).
     await page.waitForTimeout(2300); // 2틱 이상 대기 — 진행 중이면 반드시 값이 바뀐다

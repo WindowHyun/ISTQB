@@ -1,5 +1,5 @@
 import { test, expect } from "./fixtures";
-import { completeAttempt, enterExam, enterMiniTest, modeBtn, openProduct, openSet, submitGrade } from "./helpers";
+import { closeResult, completeAttempt, enterExam, enterMiniTest, modeBtn, openProduct, openSet, submitGrade } from "./helpers";
 
 // 상태 전이(State Transition) 전수조사 — 상태 × 이벤트 매트릭스를 경로 단위로 검증.
 // 상태: S0 게이트 / S1 연습 / S2E-gate 시험(시작 전) / S2E-run 응시 중(잠금) /
@@ -23,7 +23,7 @@ test.describe("전이 — S0 게이트 진입/이탈", () => {
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     // 처음 화면으로(S0)
     await page.getByRole("button", { name: /설정/ }).click();
     await page.getByRole("button", { name: "처음 화면으로" }).click();
@@ -105,7 +105,7 @@ test.describe("전이 — S2E 시험(게이트→응시중→채점후)", () => 
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     // 재응시 → 응시 중 상태
     await modeBtn(page, "연습").click();
     await enterExam(page);
@@ -130,7 +130,7 @@ test.describe("전이 — S2E 시험(게이트→응시중→채점후)", () => 
     await page.getByTestId("confirm-grade").click();
     await expect(page.getByTestId("result-summary")).toBeVisible();
     await expect(page.getByTestId("result-compare")).toContainText("1회차"); // 회차 전이 기록
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await expect(page.getByTestId("set-select")).toBeEnabled(); // 잠금 해제
     await expect(page.locator("#options .option").first()).toBeDisabled(); // 재응답 잠김
   });
@@ -148,7 +148,7 @@ test.describe("전이 — S2E 시험(게이트→응시중→채점후)", () => 
     // 채점 후 리로드 — 최신 회차와 동일 답안이면 '채점 완료된 회차' 가드로 복원(T30 개정, S4).
     // 재응시는 '새 회차 시작' 경유 — 같은 답안 재채점으로 회차가 중복 적립되지 않는다.
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await page.reload();
     await page.getByRole("button", { name: "ISTQB" }).click();
     await expect(page.locator("#questionStem")).toBeVisible({ timeout: 20_000 });
@@ -170,7 +170,7 @@ test.describe("전이 — S2E 시험(게이트→응시중→채점후)", () => 
     await page.getByTestId("exam-start-btn").click();
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await modeBtn(page, "연습").click();
     await modeBtn(page, "시험").click();
     await expect(page.getByTestId("exam-start-gate")).toBeVisible();
@@ -202,7 +202,7 @@ test.describe("전이 — S3 랜덤 / S4 오답", () => {
     await enterMiniTest(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await modeBtn(page, "연습").click();
     await enterMiniTest(page); // 재진입 → 초기화(T33)
     await expect(page.locator("#progressText")).toContainText("0 /");
@@ -234,7 +234,7 @@ test.describe("전이 — S3 랜덤 / S4 오답", () => {
     await page.getByTestId("exam-start-btn").click();
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await page.getByRole("button", { name: "오답 다시 풀기" }).click(); // T29
     await expect(page.locator('.segmented button[data-mode="review"]')).toHaveAttribute("aria-pressed", "true");
     const reviewCount = await page.locator("#questionNav button").count();

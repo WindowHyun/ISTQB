@@ -2,9 +2,9 @@ import React, { useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useQuizStore, QUICK_ALL } from '../../store/useQuizStore';
 import { useQuizSession } from '../../hooks/useQuizSession';
+import { enterExamMode } from '../../hooks/useExamEntry';
 import { startRetryWrong } from '../../hooks/useRetryWrong';
 import { requestSetChange } from '../../hooks/useSetChange';
-import { gradeKeyFor } from '../../utils/answerKey';
 import { productSets } from '../../utils/setSheet';
 import { useSetCounts } from '../../hooks/useSetCounts';
 import { TimerClock } from '../common/TimerClock';
@@ -29,18 +29,18 @@ export const Sidebar = () => {
   // 이벤트 핸들러에서만 필요한 graded/answers는 호출 시점에 getState()로 읽는다.
   const {
     mode, setId, activeProduct, drawerOpen,
-    setMode, setSetId, beginSession, clearAnswers,
+    setMode, setSetId, beginSession,
     setStatsOpen, setSettingsOpen, setWrongNoteOpen, setResultOpen, setDrawerOpen,
-    setQuitExamOpen, startQuick,
+    setQuitExamOpen, startQuick, setWrongView,
   } = useQuizStore(useShallow((s) => ({
     mode: s.mode, setId: s.setId, activeProduct: s.activeProduct, drawerOpen: s.drawerOpen,
     setMode: s.setMode, setSetId: s.setSetId, beginSession: s.beginSession,
-    clearAnswers: s.clearAnswers,
     setStatsOpen: s.setStatsOpen, setSettingsOpen: s.setSettingsOpen,
     setWrongNoteOpen: s.setWrongNoteOpen, setResultOpen: s.setResultOpen,
     setDrawerOpen: s.setDrawerOpen,
     setQuitExamOpen: s.setQuitExamOpen,
     startQuick: s.startQuick,
+    setWrongView: s.setWrongView,
   })));
   const asideRef = React.useRef<HTMLElement>(null);
   const certLabel = activeProduct === 'csts' ? 'CSTS' : 'ISTQB';
@@ -111,21 +111,18 @@ export const Sidebar = () => {
       // 같은 모드 재클릭: 응시 중(잠금)에는 무시해 setIndex/타이머 초기화로 잠금이
       // 무력화되지 않게 한다. 단, "채점 완료" 상태의 시험 재클릭은 원클릭 재응시(초기화)로
       // 동작한다 — 모드 왕복 없이 다시 풀 수 있는 진입로(A5).
-      const gradedNow = useQuizStore.getState().graded[gradeKeyFor(setId, mode)];
-      if (mode === 'exam' && gradedNow) {
-        // examStarted도 해제돼 시작 게이트가 다시 뜬다.
-        clearAnswers(setId, mode);
-        beginSession();
-      }
+      if (mode === 'exam') enterExamMode();
+      // 오답 보기 중에 지금 모드를 누른 것은 '풀이로 돌아가기'다 — 그대로 두면 눌러도 아무 일이 없다.
+      setWrongView(null);
       closeDrawer();
       return;
     }
-    if (newMode === 'exam' && useQuizStore.getState().graded[gradeKeyFor(setId, 'exam')]) {
-      // 이미 채점한 시험으로 다시 들어오면 새로 풀 수 있게 초기화한다(#1).
-      clearAnswers(setId, 'exam');
+    if (newMode === 'exam') {
+      enterExamMode();
+    } else {
+      setMode(newMode);
+      beginSession();
     }
-    setMode(newMode);
-    beginSession();
     closeDrawer();
   };
 

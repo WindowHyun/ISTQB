@@ -65,9 +65,11 @@ interface StatsDashboardProps {
   certification?: 'istqb' | 'csts' | null;
   /** 회차 1건 삭제 — 잘못 제출한 회차 때문에 이력을 통째로 버리지 않아도 되게. */
   onDeleteRound: (id: string) => void;
+  /** 기록이 없을 때의 다음 행동 — 시험 모드로 보낸다. */
+  onGoExam: () => void;
 }
 
-export const StatsDashboard = ({ histories, quickRounds = [], sets, duplicateGroups, duplicateChapters, onClose, onClear, onPracticeChapter, onMiniTestChapter, practiceLocked, certification, onDeleteRound }: StatsDashboardProps) => {
+export const StatsDashboard = ({ histories, quickRounds = [], sets, duplicateGroups, duplicateChapters, onClose, onClear, onPracticeChapter, onMiniTestChapter, practiceLocked, certification, onDeleteRound, onGoExam }: StatsDashboardProps) => {
   const weakThreshold = WEAK_THRESHOLD_BY_CERT[certification ?? 'istqb'] ?? 65;
   const isWeak = (rate: number) => rate < weakThreshold;
   // 합격 기준 배너 — 요약 카드 위에서 지금 보고 있는 정답률이 합격권인지 바로 대조할 수 있게 한다.
@@ -169,7 +171,12 @@ export const StatsDashboard = ({ histories, quickRounds = [], sets, duplicateGro
     <Modal title="학습 통계" onClose={onClose} headerExtra={headerExtra}>
       <div className="modal-body" data-testid="stats-dashboard">
         {roundCount === 0 ? (
-          <p>아직 채점한 기록이 없습니다. 시험·랜덤 모드에서 채점하면 여기에 누적됩니다.</p>
+          <div className="modal-empty">
+            <p>아직 채점한 기록이 없습니다. 시험 모드에서 채점하면 여기에 누적됩니다.</p>
+            {!practiceLocked && (
+              <button type="button" className="primary" data-testid="empty-exam-btn" onClick={onGoExam}>시험 모드로 가기</button>
+            )}
+          </div>
         ) : (
           <>
             <div className="stats-pass-banner" data-testid="stats-pass-banner">
@@ -330,7 +337,7 @@ export const StatsDashboard = ({ histories, quickRounds = [], sets, duplicateGro
                 {/* 성장폭 설명도 종전엔 title(툴팁)뿐이라 모바일에서 볼 수 없었다. */}
                 <p className="stats-hint">
                   모드마다 <strong>첫 회차 → 최신 회차</strong> 변화를 배지로 보여줍니다.
-                  시험과 랜덤은 문항 수가 달라 서로 비교하지 않습니다.
+                  모드가 다른 회차는 서로 비교하지 않습니다.
                 </p>
                 {timelines.map((tl) => (
                   <div key={tl.setId} className="set-timeline" data-testid="set-timeline-item">

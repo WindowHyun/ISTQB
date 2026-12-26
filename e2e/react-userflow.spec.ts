@@ -1,5 +1,5 @@
 import { test, expect, Page } from "./fixtures";
-import { expectMode, openProduct, enterQuick, enterMiniTest, quickStat, answerCurrent, gradeQuickIfNeeded, goNextQuestion } from "./helpers";
+import { closeResult, expectMode, openProduct, enterQuick, enterMiniTest, quickStat, answerCurrent, gradeQuickIfNeeded, goNextQuestion } from "./helpers";
 
 /**
  * 유저 관점 전수 시나리오 — "실제로 이 앱을 쓰는 사람이 겪는 흐름"을 끝까지 밟는다.
@@ -69,10 +69,6 @@ async function grade(page: Page) {
   const confirm = page.getByTestId("confirm-grade");
   if (await confirm.count()) await confirm.click();
   await expect(page.getByTestId("result-summary")).toBeVisible({ timeout: 20_000 });
-}
-
-async function closeResult(page: Page) {
-  await page.getByTestId("result-summary").getByRole("button", { name: "닫기", exact: true }).click();
 }
 
 for (const product of ["ISTQB", "CSTS"] as const) {

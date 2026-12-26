@@ -1,5 +1,5 @@
 import { test, expect } from "./fixtures";
-import { openProduct } from "./helpers";
+import { closeResult, openProduct } from "./helpers";
 
 const note = (s: string) => console.log("· " + s);
 
@@ -115,7 +115,7 @@ test("주입: IndexedDB가 막힌 환경에서 채점·통계", async ({ page })
   const c = page.getByTestId("confirm-grade");
   if (await c.count()) await c.click();
   await expect(page.getByTestId("result-summary")).toBeVisible({ timeout: 15_000 });
-  await page.getByTestId("result-summary").getByRole("button", { name: "닫기", exact: true }).click();
+  await closeResult(page);
   await page.getByTestId("stats-open").click();
   await expect(page.getByTestId("stats-dashboard")).toBeVisible();
   note(`IndexedDB 차단 상태: 채점·통계 도달`); // 페이지 예외 0건은 공용 fixture가 단언한다
@@ -130,6 +130,7 @@ test("주입: 문항 데이터 요청이 실패하면 오류 안내와 재시도
   note(`네트워크 실패: ${(await page.getByTestId("load-error").innerText()).replace(/\n/g, " ").slice(0, 80)}`);
   // 재시도가 실제로 복구되는지 — 안내만 띄우고 못 벗어나면 앱이 잠긴다.
   await page.unroute("**/data/istqb/**");
+  expect((await page.getByTestId("load-retry").boundingBox())!.height, "'다시 시도'가 글자 높이로 납작하다").toBeGreaterThanOrEqual(44);
   await page.getByTestId("load-retry").click();
   await expect(page.locator("#questionStem")).toBeVisible({ timeout: 20_000 });
   note("재시도 후 복구: OK");

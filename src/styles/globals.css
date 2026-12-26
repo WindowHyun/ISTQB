@@ -689,6 +689,9 @@ body[data-qfont="large"] .option { font-size: 17.5px; }
 .wrong-note-options .option.correct:hover { border-color: var(--success); }
 .wrong-note-options .option.wrong:hover { border-color: var(--danger); }
 .option:active:not(:disabled) { transform: scale(0.997); }
+/* 채점 뒤 잠긴 보기는 '못 쓰는 버튼'이 아니라 복습할 본문이다 — 전역 button:disabled의 opacity 0.5를 받으면
+   정답·내 답 글자 대비가 AA(4.5:1) 아래로 떨어진다. axe는 disabled를 검사에서 빼므로 자동 스캔에 안 잡힌다. */
+.option:disabled { opacity: 1; cursor: default; }
 .option-key {
   flex: none;
   width: 30px;
@@ -1057,6 +1060,13 @@ body[data-qfont="large"] .option { font-size: 17.5px; }
   font-size: 11.5px; font-weight: 800; padding: 1px 8px; border-radius: 100px;
   background: var(--warning-50); color: var(--warning);
 }
+/* 기록이 없는 모달의 본문 — 이유 한 줄과 다음 행동 하나. */
+.modal-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.modal-empty button {
+  min-height: 44px; padding: 0 18px; border: 1px solid var(--primary-solid); border-radius: var(--radius-sm);
+  background: var(--primary-solid); color: #fff; font-weight: 700;
+}
+.modal-empty button:hover { background: var(--primary-600); }
 .wn-empty {
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius);
@@ -1207,6 +1217,8 @@ body[data-qfont="large"] .option { font-size: 17.5px; }
 /* question-card 내부 primary 버튼(시험 시작·로드 재시도·전체 문항 보기)은 기존 .primary
    스코프(.actions>button.primary 등) 밖이라 브랜드 배경을 못 받는다 — 여기서 채운다. */
 .question-card button.primary {
+  min-height: 44px; /* 자체 크기 규칙이 없는 버튼('다시 시도' 등)이 글자 높이로 납작해지지 않게. */
+  font-weight: 700;
   background: var(--primary-solid);
   color: #fff;
   border: 1px solid var(--primary-solid);
@@ -1447,6 +1459,7 @@ body[data-theme="dark"] .reference-image-frame {
   padding: 10px 18px; border-radius: var(--radius-sm); font-weight: 700;
   border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2);
 }
+@media (max-width: 880px) { .confirm-actions button { min-height: 44px; } }
 .confirm-actions button.primary { background: var(--primary-solid); color: #fff; border-color: var(--primary-solid); }
 /* 파괴적 확정(응시 포기 등) — primary와 구분되는 danger 톤. */
 .confirm-actions button.danger { background: var(--danger-solid); color: #fff; border-color: var(--danger-solid); }
@@ -1731,6 +1744,11 @@ body[data-theme="dark"] .reference-image-frame {
   .segmented button { min-height: 44px; }
   .actions > button { min-height: 44px; }
   .settings-open-btn { min-height: 44px; }
+  .panel select { min-height: 44px; }
+  /* 모달 안의 버튼도 같은 약속이다. */
+  .modal-close { width: 44px; height: 44px; border-radius: 12px; }
+  .modal-header-actions > button:not(.modal-close),
+  .settings-action, .wrong-note-back, .qw-open { min-height: 44px; }
   /* 드로어 안 명시적 닫기 ✕ — Esc/백드롭을 모르는 사용자를 위한 가시적 탈출구. */
   .drawer-close {
     display: inline-flex;
@@ -1760,6 +1778,11 @@ body[data-theme="dark"] .reference-image-frame {
 
   /* B안: 모바일 순차 이동은 하단 액션바로 일원화 → 상단 카드의 ‹›는 숨긴다. */
   .topbar-actions { display: none; }
+  /* 오답 보기에는 하단 바가 없다 — 이동·출구(오답 노트로·풀이로)가 이 줄뿐이라 숨기면 화면에 갇힌다.
+     윗줄: ‹ 위치 › / 아랫줄: 두 출구 반반. */
+  .wrong-view-screen .topbar-actions { display: grid; grid-template-columns: 1fr 1fr; flex: 1 1 100%; }
+  .wrong-view-screen .wn-nav { grid-column: 1 / -1; justify-content: space-between; }
+  .wrong-view-screen .topbar-actions > button { padding: 0 8px; }
   /* 퀵의 주 액션도 하단바가 맡는다 — 본문의 것을 남기면 같은 버튼이 둘로 보인다. */
   .quick-actionbar { display: none; }
 
@@ -1826,7 +1849,6 @@ body[data-theme="dark"] .reference-image-frame {
   .is-sheet .modal-body { padding: 4px 16px 18px; }
   .is-sheet .modal-body:last-child { padding-bottom: calc(18px + var(--safe-bottom)); }
   .is-sheet .modal-foot { padding: 12px 16px calc(12px + var(--safe-bottom)); background: var(--surface); }
-  .is-sheet .modal-close { width: 44px; height: 44px; border-radius: 12px; }
   @keyframes sheet-up { from { transform: translateY(32px); opacity: 0.5; } }
 }
 
@@ -2085,6 +2107,15 @@ body[data-theme="dark"] .option.wrong .option-key { background: #b91c1c; }
 /* 삭제는 첫 줄 오른쪽 끝 — DOM 순서(정답률 뒤)는 그대로라 읽는 순서·탭 순서는 변하지 않는다. 글자가 두 줄이 돼도 ✕는 첫 줄에 붙는다.
    (`.mr-head`는 위치를 따로 적지 않는다 — 위치가 정해진 ✕·둘째 줄을 뺀 첫 칸이 자동 배치로 돌아온다.) */
 .mini-rounds .stl-round-del { grid-column: 2; grid-row: 1; margin-top: 3px; }
+@media (max-width: 880px) {
+  /* 회차 삭제 ✕ — 글자 크기·자리는 그대로 두고(키우면 좁은 폰에서 행이 접힌다) 누르는 자리만 44×44로 넓힌다. */
+  .stl-round-del { position: relative; }
+  .stl-round-del::after {
+    content: ""; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%);
+  }
+  /* 행 간격(6px)을 더해 44px — 위아래 ✕의 누르는 자리가 겹치지 않는다. */
+  .stl-rounds li { min-height: 38px; }
+}
 .mr-meta { grid-column: 1 / -1; grid-row: 2; }
 .mr-rate { flex: 1 1 auto; min-width: 0; font-weight: 800; color: var(--text); }
 .mr-rate small { color: var(--muted); font-weight: 600; }
@@ -2182,15 +2213,19 @@ body[data-theme="dark"] .option.wrong .option-key { background: #b91c1c; }
   .result-metrics dd.result-criterion { text-align: left; }
 }
 /* flex-wrap: 버튼 3개(다시 풀기 추가) + 좁은 화면에서 가로 넘침 방지. */
-.result-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.result-actions { display: flex; gap: 10px; justify-content: center; }
 .result-actions button {
-  padding: 10px 18px;
+  flex: 1 1 0;
+  max-width: 200px;
+  white-space: nowrap; /* 320px에서도 한 줄 — 안쪽 여백이 넓으면 '보기'만 접힌다. */
+  padding: 10px 8px;
   border-radius: var(--radius-sm);
   font-weight: 700;
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--text-2);
 }
+@media (max-width: 880px) { .result-actions button, .resume-actions button { min-height: 44px; } }
 .result-actions button.primary { background: var(--primary-solid); color: #fff; border-color: var(--primary-solid); }
 
 /* ── 설정 보조 문구 ─────────────────────────────────────────────────── */
@@ -2399,12 +2434,13 @@ body[data-theme="dark"] .option.wrong .option-key { background: #b91c1c; }
 .modal-title-ico .icon, .wn-empty .icon, .multi-answer-badge .icon { margin-right: 0; }
 
 /* ── 한글 줄바꿈 — 어절 중간에서 끊지 않는다 ───────────────────────── */
-.product-gate, .question-stem, .option-text, .feedback-body {
+.product-gate, .question-stem, .option-text, .feedback-body,
+.modal-panel, .sidebar, .question-card, .topbar, .toast {
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 /* 표는 어절 단위로 묶으면 최소 폭이 늘어 가로로 넘친다. */
-.question-stem table, .feedback-body table { word-break: normal; }
+.question-card table, .modal-panel table { word-break: normal; }
 
 /* 모바일 전용 최상위 제목 — 데스크톱은 사이드바의 h1이 맡는다. */
 @media (min-width: 881px) {

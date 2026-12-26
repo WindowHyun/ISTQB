@@ -18,7 +18,7 @@ test.describe("엣지-모드", () => {
     await page.locator("#options .option").first().click();
     // 응시 중에는 모드 전환이 잠기므로 채점으로 시험을 끝낸 뒤 연습으로 이동한다.
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await modeBtn(page, "연습").click();
     // 연습 네임스페이스는 시험 답안과 분리 — 진행 0/40.
     await expect(page.locator("#progressText")).toHaveText("0 / 40");
@@ -77,7 +77,7 @@ test.describe("엣지-모드", () => {
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await expect(page.locator("#options .option").first()).toBeDisabled();
     await modeBtn(page, "연습").click();
     await expect(page.locator("#options .option").first()).toBeEnabled();
@@ -99,7 +99,7 @@ test.describe("엣지-모드", () => {
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await modeBtn(page, "연습").click();
     // 연습 진행은 시험과 분리되어 그대로 1/40 유지.
     await expect(page.locator("#progressText")).toContainText("1 / 40");
@@ -110,7 +110,7 @@ test.describe("엣지-모드", () => {
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await page.getByRole("button", { name: "오답 다시 풀기" }).click();
     await expect(page.locator('.segmented button[data-mode="review"]')).toHaveAttribute("aria-pressed", "true");
   });
@@ -164,7 +164,7 @@ test.describe("시험 시작 게이트·응시 중 잠금", () => {
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     await expect(page.getByTestId("set-select")).toBeEnabled();
     await modeBtn(page, "연습").click();
     await expect(page.locator('.segmented button[data-mode="practice"]')).toHaveAttribute("aria-pressed", "true");
@@ -210,7 +210,7 @@ test.describe("시험 시작 게이트·응시 중 잠금", () => {
     await enterExam(page);
     await page.locator("#options .option").first().click();
     await submitGrade(page);
-    await page.getByTestId("result-summary").getByRole("button", { name: "닫기" }).click();
+    await closeResult(page);
     // 재응시: 연습 갔다가 시험 재진입(초기화) 후 시작.
     await modeBtn(page, "연습").click();
     await enterExam(page);

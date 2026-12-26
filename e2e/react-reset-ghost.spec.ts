@@ -1,5 +1,5 @@
 import { test, expect, Page } from "./fixtures";
-import { openProduct, reviewTotal } from "./helpers";
+import { closeResult, openProduct, reviewTotal } from "./helpers";
 
 /**
  * '이력 비우기'가 남기던 유령 상태 회귀 가드.
@@ -33,7 +33,7 @@ async function examAndGrade(page: Page, answers: number) {
   const c = page.getByTestId("confirm-grade");
   if (await c.count()) await c.click();
   await expect(page.getByTestId("result-summary")).toBeVisible({ timeout: 20_000 });
-  await page.getByTestId("result-summary").getByRole("button", { name: "닫기", exact: true }).click();
+  await closeResult(page);
 }
 
 test("이력 비우기 후에는 삭제한 회차의 오답이 오답 모드에 남지 않는다", async ({ page }) => {

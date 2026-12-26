@@ -165,6 +165,27 @@ describe('값 설정 액션 — null 포함해 그대로 반영한다', () => {
   });
 });
 
+describe('오답 보기는 풀이 맥락이 바뀌면 닫힌다', () => {
+  // 남으면 상단은 새 모드·세트인데 본문은 이전 오답 문항인 화면이 된다.
+  const act = useQuizStore.getState;
+  const cases: [string, () => void][] = [
+    ['setMode', () => act().setMode('exam')],
+    ['setMode(같은 모드)', () => act().setMode('practice')],
+    ['setSetId', () => act().setSetId('B')],
+    ['commitSetChange', () => act().commitSetChange('B')],
+    ['setChapterFilter', () => act().setChapterFilter('테스트 기초')],
+    ['startQuick', () => act().startQuick(10)],
+    ['beginSession', () => act().beginSession()],
+  ];
+  it.each(cases)('%s', (_name, run) => {
+    useQuizStore.setState({ mode: 'practice', setId: S });
+    act().setWrongView({ setId: S, number: 1, myAnswer: ['a'], correctAnswer: ['c'] });
+    expect(act().wrongView, '전제: 오답 보기가 열려 있다').not.toBeNull();
+    run();
+    expect(act().wrongView).toBeNull();
+  });
+});
+
 describe('타이머 액션', () => {
   it('startTimer는 시계 기준점만 잡고 경과는 건드리지 않는다', () => {
     useQuizStore.setState({ elapsedSeconds: 42, lastTick: null });
