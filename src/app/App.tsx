@@ -237,7 +237,7 @@ export const App = () => {
         </section>
 
         <footer className="gate-footer">
-          <span>문제 콘텐츠 © ISTQB® / 한국정보통신기술협회(TTA) — 개인 학습 목적, 재배포·상업적 이용 불가</span>
+          <span>기출·샘플 문제 콘텐츠 © ISTQB® / 한국정보통신기술협회(TTA) — 개인 학습 목적, 재배포·상업적 이용 불가</span>
           <span aria-hidden="true">·</span>
           <button type="button" className="gate-footer-link" onClick={() => setGuideOpen(true)}>사용법</button>
           <span aria-hidden="true">·</span>
