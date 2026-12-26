@@ -132,7 +132,7 @@ export const App = () => {
         <div className="product-gate-inner">
           <p className="product-eyebrow">Practice App</p>
           <h1 id="productGateTitle">학습할 자격증을 선택하세요</h1>
-          <p className="product-gate-sub">12세트 · 626문항 전체 무료 · 회원가입 없이 바로 풀이</p>
+          <p className="product-gate-sub">14세트 · 736문항 전체 무료 · 회원가입 없이 바로 풀이</p>
           <div className="product-actions">
             {/* 복원 중에는 둘 다 잠근다 — 아무 반응이 없으면 사용자는 다시 누르고,
                 그 연타가 복원 겹침을 만든다(핸들러 가드와 이중 방어). */}
@@ -146,7 +146,7 @@ export const App = () => {
               {selecting === 'istqb' ? '불러오는 중…' : (
                 <span className="product-button-label">
                   <span className="product-button-name">ISTQB</span>
-                  <span className="product-button-meta">5세트 · 186문항</span>
+                  <span className="product-button-meta">6세트 · 226문항</span>
                 </span>
               )}
             </button>
@@ -160,7 +160,7 @@ export const App = () => {
               {selecting === 'csts' ? '불러오는 중…' : (
                 <span className="product-button-label">
                   <span className="product-button-name">CSTS</span>
-                  <span className="product-button-meta">7세트 · 440문항</span>
+                  <span className="product-button-meta">8세트 · 510문항</span>
                 </span>
               )}
             </button>
@@ -193,6 +193,7 @@ export const App = () => {
           <h2>제공 콘텐츠</h2>
           <ul className="gate-content-list">
             <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>기출·예제 626문항</strong> — ISTQB FL v4.0 샘플문제 5세트, CSTS 기출·예제 7세트 전체 수록</span></li>
+            <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>예상문제 110문항</strong> — 출제 경향을 분석해 자체 제작한 ISTQB·CSTS 각 1세트(실제 출제 문항 아님)</span></li>
             <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>연습·시험·미니 시험·오답·퀵 5가지 모드</strong> — 즉시 채점 연습부터 제한시간이 있는 실전 CBT형 시험까지</span></li>
             <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>챕터별 약점 분석</strong> — ISTQB 6챕터·CSTS 6도메인 단위 정답률과 회차별 성장 추이</span></li>
             <li><span className="gci-bullet" aria-hidden="true">·</span><span><strong>오답노트 자동 누적</strong> — 세트별 전 회차 오답 합집합, 퀵 모드 오답은 24시간 임시 목록</span></li>
@@ -222,6 +223,7 @@ export const App = () => {
           <ul className="gate-set-list">
             <li><span className="gs-title">ISTQB FL v4.0 샘플문제 A~E</span><span className="gs-count">5세트 · 186문항</span></li>
             <li><span className="gs-title">CSTS 기출·예제 세트 1~7</span><span className="gs-count">7세트 · 440문항</span></li>
+            <li><span className="gs-title">예상문제(자체 제작) ISTQB·CSTS</span><span className="gs-count">2세트 · 110문항</span></li>
           </ul>
         </section>
 
@@ -235,7 +237,7 @@ export const App = () => {
         </section>
 
         <footer className="gate-footer">
-          <span>문제 콘텐츠 © ISTQB® / 한국정보통신기술협회(TTA) — 개인 학습 목적, 재배포·상업적 이용 불가</span>
+          <span>기출·샘플 문제 콘텐츠 © ISTQB® / 한국정보통신기술협회(TTA) — 개인 학습 목적, 재배포·상업적 이용 불가</span>
           <span aria-hidden="true">·</span>
           <button type="button" className="gate-footer-link" onClick={() => setGuideOpen(true)}>사용법</button>
           <span aria-hidden="true">·</span>

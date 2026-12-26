@@ -312,7 +312,7 @@ jobs:
           if-no-files-found: ignore
 
   # 탐색 E2E(explore 프로젝트) — 필요한 PR에서만 돈다(영역 판정: scripts/changed-areas.js).
-  # - sweep: 데이터나 문항을 그리는 경로가 바뀌면 626문항 전수 렌더 스윕·12세트 완주 채점
+  # - sweep: 데이터나 문항을 그리는 경로가 바뀌면 736문항 전수 렌더 스윕·14세트 완주 채점
   #   두 스펙(SWEEP_SPECS)만.
   # - explore: 탐색 스펙이나 E2E 공용 헬퍼가 바뀌면 explore 전체 — 그러지 않으면 몽키·페어와이즈
   #   스펙을 고친 PR이 그 스펙을 한 번도 돌리지 않고 머지되고, 깨진 것은 다음 날 야간에야 드러난다.

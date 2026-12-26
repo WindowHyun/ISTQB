@@ -96,7 +96,7 @@ describe('퀵 추첨 — 세트 분포', () => {
    * ROUNDS를 줄이지 말 것. 아래 ±10% 허용폭이 통계적 요동이 아니라 '진짜 편향'에만
    * 반응하려면 표본이 충분해야 한다. 세트 비중 p인 세트의 관측 비율은 상대표준편차
    * sqrt((1-p)/(N·p))를 가지므로, 허용폭 0.1이 5σ를 넘으려면 N > 2500·(1-p)/p 이다.
-   * 실측 최소 비중은 CSTS 4.9%(7세트 390문항) → N > 48,816. 지금 N = 3,000 × 20 = 60,000이라
+   * 실측 최소 비중은 CSTS 4.1%(8세트 460문항) → N > 58,026. 지금 N = 3,600 × 20 = 72,000이라
    * 여유가 크지 않다. 줄이면 시드를 바꾸는 순간 흔들리는 검사가 된다.
    *
    * timeout: 이 두 건이 유닛 스위트에서 가장 무겁다(CSTS 단독 570ms, 전체 병렬 실행 시
@@ -110,7 +110,7 @@ describe('퀵 추첨 — 세트 분포', () => {
     const poolBySet = new Map<string, number>();
     for (const c of pool) poolBySet.set(c.setId, (poolBySet.get(c.setId) ?? 0) + 1);
 
-    const ROUNDS = 3_000;
+    const ROUNDS = 3_600;
     const SIZE = 20;
     const drawnBySet = new Map<string, number>();
     for (let r = 0; r < ROUNDS; r += 1) {

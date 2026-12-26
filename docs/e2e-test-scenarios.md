@@ -52,8 +52,8 @@
 
 | 스펙 | 영역 |
 | --- | --- |
-| `explore-fullsweep` | 12세트 626문항 전수 렌더(1280·390px) |
-| `explore-fullgrade` | 12세트를 정답으로 완주하면 전부 100% |
+| `explore-fullsweep` | 14세트 736문항 전수 렌더(1280·390px) |
+| `explore-fullgrade` | 14세트를 정답으로 완주하면 전부 100% |
 | `explore-monkey` | 시드 3개 × 무작위 120회 조작 후 불변식 |
 | `explore-pairwise` | 제품×모드×폭×채점 3-way 조합 |
 | `explore-random-smoke` | 시드 랜덤 답안의 점수가 원본 JSON 기대값과 일치(`SMOKE_SEED`로 재현) |
